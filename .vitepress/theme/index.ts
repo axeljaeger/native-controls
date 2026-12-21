@@ -12,6 +12,7 @@ import '../../styles/windows.css'
 import '../../styles/canvas.css'
 import '../../styles/dark-light.css'
 import '../../styles/icons.css'
+import '../../styles/progress.css'
 
 export default {
   ...DefaultTheme,
