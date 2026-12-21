@@ -1,6 +1,12 @@
 // Moves an element into an always-on-top window (Document Picture-in-Picture)
 // and back when that window is closed.
 export function ownWindow(panel, button) {
+  // Something live to show that it is the same element, not a copy
+  const time = panel.querySelector('output')
+  const tick = () => (time.value = new Date().toLocaleTimeString())
+  tick()
+  setInterval(tick, 1000)
+
   if (!('documentPictureInPicture' in window)) {
     button.disabled = true
     button.textContent = 'Not supported in this browser'
@@ -40,8 +46,4 @@ export function ownWindow(panel, button) {
       button.disabled = false
     })
   })
-
-  // Something live to show that it is the same element, not a copy
-  const time = panel.querySelector('output')
-  setInterval(() => (time.value = new Date().toLocaleTimeString()), 1000)
 }
