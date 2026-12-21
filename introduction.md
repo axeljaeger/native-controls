@@ -16,7 +16,17 @@ The examples prefer native elements and platform APIs such as `<button>`, `<dial
 
 ## Browser support
 
-Some examples use features that are new or not yet available in every browser. Where that is the case, the page says so, and the example still degrades to something usable.
+Some examples use features that are new or not yet available in every browser. Next to each example, badges show the [Baseline](https://web.dev/baseline) status of the web platform features it uses, with the first Chrome, Firefox and Safari version that supports them:
+
+<Baseline id="dialog" />
+<Baseline id="popover" />
+<Baseline id="customizable-select" />
+
+- **Widely available**: works in all major browsers for at least 2½ years.
+- **Newly available**: works in the latest version of all major browsers.
+- **Limited availability**: not yet supported by every major browser.
+
+A badge links to the feature on webstatus.dev. The data comes from the [web-features](https://github.com/web-platform-dx/web-features) project and is updated with the site. Where an example relies on a feature with limited availability, it still degrades to something usable.
 
 ## Where to start
 

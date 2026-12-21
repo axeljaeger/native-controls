@@ -6,6 +6,8 @@ In general, do not implement your own theme switcher. The operating system alrea
 
 ## Native controls: `color-scheme`
 
+<Baseline id="color-scheme" />
+
 The `color-scheme` property tells the browser which schemes your page supports. The browser then draws native controls, scrollbars and the default page background in the matching colors. No other CSS is needed for that.
 
 ```css
@@ -26,6 +28,8 @@ The boxes use the system colors `Canvas` and `CanvasText`. Like the controls, th
 
 ## Your own colors: `light-dark()`
 
+<Baseline id="light-dark" />
+
 For your own colors, `light-dark(light-value, dark-value)` returns the first value in light mode and the second one in dark mode. It only works where `color-scheme` allows both schemes, so set `color-scheme: light dark` first, as shown above.
 
 <!--@include: @/guides/dark-light/light-dark-card.md-->
@@ -36,9 +40,9 @@ For your own colors, `light-dark(light-value, dark-value)` returns the first val
 
 All component examples on this site use `light-dark()` wherever they set a background or text color, so they work in both modes.
 
-`light-dark()` is supported in all major browsers since 2024 (Baseline). [^light-dark]
-
 ## The older way: `prefers-color-scheme`
+
+<Baseline id="prefers-color-scheme" />
 
 Before `light-dark()`, you had to repeat every color inside a media query:
 
@@ -60,4 +64,4 @@ This still works and is useful when more than colors change, for example a diffe
 
 ## References
 
-[^light-dark]: MDN: [light-dark()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), [color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme)
+MDN: [light-dark()](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark), [color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme)

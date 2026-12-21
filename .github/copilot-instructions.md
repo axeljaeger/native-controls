@@ -76,6 +76,10 @@ Add a MARK + region pair for the example.
 
 	4.	Preview and check a11y (see checklist).
 
+Browser support badges:
+	•	Right under an example's heading, add one `<Baseline id="…" />` per non-trivial platform feature it relies on. The id is a feature id from web-features (https://webstatus.dev, e.g. `popover`, `invoker-commands`, `customizable-select`).
+	•	Do not write browser versions by hand; the badge shows them. The build fails on an unknown id.
+
 Rules that keep the live render and the shown code identical:
 	•	Never write example HTML twice (inline HTML plus a fenced ```html block). Always include the snippet file and show the same file in the code-group.
 	•	If an example relies on CSS from another region or chapter (e.g. `fancy-button`), add that region as an extra CSS tab, e.g. `<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]`.

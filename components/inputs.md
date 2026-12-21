@@ -8,6 +8,8 @@ An on/off switch like the toggles in system settings, `QCheckBox` drawn as a swi
 
 ### Native switch
 
+<Baseline id="switch-control" />
+
 Adding the `switch` attribute to a checkbox turns it into a native switch. Browsers that do not know the attribute yet show a normal checkbox, which works the same way.
 
 <!--@include: @/components/inputs/switch-native.md-->
@@ -19,6 +21,8 @@ Adding the `switch` attribute to a checkbox turns it into a native switch. Brows
 > The `switch` attribute is currently only supported in Safari (17.4 or newer). Other browsers show a checkbox. The proposal is being discussed at the WHATWG. [^native-switch]
 
 ### Switch with CSS
+
+<Baseline id="appearance" />
 
 Until the native switch is available everywhere, a checkbox with `appearance: none` can be drawn as a switch. It keeps everything a checkbox does: clicking the label, <kbd>Space</kbd>, form submission and the `:checked` state. `role="switch"` tells screen readers to announce it as a switch ("on" / "off") instead of a checkbox.
 
@@ -34,6 +38,8 @@ The web counterpart of a `QComboBox` or `GtkDropDown` without editing is `<selec
 
 ### Native select
 
+<Baseline id="select" />
+
 Without CSS, the browser draws the select and its list in the style of the operating system. The list can even extend beyond the browser window.
 
 <!--@include: @/components/inputs/select-native.md-->
@@ -42,6 +48,8 @@ Without CSS, the browser draws the select and its list in the style of the opera
 :::
 
 ### Customizable select
+
+<Baseline id="customizable-select" />
 
 With `appearance: base-select` on the select and on its `::picker(select)`, the select becomes fully stylable, and options may contain any content, such as icons. A `<button>` as the first child replaces the closed select's face, and `<selectedcontent>` inside it mirrors the content of the selected option, icon included.
 
@@ -61,17 +69,6 @@ The new parts can be styled individually:
 | `::picker-icon` | the arrow of the closed select |
 | `option::checkmark` | the check mark in front of the selected option |
 | `:open` | the select while its list is open |
-
-## Browser support
-
-| Feature | Chrome | Firefox | Safari |
-|---|---|---|---|
-| `<input type="checkbox" switch>` | – | – | 17.4 |
-| `appearance: none` on checkboxes | yes | yes | yes |
-| `appearance: base-select` | 135 | 149 | 27 |
-| `<selectedcontent>`, `::picker(select)` | 135 | – | 27 |
-
-Versions from [MDN browser compatibility data](https://github.com/mdn/browser-compat-data).
 
 ## References
 

@@ -47,6 +47,9 @@ Here, an icon from an icon font is used, see [Icons](../guides/icons).
 :::
 
 ### Split button with menu
+
+<Baseline id="popover" />
+<Baseline id="anchor-positioning" />
 A split button with menu can be implemented using two buttons styled in a way
 so that they form one visual entity.
 
