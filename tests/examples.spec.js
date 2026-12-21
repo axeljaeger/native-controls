@@ -31,6 +31,48 @@ test.describe('Buttons & Selection', () => {
     await toggle.click()
     await expect(input).not.toBeChecked()
   })
+
+  test('segmented control selects one option at a time', async ({ page }) => {
+    await page.goto('components/buttons-select')
+    const group = page.locator('.segmented')
+    await group.locator('label', { hasText: 'Center' }).click()
+    await expect(group.locator('input[value="center"]')).toBeChecked()
+    await expect(group.locator('input[value="left"]')).not.toBeChecked()
+    await expect(group.getByRole('radio', { name: 'Center' })).toBeChecked()
+  })
+
+  test('tab view shows only the chosen page', async ({ page }) => {
+    await page.goto('components/buttons-select')
+    const tabs = page.locator('.tab-view')
+    const general = tabs.getByText('Restore open files on start')
+    const editor = tabs.getByText('Show line numbers')
+    await expect(general).toBeVisible()
+    await expect(editor).toBeHidden()
+    const tabTop = () => tabs.evaluate((el) =>
+      el.querySelectorAll('summary')[1].getBoundingClientRect().top - el.getBoundingClientRect().top)
+    const before = await tabTop()
+    await tabs.locator('summary', { hasText: 'Editor' }).click()
+    await expect(editor).toBeVisible()
+    await expect(general).toBeHidden()
+    // The tab bar stays in place when another tab opens
+    expect(await tabTop()).toBe(before)
+  })
+
+  test('combo box accepts suggestions and free text', async ({ page }) => {
+    await page.goto('components/buttons-select')
+    const input = page.locator('.combo-box input')
+    await expect(input).toHaveAttribute('list', 'font-list')
+    expect(await page.locator('#font-list option').count()).toBeGreaterThan(3)
+    await input.fill('My Font')
+    await expect(input).toHaveValue('My Font')
+  })
+
+  test('list box allows several selected items', async ({ page }) => {
+    await page.goto('components/buttons-select')
+    const select = page.locator('.list-box select')
+    await select.selectOption(['Drawing', 'Review'])
+    expect(await select.evaluate((el) => [...el.selectedOptions].map((o) => o.value))).toEqual(['Drawing', 'Review'])
+  })
 })
 
 test.describe('Inputs', () => {
