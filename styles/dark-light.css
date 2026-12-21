@@ -1,0 +1,51 @@
+/* MARK: Native schemes
+*/
+/* #region native-schemes */
+.scheme-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  > div {
+    flex: 1 1 14rem;
+    display: grid;
+    gap: .5rem;
+    justify-items: start;
+    padding: 1rem;
+    border: 1px solid GrayText;
+    border-radius: .5rem;
+    /* System colors follow the color-scheme of the element */
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  /* Opt out of the browser's default styling resets of the page */
+  input, select, button {
+    all: revert;
+  }
+}
+
+.scheme-light {
+  color-scheme: light;
+}
+
+.scheme-dark {
+  color-scheme: dark;
+}
+/* #endregion native-schemes */
+
+/* MARK: light-dark()
+*/
+/* #region light-dark-card */
+.ld-card {
+  padding: 1rem;
+  border-radius: .5rem;
+  border: 1px solid light-dark(#bfdbfe, #1e3a8a);
+  background: light-dark(#eff6ff, #172554);
+  color: light-dark(#1e3a8a, #dbeafe);
+
+  p {
+    margin: .5rem 0 0;
+  }
+}
+/* #endregion light-dark-card */

@@ -81,6 +81,7 @@ Add a MARK + region pair for the example.
 4) Conventions (adapted to this project)
 	•	No CSS variables for colors. Use direct hex/rgb values to keep examples simple and focused on the HTML patterns.
 	•	Examples: `#3b82f6` (blue-500), `#2563eb` (blue-600), `white`, `#ccc`, `rgba(0, 0, 0, 0.15)`.
+	•	Every background, border or text color that would clash with the site's dark mode uses `light-dark(<light>, <dark>)`, e.g. `background: light-dark(white, #1f2937)`. Colors that work in both modes (e.g. a blue button with white text) stay as plain values.
 	•	No frameworks (no Tailwind/Bootstrap). Keep to HTML+CSS; tiny JS only when behavior cannot be expressed natively.
 	•	Prefer native/future APIs:
 	•	Menus & popovers: Popover API (popover attribute, popovertarget, anchor / CSS Anchor Positioning if helpful).

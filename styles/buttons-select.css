@@ -105,10 +105,12 @@ ul[role="menu"][popover] {
   margin-top: .25rem;
   padding: .25rem;
   
-  border: 1px solid #ccc;
-  background: white;
+  /* light-dark(): first value for light mode, second for dark mode */
+  border: 1px solid light-dark(#ccc, #4b5563);
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
   border-radius: .5rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
 
   li {
     margin: 0;
@@ -122,7 +124,7 @@ ul[role="menu"][popover] {
 
       &:hover,
       &:focus-visible {
-        background: #f3f4f6;
+        background: light-dark(#f3f4f6, #374151);
       }
     }
   }
@@ -148,7 +150,7 @@ ul[role="menu"][popover] {
 }
 
 .toolbar-button:hover {
-  background-color: #e5e7eb;
+  background-color: light-dark(#e5e7eb, #374151);
 }
 
 .toolbar-button:focus-visible {
@@ -177,7 +179,7 @@ ul[role="menu"][popover] {
 }
 
 .toolbar-toggle:hover {
-  background-color: #e5e7eb;
+  background-color: light-dark(#e5e7eb, #374151);
 }
 
 .toolbar-toggle input {
