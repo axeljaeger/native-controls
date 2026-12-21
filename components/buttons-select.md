@@ -119,10 +119,7 @@ Lottie animation?
 
 ### Mobile style switcher
 
-You can do it with CSS [^css-switcher], but there is also a native version on the horizon [^native-switcher]. WebKit already has support [^native-switcher-webkit]
-
-
-
+An on/off switch is a checkbox in disguise. See [Switch](./inputs#switch) for a native and a CSS version.
 
 ## Exclusive Selection (One-of-Many)
 Choose one option among several:
@@ -161,9 +158,3 @@ Choose multiple options from a list:
 ## Related Topics
 
 - [Icons](../guides/icons) – for visual enhancement of controls
-
-## References
-
-[^css-switcher]: https://www.w3schools.com/howto/howto_css_switch.asp
-[^native-switcher]: Native switch at WHATWG: [Proposal](https://github.com/whatwg/html/pull/9546) and [Bugreport](https://github.com/whatwg/html/issues/4180)
-[^native-switcher-webkit]: Native switcher in Webkit: [Blog article](https://webkit.org/blog/15054/an-html-switch-control/)
