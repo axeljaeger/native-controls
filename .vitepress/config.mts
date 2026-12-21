@@ -61,12 +61,12 @@ export default defineConfig({
           { text: 'Custom Form Controls', link: '/components/web-components' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
+          { text: 'Windows & Panels', link: '/components/windows' },
           { text: 'Canvas & Overlays', link: '/components/canvas' },
           // { text: 'Form Structure & Validation', link: '/form' },
           // { text: 'Icons & Symbol Techniques', link: '/icons' },
           // { text: 'Containers & Layout Components', link: '/containers' },
           // { text: 'Navigation & Focus', link: '/navigation' },
-          // { text: 'Windows & System Dialogs', link: '/windows' },
         ]
       },
       {
