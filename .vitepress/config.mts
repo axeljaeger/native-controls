@@ -13,13 +13,18 @@ export default defineConfig({
     template: {
       compilerOptions: {
         // Native elements Vue does not know yet: render them as they are
-        isCustomElement: (tag) => ['rating-input', 'selectedcontent'].includes(tag)
+        isCustomElement: (tag) => ['rating-input', 'selectedcontent', 'install'].includes(tag)
       }
     }
   },
   head: [
     // Icon font used by several examples, see guides/icons
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }]
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }],
+    // Makes the site installable, see components/installation
+    ['link', { rel: 'manifest', href: '/native-controls/manifest.webmanifest' }],
+    ['meta', { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' }],
+    ['meta', { name: 'theme-color', content: '#1b1b1f', media: '(prefers-color-scheme: dark)' }],
+    ['link', { rel: 'icon', href: '/native-controls/icon.svg', type: 'image/svg+xml' }]
   ],
   // VitePress preloads every dynamic import of a page. three.js should only be
   // downloaded where the solar system example can run, so drop its preload.
@@ -64,6 +69,7 @@ export default defineConfig({
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
           { text: 'Windows & Panels', link: '/components/windows' },
           { text: 'Canvas & Overlays', link: '/components/canvas' },
+          { text: 'Installation', link: '/components/installation' },
           // { text: 'Form Structure & Validation', link: '/form' },
           // { text: 'Icons & Symbol Techniques', link: '/icons' },
           // { text: 'Containers & Layout Components', link: '/containers' },

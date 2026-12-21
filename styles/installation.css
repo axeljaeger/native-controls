@@ -1,0 +1,55 @@
+/* MARK: Install element */
+/* #region install-element */
+install {
+  padding: .5rem 1rem;
+  border: 1px solid #2563eb;
+  border-radius: .5rem;
+  background-color: #2563eb;
+  color: white;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #1d4ed8;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+/* #endregion install-element */
+
+/* MARK: Install button */
+/* #region install-button */
+.install-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+/* #endregion install-button */
+
+/* MARK: Display mode */
+/* #region display-mode */
+.display-status {
+  padding: .75rem 1rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+}
+
+.display-status__app {
+  display: none;
+}
+
+@media (display-mode: standalone) {
+  .display-status__tab {
+    display: none;
+  }
+
+  .display-status__app {
+    display: inline;
+  }
+}
+/* #endregion display-mode */

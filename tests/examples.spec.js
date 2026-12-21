@@ -4,6 +4,7 @@ import { test, expect } from './fixtures.js'
 const supports = {
   interestFor: (page) => page.evaluate(() => 'interestForElement' in HTMLButtonElement.prototype),
   htmlInCanvas: (page) => page.evaluate(() => 'drawElementImage' in CanvasRenderingContext2D.prototype),
+  webInstall: (page) => page.evaluate(() => 'install' in navigator),
 }
 
 test.describe('Buttons & Selection', () => {
@@ -427,5 +428,42 @@ test.describe('Canvas & Overlays', () => {
     test.skip(await supports.htmlInCanvas(page), 'browser has HTML-in-Canvas')
     await page.waitForLoadState('networkidle')
     expect(requests.filter((url) => url.includes('solar-system'))).toEqual([])
+  })
+})
+
+test.describe('Installation', () => {
+  test('manifest is linked and all its images exist in the declared size', async ({ page }) => {
+    await page.goto('components/installation')
+    const wrong = await page.evaluate(async () => {
+      const url = document.querySelector('link[rel="manifest"]').href
+      const manifest = await (await fetch(url)).json()
+      const result = []
+      for (const image of [...manifest.icons, ...manifest.screenshots]) {
+        const img = new Image()
+        img.src = new URL(image.src, url)
+        await img.decode().catch(() => {})
+        const size = `${img.naturalWidth}x${img.naturalHeight}`
+        if (size !== image.sizes) result.push(`${image.src}: ${size} instead of ${image.sizes}`)
+      }
+      return result
+    })
+    expect(wrong).toEqual([])
+  })
+
+  test('install button is only enabled where the browser can install', async ({ page }) => {
+    await page.goto('components/installation')
+    const button = page.locator('#install-app')
+    if (await supports.webInstall(page)) {
+      await expect(button).toBeEnabled()
+    } else {
+      await expect(button).toBeDisabled()
+      await expect(page.locator('#install-result')).toHaveText('Not supported in this browser')
+    }
+  })
+
+  test('display mode example recognizes the browser tab', async ({ page }) => {
+    await page.goto('components/installation')
+    await expect(page.locator('.display-status__tab')).toBeVisible()
+    await expect(page.locator('.display-status__app')).toBeHidden()
   })
 })
