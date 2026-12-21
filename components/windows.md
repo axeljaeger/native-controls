@@ -15,13 +15,13 @@ Desktop applications are built from panes that the user arranges: splitters betw
 
 | Desktop | Web |
 |---|---|
-| `QSplitter`, `SplitContainer` | Flexbox + CSS `resize` |
-| Floating tool window, `QDockWidget` (floating) | `popover="manual"` + `resize` + a small drag script |
+| Splitter | Flexbox + CSS `resize` |
+| Floating tool window, undocked panel | `popover="manual"` + `resize` + a small drag script |
 | Separate always-on-top window | Document Picture-in-Picture |
 
 ## Splitter
 
-The CSS `resize` property gives an element a resize grip in its bottom right corner. Combined with Flexbox, that is a splitter: the sidebar can be resized horizontally, the console vertically, and the editor takes the space that is left. `min-width` / `max-width` limit how far the user can drag, like `QSplitter`'s minimum sizes.
+The CSS `resize` property gives an element a resize grip in its bottom right corner. Combined with Flexbox, that is a splitter: the sidebar can be resized horizontally, the console vertically, and the editor takes the space that is left. `min-width` / `max-width` limit how far the user can drag, like the minimum sizes of a desktop splitter.
 
 <Baseline id="resize" />
 
