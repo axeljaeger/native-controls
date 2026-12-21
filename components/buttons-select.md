@@ -103,31 +103,81 @@ Recoloring, an animated check mark, icon toggles and Lottie animations are shown
 An on/off switch is a checkbox in disguise. See [Switch](./inputs#switch) for a native and a CSS version.
 
 ## Exclusive Selection (One-of-Many)
-Choose one option among several:
+Choose one option among several. On the web this is a group of `<input type="radio">` with the same `name`: checking one unchecks the others, and the arrow keys move between them. A `<select>` and a tab bar are exclusive selections too.
 
-- `<input type="radio">`
-- `<select>` (single mode)
-- Tab group (via ARIA)
+### Radio group
+
+<Baseline id="input-radio" />
+
+Wrap the group in a `<fieldset>`, so its `<legend>` names the group for screen readers, like the title of a group box. `accent-color` colors the radio buttons without replacing them.
 
 <!--@include: @/components/buttons-select/radio-group.md-->
 ::: code-group
 <<< @/components/buttons-select/radio-group.md{html}[HTML]
+<<< @/styles/buttons-select.css#radio-group[CSS]
 :::
 
----
+### Segmented control
 
-### Multi-Selection
-Choose multiple options from a list:
+The same radio group, drawn as a row of joined buttons, like the alignment buttons in a word processor. The radio buttons stay in the page but are invisible; `label:has(:checked)` highlights the chosen one. Keyboard, focus and form value work as before. The legend is only hidden visually, so the group keeps its name.
 
-- `<select multiple>`
-- Checkbox groups
+<!--@include: @/components/buttons-select/segmented.md-->
+::: code-group
+<<< @/components/buttons-select/segmented.md{html}[HTML]
+<<< @/styles/buttons-select.css#segmented[CSS]
+:::
+
+### Tabs
+
+<Baseline id="details-name" />
+<Baseline id="details-content" />
+
+A tab bar is an exclusive selection of pages. An [exclusive accordion](./collapsible#accordion-exclusive) already has the behavior: `<details>` elements with the same `name`, only one open at a time. CSS lays it out as tabs: `display: contents` on `<details>` makes summaries and contents items of one grid, the summaries go into the first row, and `::details-content` fills the second.
+
+> This is a disclosure widget that looks like tabs. Screen readers announce the headers as expandable buttons, and the arrow keys do not switch tabs. A full [ARIA tab pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) needs a little JavaScript for that.
+
+<!--@include: @/components/buttons-select/tab-view.md-->
+::: code-group
+<<< @/components/buttons-select/tab-view.md{html}[HTML]
+<<< @/styles/buttons-select.css#tab-view[CSS]
+:::
+
+### Editable combo box
+
+<Baseline id="datalist" />
+
+A combo box that also accepts text the user types: an `<input>` with a `list` attribute pointing at a `<datalist>`. The browser shows the options as suggestions and filters them while typing, but any value is allowed. For a choice from a fixed list, use `<select>` instead, see [Drop-down list](./inputs#drop-down-list).
+
+<!--@include: @/components/buttons-select/combo-box.md-->
+::: code-group
+<<< @/components/buttons-select/combo-box.md{html}[HTML]
+<<< @/styles/buttons-select.css#combo-box[CSS]
+:::
+
+## Multi-Selection (Many-of-Many)
+Choose multiple options at once.
+
+### List box
+
+<Baseline id="select" />
+
+`<select multiple>` is a list box: <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + click adds single items, <kbd>Shift</kbd> + click selects a range. `size` sets the number of visible rows. `option:checked` styles the selected items.
 
 <!--@include: @/components/buttons-select/select-multiple.md-->
 ::: code-group
 <<< @/components/buttons-select/select-multiple.md{html}[HTML]
+<<< @/styles/buttons-select.css#list-box[CSS]
 :::
 
----
+### Checkbox group
+
+Easier to discover than a list box, because every option shows its state. It uses the same styles as the radio group.
+
+<!--@include: @/components/buttons-select/checkbox-group.md-->
+::: code-group
+<<< @/components/buttons-select/checkbox-group.md{html}[HTML]
+<<< @/styles/buttons-select.css#radio-group[CSS (radio group)]
+:::
 
 ## Accessibility Considerations
 
