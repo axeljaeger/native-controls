@@ -21,7 +21,7 @@
   },
   "homepage": "https://github.com/axeljaeger/native-controls#readme",
   "devDependencies": {
-    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-footnote": "^4.1.0",
     "vitepress": "^1.6.4",
     "web-features": "^3.51.0"
   }
