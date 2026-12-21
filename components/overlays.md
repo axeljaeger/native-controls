@@ -14,6 +14,10 @@ The buttons in the examples use the `fancy-button` styles from [Buttons & Select
 
 ## Modal dialog
 
+<Baseline id="dialog" />
+<Baseline id="invoker-commands" />
+<Baseline id="dialog-closedby" />
+
 A dialog that blocks the rest of the application until the user answers, like `QMessageBox::question()`.
 
 - **Opening without JavaScript:** a button with `commandfor` and `command="show-modal"` opens the dialog (Invoker Commands).
@@ -29,6 +33,8 @@ A dialog that blocks the rest of the application until the user answers, like `Q
 :::
 
 ## Input dialog
+
+<Baseline id="dialog" />
 
 Since the dialog contains a normal form, it can hold any form fields, like `QInputDialog` or a custom settings dialog. With `method="dialog"` the form is not submitted anywhere, so its fields keep their values. In the `close` event, `new FormData(form)` collects all of them at once, keyed by their `name`.
 
@@ -54,6 +60,9 @@ if (await exec(renameDialog) === 'ok') { /* … */ }
 
 ## Popover
 
+<Baseline id="popover" />
+<Baseline id="anchor-positioning" />
+
 A popover is a non-modal overlay. A button with `popovertarget` opens and closes it, no JavaScript needed. By default (`popover` or `popover="auto"`) it closes again when the user clicks somewhere else or presses <kbd>Esc</kbd>, and only one such popover is open at a time.
 
 The button that opened the popover becomes its anchor, so `position-area` can place the popover right below it (see [Split button with menu](./buttons-select#split-button-with-menu)).
@@ -66,6 +75,8 @@ The button that opened the popover becomes its anchor, so `position-area` can pl
 
 ## Notification (manual popover)
 
+<Baseline id="popover" />
+
 With `popover="manual"`, the popover stays open until it is closed explicitly, by a button or by `hidePopover()` in JavaScript. Clicking elsewhere does not close it, and it does not close other popovers. That fits notifications and status messages. `role="status"` makes screen readers announce the text.
 
 <!--@include: @/components/overlays/popover-manual.md-->
@@ -75,6 +86,9 @@ With `popover="manual"`, the popover stays open until it is closed explicitly, b
 :::
 
 ## Tool tip
+
+<Baseline id="popover-hint" />
+<Baseline id="interest-invokers" />
 
 `popover="hint"` is made for tool tips: opening it does not close other popovers, such as an open menu. With `interestfor`, the browser shows the hint when the user hovers over or focuses the button, after a short delay, and hides it again afterwards. No JavaScript is involved.
 
@@ -88,9 +102,12 @@ The second button uses the `title` attribute, the classic tool tip. It works eve
 :::
 
 > [!WARNING]
-> `interestfor` is currently only available in Chrome and Edge (142 or newer). In other browsers, the first button shows no tool tip. Use `title` as well if the hint matters.
+> `interestfor` is currently only available in Chromium-based browsers such as Chrome and Edge. In other browsers, the first button shows no tool tip. Use `title` as well if the hint matters.
 
 ## Menu
+
+<Baseline id="popover" />
+<Baseline id="anchor-positioning" />
 
 A menu is a popover with a list of buttons. Each menu item can close the menu again with `popovertargetaction="hide"`. The styling is the same as in the [split button](./buttons-select#split-button-with-menu), except that this menu starts at the left edge of its button, like a menu in a menu bar.
 
@@ -103,20 +120,6 @@ A menu is a popover with a list of buttons. Each menu item can close the menu ag
 
 > [!NOTE]
 > Desktop menus can be navigated with the arrow keys. Native HTML has no such behavior yet, so this menu is navigated with <kbd>Tab</kbd>. If you need arrow keys, add a small script, or follow the `focusgroup` proposal, which aims to provide it natively.
-
-## Browser support
-
-| Feature | Chrome | Firefox | Safari |
-|---|---|---|---|
-| `<dialog>`, `<form method="dialog">` | yes | yes | yes |
-| `popover`, `popovertarget` | 114 | 125 | 17 |
-| `commandfor` / `command` | 135 | 144 | 26.2 |
-| `closedby` | 134 | 141 | 27.3 |
-| Anchor positioning (`position-area`) | 129 | 147 | 26 |
-| `popover="hint"` | 151 | 153 | 27.3 |
-| `interestfor` | 142 | – | – |
-
-Versions from [MDN browser compatibility data](https://github.com/mdn/browser-compat-data).
 
 ## Accessibility
 
