@@ -1,0 +1,139 @@
+/* MARK: Dialog
+*/
+/* #region dialog */
+.dialog {
+  min-width: 20rem;
+  max-width: min(32rem, 100vw - 2rem);
+  padding: 1.5rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .75rem;
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  /* Dim the page behind a modal dialog */
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  h3 {
+    margin: 0 0 .75rem;
+  }
+
+  form {
+    display: grid;
+    gap: .75rem;
+  }
+
+  label {
+    display: grid;
+    gap: .25rem;
+  }
+
+  label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  input:not([type="checkbox"]), select {
+    padding: .4rem .5rem;
+    border: 1px solid light-dark(#ccc, #4b5563);
+    border-radius: .4rem;
+    background: light-dark(white, #111827);
+  }
+
+  input[type="checkbox"] {
+    appearance: auto;
+  }
+}
+
+.dialog__buttons {
+  display: flex;
+  /* The default button comes first in the source, but is shown last */
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+/* #endregion dialog */
+
+/* MARK: Popover
+*/
+/* #region popover */
+.popover {
+  /* Place the popover below the button that opened it */
+  position-anchor: auto;
+  position-area: bottom span-right;
+  margin: .25rem 0 0;
+
+  padding: 1rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+  box-shadow: 0 4px 10px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
+
+  p {
+    margin: .5rem 0;
+  }
+}
+/* #endregion popover */
+
+/* MARK: Toast
+*/
+/* #region toast */
+.toast {
+  /* Popovers are centered by default: pin this one to the bottom right */
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1rem;
+  border: none;
+  border-radius: .5rem;
+  background: light-dark(#1f2937, #f3f4f6);
+  color: light-dark(white, #1f2937);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+  &:not(:popover-open) {
+    display: none;
+  }
+
+  button {
+    color: inherit;
+    cursor: pointer;
+  }
+}
+/* #endregion toast */
+
+/* MARK: Tooltip
+*/
+/* #region tooltip */
+.tooltip {
+  /* Place the tooltip above the element it describes */
+  position-anchor: auto;
+  position-area: top;
+  margin: 0 0 .25rem;
+
+  padding: .25rem .5rem;
+  border: none;
+  border-radius: .25rem;
+  background: light-dark(#1f2937, #f3f4f6);
+  color: light-dark(white, #1f2937);
+  font-size: .85rem;
+}
+/* #endregion tooltip */
+
+/* MARK: Menu button
+*/
+/* #region menu-button */
+/* The split button menu aligns to the right edge of its toggle.
+   A menu bar style menu starts at the left edge instead. */
+ul[role="menu"][popover].menu-start {
+  left: anchor(left);
+  right: auto;
+}
+/* #endregion menu-button */

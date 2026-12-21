@@ -9,6 +9,10 @@ export default defineConfig({
   description: "Showcase of Native HTML Controls",
   appearance: 'force-auto', // oder 'force-dark', 'dark', false
   srcExclude: ['README.md', 'playground/**'],
+  head: [
+    // Icon font used by several examples, see guides/icons
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }]
+  ],
     markdown: {
     config: (md) => {
       md.use(footnote)
@@ -31,12 +35,12 @@ export default defineConfig({
         text: 'Components',
         items: [
           { text: 'Controls & Selection', link: '/components/buttons-select' },
+          { text: 'Dialogs & Overlays', link: '/components/overlays' },
           // { text: 'Input Fields', link: '/input' },
           // { text: 'Form Structure & Validation', link: '/form' },
           // { text: 'Icons & Symbol Techniques', link: '/icons' },
           // { text: 'Containers & Layout Components', link: '/containers' },
           // { text: 'Navigation & Focus', link: '/navigation' },
-          // { text: 'Overlays & Helpers', link: '/overlays' },
           // { text: 'Windows & System Dialogs', link: '/windows' },
         ]
       },
