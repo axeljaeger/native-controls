@@ -5,6 +5,7 @@ const pages = [
   'introduction',
   'components/buttons-select',
   'components/inputs',
+  'components/web-components',
   'components/collapsible',
   'components/overlays',
   'components/canvas',

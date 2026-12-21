@@ -49,6 +49,52 @@ test.describe('Inputs', () => {
   })
 })
 
+test.describe('Custom Form Controls', () => {
+  test('rating input takes part in validation, submit and reset', async ({ page }) => {
+    await page.goto('components/web-components')
+    const rating = page.locator('#page-rating')
+    const form = page.locator('.rating-form')
+    const output = form.locator('output')
+    await expect.poll(() => page.evaluate(() => !!customElements.get('rating-input'))).toBe(true)
+
+    // required: an empty rating blocks the submit
+    await form.getByRole('button', { name: 'Send' }).click()
+    await expect(output).toHaveText('–')
+    expect(await rating.evaluate((el) => el.checkValidity())).toBe(false)
+
+    // keyboard sets the value, the form submits it
+    await rating.focus()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowRight')
+    await form.locator('input[name="comment"]').fill('nice')
+    await form.getByRole('button', { name: 'Send' }).click()
+    await expect(output).toHaveText('{"rating":"2","comment":"nice"}')
+
+    // reset restores the default
+    await form.getByRole('button', { name: 'Reset' }).click()
+    await expect.poll(() => rating.evaluate((el) => el.value)).toBe('0')
+  })
+
+  test('label points at the rating input', async ({ page }) => {
+    await page.goto('components/web-components')
+    await expect.poll(() => page.evaluate(() => document.querySelector('label[for="page-rating"]').control?.localName)).toBe('rating-input')
+  })
+
+  test('a disabled fieldset disables the rating input', async ({ page }) => {
+    await page.goto('components/web-components')
+    const coffee = page.locator('rating-input[name="coffee"]')
+    await expect.poll(() => page.evaluate(() => !!customElements.get('rating-input'))).toBe(true)
+    await page.getByLabel('Disable the fieldset').check()
+    await coffee.focus()
+    await page.keyboard.press('Home')
+    expect(await coffee.evaluate((el) => el.value)).toBe('4')
+    await page.getByLabel('Disable the fieldset').uncheck()
+    await coffee.focus()
+    await page.keyboard.press('Home')
+    expect(await coffee.evaluate((el) => el.value)).toBe('0')
+  })
+})
+
 test.describe('Collapsible & Accordion', () => {
   test('exclusive accordion keeps only one section open', async ({ page }) => {
     await page.goto('components/collapsible')
