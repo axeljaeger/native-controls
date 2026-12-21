@@ -35,9 +35,9 @@ export default defineConfig({
         text: 'Components',
         items: [
           { text: 'Controls & Selection', link: '/components/buttons-select' },
+          { text: 'Inputs', link: '/components/inputs' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
-          // { text: 'Input Fields', link: '/input' },
           // { text: 'Form Structure & Validation', link: '/form' },
           // { text: 'Icons & Symbol Techniques', link: '/icons' },
           // { text: 'Containers & Layout Components', link: '/containers' },
