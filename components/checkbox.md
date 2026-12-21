@@ -10,7 +10,7 @@ onMounted(async () => {
 
 # Checkbox
 
-A checkbox is the web's `QCheckBox`: `<input type="checkbox">`, ideally wrapped in a `<label>` so the text is clickable too. Its look can be changed in several steps, from one CSS line to a designer's animation. In every step, the real checkbox stays in the page: it keeps keyboard handling, focus, the checked state and form submission. Only its drawing changes.
+On the web, a checkbox is `<input type="checkbox">`, ideally wrapped in a `<label>` so the text is clickable too. Its look can be changed in several steps, from one CSS line to a designer's animation. In every step, the real checkbox stays in the page: it keeps keyboard handling, focus, the checked state and form submission. Only its drawing changes.
 
 ## Accent color
 
@@ -38,7 +38,7 @@ To draw the box yourself, hide the native checkbox visually (it stays focusable 
 
 ## Icon toggle
 
-An icon-only checkbox, like the eye that shows and hides a layer in Photoshop or GIMP. Both icons sit in the same grid cell, and the checked state decides which one is visible. A short slide makes the change noticeable. `aria-label` names the checkbox, because there is no visible text.
+An icon-only checkbox, like the eye that shows and hides a layer in an image editor. Both icons sit in the same grid cell, and the checked state decides which one is visible. A short slide makes the change noticeable. `aria-label` names the checkbox, because there is no visible text.
 
 <Baseline id="has" />
 

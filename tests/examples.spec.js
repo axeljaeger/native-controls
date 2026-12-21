@@ -49,6 +49,26 @@ test.describe('Inputs', () => {
   })
 })
 
+test.describe('Checkbox', () => {
+  test('icon toggle swaps its icon when clicked', async ({ page }) => {
+    await page.goto('components/checkbox')
+    const toggle = page.locator('.icon-toggle').nth(1)
+    const input = toggle.locator('input')
+    await expect(toggle.locator('.icon-toggle__off')).toBeVisible()
+    await toggle.click()
+    await expect(input).toBeChecked()
+    await expect(toggle.locator('.icon-toggle__on')).toBeVisible()
+  })
+
+  test('lottie checkbox renders its animation and toggles', async ({ page }) => {
+    await page.goto('components/checkbox')
+    const box = page.locator('.lottie-checkbox').first()
+    await expect(box.locator('.lottie-checkbox__animation svg')).toBeVisible()
+    await box.click()
+    await expect(box.locator('input')).toBeChecked()
+  })
+})
+
 test.describe('Custom Form Controls', () => {
   test('rating input takes part in submit, reset and validation', async ({ page }) => {
     await page.goto('components/web-components')
