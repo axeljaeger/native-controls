@@ -1,6 +1,6 @@
 # Collapsible & Accordion
 
-Sections the user can expand and collapse, like an expander in GTK, a collapsible group box, or the sections of a settings dialog. HTML has a native element for that: `<details>` with a `<summary>` as its always visible header. Opening, closing, keyboard handling (<kbd>Enter</kbd> / <kbd>Space</kbd> on the summary) and the expanded state for screen readers come for free.
+Sections the user can expand and collapse, like an expander, a collapsible group box, or the sections of a settings dialog. HTML has a native element for that: `<details>` with a `<summary>` as its always visible header. Opening, closing, keyboard handling (<kbd>Enter</kbd> / <kbd>Space</kbd> on the summary) and the expanded state for screen readers come for free.
 
 ## Collapsible
 

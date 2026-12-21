@@ -4,7 +4,7 @@ Form controls for entering or choosing a value. This chapter covers controls who
 
 ## Switch
 
-An on/off switch like the toggles in system settings, `QCheckBox` drawn as a switch, or `GtkSwitch`. Semantically it is a checkbox whose change takes effect immediately.
+An on/off switch like the toggles in system settings or the switch control of a desktop toolkit. Semantically it is a checkbox whose change takes effect immediately.
 
 ### Native switch
 
@@ -34,7 +34,7 @@ Until the native switch is available everywhere, a checkbox with `appearance: no
 
 ## Drop-down list
 
-The web counterpart of a `QComboBox` or `GtkDropDown` without editing is `<select>`.
+The web counterpart of a non-editable combo box or drop-down list is `<select>`.
 
 ### Native select
 

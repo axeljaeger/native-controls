@@ -1,7 +1,7 @@
 # copilot-instruction.md
 
 > **Purpose**  
-> You are assisting in a VitePress site that demonstrates how to recreate classic desktop-UI concepts (Qt/GTK/WinForms patterns) using primarily **plain HTML + CSS**. The audience is developers new to web UIs coming from classic UI toolkits. Favor **native HTML** and **modern platform APIs** (e.g., Popover, `<dialog>`, `details/summary`) over scripts. If something isn’t fully supported yet, **choose the forward path** and mention progressive enhancement briefly.
+> You are assisting in a VitePress site that demonstrates how to recreate classic desktop-UI concepts using primarily **plain HTML + CSS**. The audience is developers new to web UIs coming from classic UI toolkits of any kind. Do **not** compare with a specific framework or name its classes (no Qt, GTK, WinForms, …); describe desktop concepts generically ("modal dialog", "combo box", "default button"). Favor **native HTML** and **modern platform APIs** (e.g., Popover, `<dialog>`, `details/summary`) over scripts. If something isn’t fully supported yet, **choose the forward path** and mention progressive enhancement briefly.
 
 ---
 

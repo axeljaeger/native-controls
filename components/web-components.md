@@ -7,15 +7,15 @@ onMounted(() => import('./web-components/rating-input.js'))
 
 # Custom Form Controls
 
-Sometimes no native element fits, and you need your own control, the way you would subclass `QWidget` for a custom editor. On the web, a **custom element** is that subclass: a class that extends `HTMLElement` and gets its own tag. With `static formAssociated = true` and **`ElementInternals`**, it also becomes a real form field: the form submits its value, validates it, resets it, and `<label>` and `<fieldset disabled>` work with it, just like with `<input>`.
+Sometimes no native element fits, and you need your own control, the way you would subclass a widget class for a custom editor in a desktop toolkit. On the web, a **custom element** is that subclass: a class that extends `HTMLElement` and gets its own tag. With `static formAssociated = true` and **`ElementInternals`**, it also becomes a real form field: the form submits its value, validates it, resets it, and `<label>` and `<fieldset disabled>` work with it, just like with `<input>`.
 
 | Desktop | Web |
 |---|---|
-| Subclass of `QWidget` / `UserControl` | `class … extends HTMLElement` + `customElements.define()` |
+| Subclass of the toolkit's widget class | `class … extends HTMLElement` + `customElements.define()` |
 | Internal child widgets | Shadow DOM |
-| `Q_PROPERTY` for the value | `value` getter / setter |
-| Validator, `hasAcceptableInput()` | `internals.setValidity()` |
-| Style sheet hooks, object names | `::part()`, custom states with `:state()` |
+| Property for the value | `value` getter / setter |
+| Input validator | `internals.setValidity()` |
+| Style hooks for inner parts and states | `::part()`, custom states with `:state()` |
 
 ## A rating control
 

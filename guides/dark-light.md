@@ -1,6 +1,6 @@
 # Dark & Light
 
-Desktop toolkits follow the system theme on their own: a Qt or GTK app turns dark when the user switches the system to dark mode. On the web you get the same behavior with two small building blocks, `color-scheme` and `light-dark()`.
+Desktop toolkits follow the system theme on their own: a native app turns dark when the user switches the system to dark mode. On the web you get the same behavior with two small building blocks, `color-scheme` and `light-dark()`.
 
 In general, do not implement your own theme switcher. The operating system already has one, and users expect web apps to follow it.
 
