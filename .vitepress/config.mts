@@ -55,7 +55,7 @@ export default defineConfig({
       {
         text: 'Components',
         items: [
-          { text: 'Controls & Selection', link: '/components/buttons-select' },
+          { text: 'Buttons & Selection', link: '/components/buttons-select' },
           { text: 'Checkbox', link: '/components/checkbox' },
           { text: 'Inputs', link: '/components/inputs' },
           { text: 'Custom Form Controls', link: '/components/web-components' },

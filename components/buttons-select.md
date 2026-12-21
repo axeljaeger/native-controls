@@ -1,23 +1,41 @@
 
 # Buttons & Selection
 
+Push buttons, tool buttons, check boxes, radio buttons and lists: the controls that trigger an action or choose between options.
+
 ## Buttons
-Elements that trigger an immediate action. Styles are reset to the browser's default style.
+
+<Baseline id="button" />
+
+`<button>` is the push button. It is focusable, reacts to <kbd>Enter</kbd> and <kbd>Space</kbd>, and screen readers announce it as a button, all without extra code. Never use a clickable `<div>` instead: it gets none of that.
+
+VitePress resets the look of buttons, so the plain examples on this page bring the browser's own style back with `all: revert`.
 
 <!--@include: @/components/buttons-select/button-simple.md-->
 ::: code-group
 <<< @/components/buttons-select/button-simple.md{html}[HTML]
+<<< @/styles/buttons-select.css#native-button[CSS]
 :::
 
-### Predefines roles
-Buttons can have predefined actions for forms.
+### Button types in a form
+
+Inside a `<form>`, the `type` attribute decides what a button does, like the default and reset buttons of a desktop dialog:
+
+- `type="submit"` (the default) sends the form. <kbd>Enter</kbd> in a text field presses the first submit button.
+- `type="reset"` restores the initial values of all fields.
+- `type="button"` does nothing on its own. Use it for buttons that only run your own code, so they never submit the form by accident.
+
+Change the text, then try *Reset* and *Submit*.
 
 <!--@include: @/components/buttons-select/button-roles.md-->
 ::: code-group
 <<< @/components/buttons-select/button-roles.md{html}[HTML]
+<<< @/styles/buttons-select.css#native-button[CSS]
 :::
 
 ### Styling buttons
+
+A button can be styled completely with CSS. Keep the states visible: `:hover` for the mouse, `:active` while pressed, and `:focus-visible` for keyboard focus. `:focus-visible` shows the focus ring only when the user navigates with the keyboard, not after every click.
 
 <!--@include: @/components/buttons-select/button-styled.md-->
 ::: code-group
@@ -26,24 +44,25 @@ Buttons can have predefined actions for forms.
 :::
 
 ### Button with icon
-You can put arbitrary HTML elements inside the button, such das icons. Make sure to adjust the spacing, for example using flex-box.
 
-Here, an icon from an icon font is used, see [Icons](../guides/icons).
+A button can contain any inline content, such as an icon next to the text. Flexbox with `gap` keeps icon and text aligned and spaced. The icon comes from an icon font and is marked `aria-hidden="true"`, because the text already names the button. See [Icons](../guides/icons) for other ways to add icons.
 
 <!--@include: @/components/buttons-select/button-styled-icon.md-->
-
 ::: code-group
 <<< @/components/buttons-select/button-styled-icon.md{html}[HTML]
 <<< @/styles/buttons-select.css#styled-button-icon[CSS]
+<<< @/styles/buttons-select.css#styled-button[CSS (button)]
 :::
 
-### Different visual roles
+### Visual roles
+
+Primary, secondary and destructive actions get their own color, so the main action of a dialog stands out and a dangerous one is easy to recognize. The color is only a hint: the button text must still say what happens.
 
 <!--@include: @/components/buttons-select/button-styled-visual-roles.md-->
-
 ::: code-group
 <<< @/components/buttons-select/button-styled-visual-roles.md{html}[HTML]
 <<< @/styles/buttons-select.css#role-buttons[CSS]
+<<< @/styles/buttons-select.css#native-button[CSS (row)]
 :::
 
 ### Split button with menu
@@ -67,6 +86,9 @@ The menu is a popover. Its toggle button, the one with `popovertarget`, automati
 
 
 ### Toolbar button
+
+A tool button shows only an icon. Without visible text it needs an accessible name: `aria-label` names it for screen readers, `title` shows the same text as a tool tip.
+
 <!--@include: @/components/buttons-select/button-toolbutton.md-->
 
 ::: code-group
@@ -75,15 +97,16 @@ The menu is a popover. Its toggle button, the one with `popovertarget`, automati
 :::
 
 
-## Toggle Controls (On/Off, Many-of-Many)
-Allow toggling of states or selecting multiple options:
+## Toggle Controls (On/Off)
+
+<Baseline id="input-checkbox" />
+
+A check box switches one option on or off. Wrap it in a `<label>`, so the text is clickable too and names the check box for screen readers.
 
 <!--@include: @/components/buttons-select/checkbox-label.md-->
 ::: code-group
 <<< @/components/buttons-select/checkbox-label.md{html}[HTML]
 :::
-
-HTML label element ensures that the label is also clickable
 
 ### Toggle button in a toolbar
 A checkbox wrapped in a label can look like a checkable tool button. The checkbox itself is hidden, but still handles clicks, keyboard and the checked state.
@@ -94,11 +117,11 @@ A checkbox wrapped in a label can look like a checkable tool button. The checkbo
 <<< @/styles/buttons-select.css#toolbar-toggle[CSS]
 :::
 
-### Styling checkbox
+### Styling check boxes
 
 Recoloring, an animated check mark, icon toggles and Lottie animations are shown in the [Checkbox](./checkbox) chapter.
 
-### Mobile style switcher
+### Switch
 
 An on/off switch is a checkbox in disguise. See [Switch](./inputs#switch) for a native and a CSS version.
 
@@ -188,4 +211,7 @@ Easier to discover than a list box, because every option shows its state. It use
 
 ## Related Topics
 
-- [Icons](../guides/icons) – for visual enhancement of controls
+- [Checkbox](./checkbox): recolored, animated and icon check boxes
+- [Inputs](./inputs): switch and drop-down list
+- [Dialogs & Overlays](./overlays): menus and popovers
+- [Icons](../guides/icons): icon fonts, inline SVG and masks

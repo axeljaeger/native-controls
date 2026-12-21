@@ -1,2 +1,1 @@
-<input type="checkbox" id="terms">
-<label for="terms">Accept terms</label>
+<label><input type="checkbox" name="terms"> Accept terms</label>
