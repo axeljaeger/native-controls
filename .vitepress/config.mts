@@ -64,6 +64,7 @@ export default defineConfig({
           { text: 'Checkbox', link: '/components/checkbox' },
           { text: 'Inputs', link: '/components/inputs' },
           { text: 'Progress, Slider & Meter', link: '/components/progress' },
+          { text: 'Lists, Tables & Trees', link: '/components/lists' },
           { text: 'Custom Form Controls', link: '/components/web-components' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
