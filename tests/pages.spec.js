@@ -10,6 +10,7 @@ const pages = [
   'components/web-components',
   'components/collapsible',
   'components/overlays',
+  'components/windows',
   'components/canvas',
   'guides/dark-light',
   'guides/icons',

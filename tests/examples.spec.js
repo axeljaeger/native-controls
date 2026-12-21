@@ -115,6 +115,50 @@ test.describe('Custom Form Controls', () => {
   })
 })
 
+test.describe('Windows & Panels', () => {
+  test('splitter sidebar can be resized with its grip', async ({ page, browserName }) => {
+    // The position of the resize grip differs per engine; the drag is only verified in Chromium
+    test.skip(browserName !== 'chromium', 'resize grip drag only verified in Chromium')
+    await page.goto('components/windows')
+    const sidebar = page.locator('.ide__sidebar')
+    await sidebar.scrollIntoViewIfNeeded()
+    const box = await sidebar.boundingBox()
+    await page.mouse.move(box.x + box.width - 3, box.y + box.height - 3)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width + 100, box.y + box.height - 3, { steps: 5 })
+    await page.mouse.up()
+    expect((await sidebar.boundingBox()).width).toBeGreaterThan(box.width + 50)
+  })
+
+  test('tool window opens, moves by its title bar and closes', async ({ page }) => {
+    await page.goto('components/windows')
+    const win = page.locator('#color-window')
+    await page.getByRole('button', { name: 'Show colors' }).click()
+    await expect(win).toBeVisible()
+    const title = win.locator('.tool-window__title span')
+    const before = await win.boundingBox()
+    const t = await title.boundingBox()
+    await page.mouse.move(t.x + 5, t.y + 5)
+    await page.mouse.down()
+    await page.mouse.move(t.x + 205, t.y + 85, { steps: 8 })
+    await page.mouse.up()
+    const after = await win.boundingBox()
+    expect(Math.round(after.x - before.x)).toBe(200)
+    expect(Math.round(after.y - before.y)).toBe(80)
+    await win.getByRole('button', { name: 'Close' }).click()
+    await expect(win).toBeHidden()
+  })
+
+  test('own window button reflects Document Picture-in-Picture support', async ({ page }) => {
+    await page.goto('components/windows')
+    const button = page.locator('#clock-window-button')
+    const supported = await page.evaluate(() => 'documentPictureInPicture' in window)
+    if (supported) await expect(button).toBeEnabled()
+    else await expect(button).toBeDisabled()
+    await expect(page.locator('#clock-panel output')).not.toHaveText('--:--:--')
+  })
+})
+
 test.describe('Collapsible & Accordion', () => {
   test('exclusive accordion keeps only one section open', async ({ page }) => {
     await page.goto('components/collapsible')
