@@ -1,9 +1,9 @@
 # Checkbox
 
-<input type="checkbox">Click</input>
+<label><input type="checkbox"> Click</label>
 
 ```html
-<input type="checkbox">Click</input>
+<label><input type="checkbox"> Click</label>
 ```
 
 ## Icon toggle

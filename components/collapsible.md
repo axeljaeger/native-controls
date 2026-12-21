@@ -1,17 +1,19 @@
 # Collapsible
 
-<detail>
-<summary>
-Summary
-</summary>
+<details>
+<summary>Summary</summary>
 Detail
-</detail>
+</details>
 
-
-detail / Summary
+```html
+<details>
+<summary>Summary</summary>
+Detail
+</details>
+```
 
 ## Styling
 
-## Exclusive Collapsibles (Accordeon)
+## Exclusive Collapsibles (Accordion)
 
 Same name
