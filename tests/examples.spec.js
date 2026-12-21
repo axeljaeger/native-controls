@@ -1,0 +1,205 @@
+import { test, expect } from './fixtures.js'
+
+// Feature checks, so that each test expects what this browser can do
+const supports = {
+  interestFor: (page) => page.evaluate(() => 'interestForElement' in HTMLButtonElement.prototype),
+  htmlInCanvas: (page) => page.evaluate(() => 'drawElementImage' in CanvasRenderingContext2D.prototype),
+}
+
+test.describe('Buttons & Selection', () => {
+  test('split button opens its menu right below the toggle', async ({ page }) => {
+    await page.goto('components/buttons-select')
+    const toggle = page.locator('#save-toggle')
+    const menu = page.locator('#save-options')
+    await toggle.click()
+    await expect(menu).toBeVisible()
+    const t = await toggle.boundingBox()
+    const m = await menu.boundingBox()
+    // Anchored below the toggle, right edges aligned
+    expect(Math.abs(m.y - (t.y + t.height))).toBeLessThan(12)
+    expect(Math.abs(m.x + m.width - (t.x + t.width))).toBeLessThan(4)
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+  })
+
+  test('toolbar toggle switches on and off', async ({ page }) => {
+    await page.goto('components/buttons-select')
+    const toggle = page.locator('.toolbar-toggle').first()
+    const input = toggle.locator('input')
+    await toggle.click()
+    await expect(input).toBeChecked()
+    await toggle.click()
+    await expect(input).not.toBeChecked()
+  })
+})
+
+test.describe('Inputs', () => {
+  test('switch toggles when its label is clicked', async ({ page }) => {
+    await page.goto('components/inputs')
+    const bluetooth = page.locator('label.switch', { hasText: 'Bluetooth' })
+    await bluetooth.click()
+    await expect(bluetooth.locator('input')).toBeChecked()
+  })
+
+  test('custom select keeps its value', async ({ page }) => {
+    await page.goto('components/inputs')
+    const select = page.locator('select.custom-select')
+    await select.selectOption('busy')
+    await expect(select).toHaveValue('busy')
+  })
+})
+
+test.describe('Collapsible & Accordion', () => {
+  test('exclusive accordion keeps only one section open', async ({ page }) => {
+    await page.goto('components/collapsible')
+    const items = page.locator('details[name="settings"]')
+    await expect(items.nth(0)).toHaveAttribute('open', '')
+    await items.nth(1).locator('summary').click()
+    await expect(items.nth(1)).toHaveAttribute('open', '')
+    await expect(items.nth(0)).not.toHaveAttribute('open', '')
+  })
+})
+
+test.describe('Dialogs & Overlays', () => {
+  test('modal dialog returns the pressed button', async ({ page }) => {
+    await page.goto('components/overlays')
+    await page.getByRole('button', { name: 'Close document…' }).click()
+    const dialog = page.locator('#save-dialog')
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('button', { name: "Don't save" }).click()
+    await expect(dialog).toBeHidden()
+    await expect(page.locator('#save-result')).toHaveText('discard')
+  })
+
+  test('Esc dismisses the modal dialog without a result', async ({ page }) => {
+    await page.goto('components/overlays')
+    await page.getByRole('button', { name: 'Close document…' }).click()
+    await expect(page.locator('#save-dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#save-dialog')).toBeHidden()
+    await expect(page.locator('#save-result')).toHaveText('dismissed')
+  })
+
+  test('input dialog collects its form data', async ({ page }) => {
+    await page.goto('components/overlays')
+    await page.getByRole('button', { name: 'Rename…' }).click()
+    const dialog = page.locator('#rename-dialog')
+    await dialog.getByLabel('New name').fill('report.txt')
+    await dialog.getByRole('button', { name: 'Rename' }).click()
+    await expect(dialog).toBeHidden()
+    await expect(page.locator('#rename-result')).toHaveText('{"filename":"report.txt","encoding":"UTF-8","open":"on"}')
+  })
+
+  test('popover opens below its button and closes', async ({ page }) => {
+    await page.goto('components/overlays')
+    const button = page.getByRole('button', { name: 'Show details' })
+    const popover = page.locator('#info-popover')
+    await button.click()
+    await expect(popover).toBeVisible()
+    const b = await button.boundingBox()
+    const p = await popover.boundingBox()
+    expect(Math.abs(p.y - (b.y + b.height))).toBeLessThan(12)
+    await popover.getByRole('button', { name: 'Close' }).click()
+    await expect(popover).toBeHidden()
+  })
+
+  test('manual popover stays open on outside click', async ({ page }) => {
+    await page.goto('components/overlays')
+    await page.locator('[popovertarget="saved-toast"][popovertargetaction="show"]').click()
+    const toast = page.locator('#saved-toast')
+    await expect(toast).toBeVisible()
+    await page.locator('h1').click()
+    await expect(toast).toBeVisible()
+    await toast.getByRole('button', { name: 'Dismiss' }).click()
+    await expect(toast).toBeHidden()
+  })
+
+  test('tool tip appears on hover where interestfor is supported', async ({ page }) => {
+    await page.goto('components/overlays')
+    await page.getByRole('button', { name: 'Bold' }).hover()
+    const tip = page.locator('#bold-tip')
+    if (await supports.interestFor(page)) {
+      await expect(tip).toBeVisible()
+    } else {
+      // Without interestfor the hint never opens; the page says so
+      await page.waitForTimeout(1000)
+      await expect(tip).toBeHidden()
+    }
+  })
+
+  test('menu item closes the menu', async ({ page }) => {
+    await page.goto('components/overlays')
+    await page.getByRole('button', { name: 'File' }).click()
+    const menu = page.locator('#file-menu')
+    await expect(menu).toBeVisible()
+    await menu.getByRole('menuitem', { name: 'New' }).click()
+    await expect(menu).toBeHidden()
+  })
+})
+
+test.describe('Canvas & Overlays', () => {
+  test('sketch pad draws with the pointer', async ({ page }) => {
+    await page.goto('components/canvas')
+    const canvas = page.locator('#sketch-canvas')
+    await canvas.scrollIntoViewIfNeeded()
+    const box = await canvas.boundingBox()
+    await page.mouse.move(box.x + 100, box.y + 150)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 300, box.y + 200, { steps: 10 })
+    await page.mouse.up()
+    const painted = await canvas.evaluate((c) =>
+      c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((value) => value !== 0))
+    expect(painted).toBe(true)
+  })
+
+  test('rotated card can be typed into', async ({ page }) => {
+    await page.goto('components/canvas')
+    test.skip(!(await supports.htmlInCanvas(page)), 'needs HTML-in-Canvas')
+    const input = page.locator('.note-card input[name="title"]')
+    await input.scrollIntoViewIfNeeded()
+    const box = await input.boundingBox()
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await page.keyboard.press('End')
+    await page.keyboard.type(' and eggs')
+    await expect(input).toHaveValue('Buy milk and eggs')
+  })
+
+  test('node menu and rename dialog work from inside the canvas', async ({ page }) => {
+    await page.goto('components/canvas')
+    test.skip(!(await supports.htmlInCanvas(page)), 'needs HTML-in-Canvas')
+    const button = page.locator('.node').nth(1).getByRole('button', { name: 'Node actions' })
+    await button.scrollIntoViewIfNeeded()
+    const box = await button.boundingBox()
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    const menu = page.locator('#node-menu-2')
+    await expect(menu).toBeVisible()
+    await menu.getByRole('menuitem', { name: 'Rename…' }).click()
+    const dialog = page.locator('#node-rename')
+    await expect(dialog.getByLabel('Name')).toHaveValue('Blur')
+    await dialog.getByLabel('Name').fill('Gaussian blur')
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.node').nth(1).locator('.node__title')).toHaveText('Gaussian blur')
+  })
+
+  test('planet label opens its fact sheet', async ({ page }) => {
+    await page.goto('components/canvas')
+    test.skip(!(await supports.htmlInCanvas(page)), 'needs HTML-in-Canvas')
+    await page.locator('#solar-canvas').scrollIntoViewIfNeeded()
+    await page.locator('#solar-pause').click()
+    const label = page.locator('.planet-label[popovertarget="planet-earth"]')
+    // Wait until three.js has placed the label in the scene
+    await expect.poll(() => label.evaluate((el) => el.parentNode.getElementTransform(el).isIdentity)).toBe(false)
+    const box = await label.boundingBox()
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(page.locator('#planet-earth')).toBeVisible()
+  })
+
+  test('without HTML-in-Canvas, three.js is not loaded', async ({ page }) => {
+    const requests = []
+    page.on('request', (request) => requests.push(request.url()))
+    await page.goto('components/canvas')
+    test.skip(await supports.htmlInCanvas(page), 'browser has HTML-in-Canvas')
+    await page.waitForLoadState('networkidle')
+    expect(requests.filter((url) => url.includes('solar-system'))).toEqual([])
+  })
+})
