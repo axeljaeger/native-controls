@@ -5,6 +5,7 @@ import '../../styles/buttons-select.css'
 import '../../styles/collapsible.css'
 import '../../styles/inputs.css'
 import '../../styles/overlays.css'
+import '../../styles/canvas.css'
 import '../../styles/dark-light.css'
 
 export default {

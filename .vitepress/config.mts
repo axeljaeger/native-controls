@@ -38,6 +38,7 @@ export default defineConfig({
           { text: 'Inputs', link: '/components/inputs' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
+          { text: 'Canvas & Overlays', link: '/components/canvas' },
           // { text: 'Form Structure & Validation', link: '/form' },
           // { text: 'Icons & Symbol Techniques', link: '/icons' },
           // { text: 'Containers & Layout Components', link: '/containers' },
