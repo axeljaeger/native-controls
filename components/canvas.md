@@ -132,9 +132,14 @@ Menus, tool tips and dialogs live outside the canvas, in the top layer. Anchor p
 <Baseline id="canvas-html" />
 <Baseline id="anchor-positioning" />
 
-An animation: the planets are drawn by the canvas, and each label is a `<button>` that moves along with its planet. Click a label (or <kbd>Tab</kbd> to it and press <kbd>Enter</kbd>) to open a fact sheet. The fact sheet is a popover anchored to the moving label, so it travels with it.
+A 3D scene with [three.js](https://threejs.org/): the planets are WebGL spheres, and each label is a `<button>` that floats above its planet. Click a label (or <kbd>Tab</kbd> to it and press <kbd>Enter</kbd>) to open a fact sheet, a popover anchored to the moving label.
 
-The animation loop is the `paint` handler itself: it draws one frame and calls `requestPaint()` for the next one, like `requestAnimationFrame()`. With *Pause*, or when the system asks for reduced motion, it stops asking.
+In WebGL, HTML is drawn as a texture instead of with `drawElementImage()`. three.js (0.188 or newer) wraps this:
+
+- `new THREE.HTMLTexture(button)` turns the button into a texture and updates it whenever the button changes, for example on hover or focus. Under the hood it uses `texElementSubImage2D()`.
+- A 2D context knows where it drew an element, WebGL does not. `InteractionManager` computes where each label plane ends up on screen and passes that to `canvas.updateElementGeometry()`. Clicks, focus and the anchored popover then follow the label through the 3D scene.
+
+*Pause* stops the orbits; with reduced motion enabled in the system, the scene starts paused.
 
 <!--@include: @/components/canvas/solar-system.md-->
 ::: code-group
@@ -153,4 +158,4 @@ The animation loop is the `paint` handler itself: it draws one frame and calls `
 
 - For privacy, the browser leaves some things out of the drawing: images and fonts from other origins without CORS, spelling markers, and the styling of visited links.
 - The `paint` event is only available as a property (`canvas.onpaint = …`) or with `addEventListener('paint', …)`. An inline `onpaint="…"` attribute does not work.
-- In WebGL and WebGPU, `texElementSubImage2D()` and `drawElementImageToTexture()` put HTML on a texture, for example on a 3D object. See the [WICG demos](https://github.com/WICG/html-in-canvas#demos).
+- In WebGPU, `drawElementImageToTexture()` puts HTML on a texture, like `texElementSubImage2D()` in WebGL. See the [WICG demos](https://github.com/WICG/html-in-canvas#demos).
