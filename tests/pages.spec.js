@@ -3,8 +3,10 @@ import { test, expect } from './fixtures.js'
 const pages = [
   '',
   'introduction',
+  'resources',
   'components/buttons-select',
   'components/inputs',
+  'components/checkbox',
   'components/web-components',
   'components/collapsible',
   'components/overlays',

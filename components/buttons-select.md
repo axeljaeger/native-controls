@@ -95,30 +95,8 @@ A checkbox wrapped in a label can look like a checkable tool button. The checkbo
 :::
 
 ### Styling checkbox
-Change tickbox using emoji
 
-Icon only: Ex: visibility toggle in a layer list
-
-Animations for transitioning
-- Up down
-- Only down
-  - Maybe without clip but fade?
-- Same for horizontal
-- 90 degree rotate with fade
-- Cube transition
-- Zoom in/out
-- Flip
-- Fade
-Without clip:
-- Zoom out fade / reveal
-
-
-Lottie animation?
-- Opening Eye?
-- 
-
-
-
+Recoloring, an animated check mark, icon toggles and Lottie animations are shown in the [Checkbox](./checkbox) chapter.
 
 ### Mobile style switcher
 
