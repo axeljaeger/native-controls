@@ -1,3 +1,18 @@
+/* MARK: Native
+   VitePress resets button styles, so the examples bring the browser's own look back */
+/* #region native-button */
+.native-button {
+  all: revert;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1ex;
+}
+/* #endregion native-button */
+
 /* MARK: Styled  
 */
 /* #region styled-button */

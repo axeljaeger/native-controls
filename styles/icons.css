@@ -1,0 +1,75 @@
+/* MARK: Common
+   Layout of the icon examples and shared sizes and colors */
+/* #region icon-common */
+.icon-demo {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: 1.5rem;
+}
+
+/* Icons follow the font size and the text color, like text */
+.icon-large {
+  font-size: 2.5rem;
+}
+
+.icon-accent {
+  color: #3b82f6;
+}
+/* #endregion icon-common */
+
+/* MARK: Inline SVG */
+/* #region inline-svg */
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.icon-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+/* #endregion inline-svg */
+
+/* MARK: CSS mask
+   The SVG file is only used as a stencil; the color comes from background-color */
+/* #region css-mask */
+.mask-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.mask-icon--star {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z'/%3E%3C/svg%3E");
+}
+/* #endregion css-mask */
+
+/* MARK: Image */
+/* #region img-icon */
+.img-icon {
+  width: 1em;
+  height: 1em;
+}
+/* #endregion img-icon */
+
+/* MARK: SVG sprite
+   The sprite only holds definitions, so it takes no space */
+/* #region svg-sprite */
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Same size as the icon font glyphs in the other tool buttons */
+.icon--tool {
+  font-size: 24px;
+}
+/* #endregion svg-sprite */

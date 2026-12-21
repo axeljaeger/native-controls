@@ -22,6 +22,17 @@ test.describe('Buttons & Selection', () => {
     await expect(menu).toBeHidden()
   })
 
+  test('form buttons submit and reset', async ({ page }) => {
+    await page.goto('components/buttons-select')
+    const form = page.locator('form.button-row')
+    const name = form.locator('input[name="name"]')
+    await name.fill('Final')
+    await form.getByRole('button', { name: 'Submit' }).click()
+    await expect(form.locator('output')).toHaveText('Submitted: Final')
+    await form.getByRole('button', { name: 'Reset' }).click()
+    await expect(name).toHaveValue('Draft')
+  })
+
   test('toolbar toggle switches on and off', async ({ page }) => {
     await page.goto('components/buttons-select')
     const toggle = page.locator('.toolbar-toggle').first()
@@ -88,6 +99,34 @@ test.describe('Inputs', () => {
     const select = page.locator('select.custom-select')
     await select.selectOption('busy')
     await expect(select).toHaveValue('busy')
+  })
+})
+
+test.describe('Icons', () => {
+  test('all icon techniques render at text size', async ({ page }) => {
+    await page.goto('guides/icons')
+    for (const selector of ['.icon-demo .material-icons', '.icon-demo svg.icon', '.mask-icon', '.img-icon']) {
+      const box = await page.locator(selector).first().boundingBox()
+      expect(box.width, selector).toBeGreaterThan(16)
+      expect(box.height, selector).toBeGreaterThan(16)
+    }
+  })
+
+  test('svg sprite takes no space and its icons are drawn', async ({ page }) => {
+    await page.goto('guides/icons')
+    const sprite = await page.locator('.icon-sprite').boundingBox()
+    expect(sprite?.height ?? 0).toBe(0)
+    const play = await page.getByRole('button', { name: 'Play' }).locator('svg').boundingBox()
+    expect(play.width).toBeGreaterThan(16)
+  })
+})
+
+test.describe('Home', () => {
+  test('teasers are live examples', async ({ page }) => {
+    await page.goto('')
+    const wifi = page.locator('.teaser label.switch', { hasText: 'Bluetooth' })
+    await wifi.click()
+    await expect(wifi.locator('input')).toBeChecked()
   })
 })
 

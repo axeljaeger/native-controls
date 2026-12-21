@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Baseline from './Baseline.vue'
+import './custom.css'
 import '../../styles/buttons-select.css'
 import '../../styles/collapsible.css'
 import '../../styles/checkbox.css'
@@ -10,6 +11,7 @@ import '../../styles/overlays.css'
 import '../../styles/windows.css'
 import '../../styles/canvas.css'
 import '../../styles/dark-light.css'
+import '../../styles/icons.css'
 
 export default {
   ...DefaultTheme,

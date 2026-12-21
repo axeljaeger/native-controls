@@ -30,5 +30,9 @@ A badge links to the feature on webstatus.dev. The data comes from the [web-feat
 
 ## Where to start
 
-- [Buttons & Selection](./components/buttons-select) shows the most complete set of examples so far.
+- [Buttons & Selection](./components/buttons-select): push buttons, tool buttons, radio groups, tabs and list boxes.
+- [Inputs](./components/inputs) and [Checkbox](./components/checkbox): switches, drop-down lists and styled check boxes.
+- [Dialogs & Overlays](./components/overlays): modal dialogs, popovers, tool tips and menus.
+- [Windows & Panels](./components/windows): splitters, floating tool windows and separate windows.
+- [Custom Form Controls](./components/web-components): your own control that works in forms like a native one.
 - [Dark / Light](./guides/dark-light) and [Icons](./guides/icons) cover topics that apply to all components.

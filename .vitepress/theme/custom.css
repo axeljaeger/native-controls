@@ -1,0 +1,20 @@
+/* Site chrome, not part of the examples */
+
+/* Live teasers on the home page */
+.teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.teaser {
+  padding: 0 1.25rem 1rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.teaser h3 {
+  margin-top: 1rem;
+}

@@ -1,1 +1,1 @@
-<button style="all: revert">Click</button>
+<button class="native-button">Click</button>
