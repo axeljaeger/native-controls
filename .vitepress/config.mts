@@ -13,7 +13,15 @@ export default defineConfig({
     // Icon font used by several examples, see guides/icons
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }]
   ],
-    markdown: {
+  vite: {
+    build: {
+      // The largest chunk is three.js (about 540 kB) for the solar system
+      // example. It is loaded on demand, only on the canvas page and only in
+      // browsers with HTML-in-Canvas, so it does not slow down other pages.
+      chunkSizeWarningLimit: 600
+    }
+  },
+  markdown: {
     config: (md) => {
       md.use(footnote)
     }
