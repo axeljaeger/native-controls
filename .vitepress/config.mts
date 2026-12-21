@@ -48,13 +48,15 @@ export default defineConfig({
       {
         text: 'About',
         items: [
-          { text: 'Introduction', link: '/introduction' }
+          { text: 'Introduction', link: '/introduction' },
+          { text: 'Resources', link: '/resources' }
         ]
       },
       {
         text: 'Components',
         items: [
           { text: 'Controls & Selection', link: '/components/buttons-select' },
+          { text: 'Checkbox', link: '/components/checkbox' },
           { text: 'Inputs', link: '/components/inputs' },
           { text: 'Custom Form Controls', link: '/components/web-components' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },

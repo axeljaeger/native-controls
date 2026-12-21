@@ -1,0 +1,165 @@
+/* MARK: Accent color
+*/
+/* #region checkbox-accent */
+/* One line recolors the native checkbox, radio, range and progress */
+input.accent {
+  accent-color: #8b5cf6;
+}
+/* #endregion checkbox-accent */
+
+/* MARK: Animated check mark
+*/
+/* #region checkbox-css-animated */
+.check {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+
+  /* Hide the native box visually, but keep it focusable and clickable */
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  svg {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 2px solid light-dark(#9ca3af, #6b7280);
+    border-radius: .35rem;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+
+  path {
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    /* The path is about 20 units long: hide it by shifting the dash */
+    stroke-dasharray: 20;
+    stroke-dashoffset: 20;
+    transition: stroke-dashoffset .25s ease;
+  }
+
+  input:checked + svg {
+    background: #3b82f6;
+    border-color: #3b82f6;
+  }
+
+  /* Draw the check mark */
+  input:checked + svg path {
+    stroke-dashoffset: 0;
+    transition-delay: .1s;
+  }
+
+  input:focus-visible + svg {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check * {
+    transition: none !important;
+  }
+}
+/* #endregion checkbox-css-animated */
+
+/* MARK: Icon toggle
+*/
+/* #region checkbox-icon-toggle */
+.layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 16rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    padding: .25rem .5rem;
+  }
+
+  li + li {
+    border-top: 1px solid light-dark(#e5e7eb, #374151);
+  }
+}
+
+.icon-toggle {
+  /* Both icons sit on top of each other in one grid cell */
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  width: 2rem;
+  height: 2rem;
+  border-radius: .4rem;
+  cursor: pointer;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  input {
+    opacity: 0;
+    margin: 0;
+  }
+
+  .material-icons {
+    transition: translate .25s ease, opacity .25s ease;
+  }
+
+  /* Checked: the open eye slides in from below, the closed one leaves upwards */
+  input:checked ~ .icon-toggle__off,
+  input:not(:checked) ~ .icon-toggle__on {
+    translate: 0 -100%;
+    opacity: 0;
+  }
+
+  input:not(:checked) ~ .icon-toggle__off {
+    color: light-dark(#9ca3af, #6b7280);
+  }
+
+  &:hover {
+    background: light-dark(#f3f4f6, #374151);
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+/* #endregion checkbox-icon-toggle */
+
+/* MARK: Lottie
+*/
+/* #region checkbox-lottie */
+.lottie-checkbox {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  /* Lottie renders an <svg> into this element */
+  .lottie-checkbox__animation {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .4rem;
+  }
+
+  input:focus-visible + .lottie-checkbox__animation {
+    outline: 2px solid #60a5fa;
+  }
+}
+/* #endregion checkbox-lottie */
