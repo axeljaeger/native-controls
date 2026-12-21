@@ -13,6 +13,10 @@ export default defineConfig({
     // Icon font used by several examples, see guides/icons
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }]
   ],
+  // VitePress preloads every dynamic import of a page. three.js should only be
+  // downloaded where the solar system example can run, so drop its preload.
+  transformHtml: (html) =>
+    html.replace(/<link rel="modulepreload" href="[^"]*\/solar-system\.[^"]*\.js">/g, ''),
   vite: {
     build: {
       // The largest chunk is three.js (about 540 kB) for the solar system
