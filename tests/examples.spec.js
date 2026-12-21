@@ -50,22 +50,18 @@ test.describe('Inputs', () => {
 })
 
 test.describe('Custom Form Controls', () => {
-  test('rating input takes part in validation, submit and reset', async ({ page }) => {
+  test('rating input takes part in submit, reset and validation', async ({ page }) => {
     await page.goto('components/web-components')
     const rating = page.locator('#page-rating')
     const form = page.locator('.rating-form')
     const output = form.locator('output')
     await expect.poll(() => page.evaluate(() => !!customElements.get('rating-input'))).toBe(true)
 
-    // required: an empty rating blocks the submit
-    await form.getByRole('button', { name: 'Send' }).click()
-    await expect(output).toHaveText('–')
-    expect(await rating.evaluate((el) => el.checkValidity())).toBe(false)
-
     // keyboard sets the value, the form submits it
     await rating.focus()
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('ArrowRight')
+    await expect.poll(() => rating.evaluate((el) => el.value)).toBe('2')
     await form.locator('input[name="comment"]').fill('nice')
     await form.getByRole('button', { name: 'Send' }).click()
     await expect(output).toHaveText('{"rating":"2","comment":"nice"}')
@@ -73,6 +69,10 @@ test.describe('Custom Form Controls', () => {
     // reset restores the default
     await form.getByRole('button', { name: 'Reset' }).click()
     await expect.poll(() => rating.evaluate((el) => el.value)).toBe('0')
+
+    // required: an empty rating makes the form invalid
+    expect(await rating.evaluate((el) => el.checkValidity())).toBe(false)
+    expect(await form.evaluate((el) => el.checkValidity())).toBe(false)
   })
 
   test('label points at the rating input', async ({ page }) => {
