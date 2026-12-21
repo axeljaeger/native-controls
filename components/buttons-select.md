@@ -59,8 +59,10 @@ so that they form one visual entity.
 <<< @/styles/buttons-select.css#split-button[CSS]
 :::
 
+The menu is a popover. Its toggle button, the one with `popovertarget`, automatically becomes the menu's anchor, so CSS Anchor Positioning can place the menu right below it without giving the button an `anchor-name`. That way several split buttons on one page each keep their own menu.
+
 > [!WARNING]
-> The mechanism for the popup menu is currently only available in Chrome from version 125 
+> Positioning the menu relative to its button needs CSS Anchor Positioning with implicit anchors (Chrome 133, Firefox 147, Safari 26 or newer). In older browsers the menu still opens, but in the browser's default popover position.
 
 
 ### Toolbar button
