@@ -1,6 +1,35 @@
 version: 2
 updates:
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  # All npm updates in one pull request per month.
+  # web-features is excluded here and updated weekly below.
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
+    ignore:
+      - dependency-name: "web-features"
+    groups:
+      npm:
+        patterns:
+          - "*"
+
+  # web-features feeds the Baseline badges, so it gets updated weekly.
+  # target-branch is set only to make this entry distinct from the one above:
+  # Dependabot needs a unique ecosystem, directory and target branch per entry.
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+    allow:
+      - dependency-name: "web-features"
+
+  # GitHub Actions used by the workflows, grouped once per month
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
