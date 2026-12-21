@@ -23,26 +23,23 @@
 Where things live
 	•	HTML examples: @/components/<chapter>/<example>.md (HTML-only snippet; no frontmatter).
 	•	Chapter CSS: @/styles/<chapter>.css with named regions (and a MARK comment) per example.
-	•	The chapter page (docs/<chapter>.md) includes both.
+	•	The chapter page (components/<chapter>.md) includes both.
 
-Suggested repo layout
+Repo layout (the VitePress root is the repository root, there is no docs/ folder)
 
-docs/
-  .vitepress/
-  components/
-    buttons/
-      button-styled.md
-      button-with-icon.md
-      button-split-popover.md
-    menus/
-      menu-basic.md
-      menu-context-popover.md
-  styles/
-    buttons.css
-    menus.css
-  index.md
-  buttons.md
-  menus.md
+.vitepress/
+  config.mts          # nav + sidebar
+  theme/index.ts      # imports the chapter stylesheets
+components/
+  buttons-select.md   # chapter page
+  buttons-select/     # HTML snippets for that chapter
+    button-styled.md
+    button-styled-split.md
+styles/
+  buttons-select.css  # chapter CSS with MARK + #region blocks
+guides/
+  dark-light.md
+index.md
 
 
 ⸻
@@ -64,11 +61,11 @@ Each example’s CSS must be wrapped in a named region and preceded by a MARK li
 ⸻
 
 3) Authoring a new example (step-by-step)
-	1.	Create HTML: docs/components/<chapter>/<example>.md
+	1.	Create HTML: components/<chapter>/<example>.md
 Keep it semantic and minimal. No headings/frontmatter.
-	2.	Add CSS: docs/styles/<chapter>.css
+	2.	Add CSS: styles/<chapter>.css
 Add a MARK + region pair for the example.
-	3.	Wire it in: docs/<chapter>.md
+	3.	Wire it in: components/<chapter>.md (and add it to the sidebar in .vitepress/config.mts; import a new chapter CSS file in .vitepress/theme/index.ts)
 
 <!--@include: @/components/<chapter>/<example>.md-->
 ::: code-group
@@ -114,7 +111,7 @@ Add a MARK + region pair for the example.
 
 7.1 Buttons — “Styled button with icon”
 
-File: docs/components/buttons/button-styled.md
+File: components/buttons/button-styled.md
 
 <!-- Example: Styled button with leading icon -->
 <button class="btn">
@@ -122,7 +119,7 @@ File: docs/components/buttons/button-styled.md
   <span class="btn__label">Favorite</span>
 </button>
 
-CSS region in docs/styles/buttons.css
+CSS region in styles/buttons.css
 
 /* MARK: Icon */
 /* #region styled-button-icon */
@@ -154,7 +151,7 @@ CSS region in docs/styles/buttons.css
 
 /* #endregion styled-button-icon */
 
-Chapter include (docs/buttons.md)
+Chapter include (components/buttons.md)
 
 <!--@include: @/components/buttons/button-styled.md-->
 ::: code-group
@@ -169,7 +166,7 @@ Chapter include (docs/buttons.md)
 
 Uses the Popover API (no position: absolute). The caret button opens a popover that’s anchored to the toggle using CSS Anchor Positioning (future-friendly). Where Anchor Positioning is unsupported, the popover still opens (browser default top-layer placement).
 
-HTML docs/components/buttons/button-split-popover.md
+HTML components/buttons/button-split-popover.md
 
 <!-- Example: Split button with popover menu (native Popover API) -->
 <div class="split-btn" role="group">
@@ -216,7 +213,7 @@ HTML docs/components/buttons/button-split-popover.md
   });
 </script>
 
-CSS region in docs/styles/buttons.css
+CSS region in styles/buttons.css
 
 /* MARK: Split button (Popover) */
 /* #region button-split-popover */
@@ -284,7 +281,7 @@ Chapter include
 
 (Optional additional pattern showing native-first approach)
 
-HTML docs/components/menus/menu-context-popover.md
+HTML components/menus/menu-context-popover.md
 
 <!-- Example: Context menu using native Popover API -->
 <div class="context-area" tabindex="0" aria-label="Canvas">
@@ -318,7 +315,7 @@ HTML docs/components/menus/menu-context-popover.md
   });
 </script>
 
-CSS region in docs/styles/menus.css
+CSS region in styles/menus.css
 
 /* MARK: Context menu (Popover) */
 /* #region menu-context-popover */
@@ -393,8 +390,8 @@ Chapter include
 10) Checklists
 
 Example submission checklist
-	•	HTML example under docs/components/<chapter>/.
-	•	Matching CSS MARK + region added in docs/styles/<chapter>.css.
+	•	HTML example under components/<chapter>/.
+	•	Matching CSS MARK + region added in styles/<chapter>.css.
 	•	Chapter page includes the snippet and code-group tabs.
 	•	Focus visible, keyboard navigation verified.
 	•	Works at 320px width and at 200% zoom.
@@ -413,7 +410,7 @@ Accessibility checklist
 
 New example HTML
 
-<!-- docs/components/<chapter>/<example>.md -->
+<!-- components/<chapter>/<example>.md -->
 <!-- Example: <Short description> -->
 <section class="<chapter>-example" aria-label="<Human-readable label>">
   <!-- semantic markup -->

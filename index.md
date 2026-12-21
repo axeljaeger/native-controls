@@ -8,8 +8,8 @@ hero:
   tagline: Sometimes, some CSS is enough
   actions:
     - theme: brand
-      text: Showcase
-      link: /showcase
+      text: Get started
+      link: /introduction
 
 features:
   - title: Introduction
@@ -19,7 +19,7 @@ features:
     details: How to implement certain components using HTML
     link: /components/buttons-select
   - title: Guides
-    details: Adjecent guides that are not strictly linked to a particular component
+    details: Adjacent guides that are not strictly linked to a particular component
     link: /guides/dark-light
 ---
 

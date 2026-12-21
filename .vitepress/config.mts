@@ -8,6 +8,7 @@ export default defineConfig({
   title: "Native Controls",
   description: "Showcase of Native HTML Controls",
   appearance: 'force-auto', // oder 'force-dark', 'dark', false
+  srcExclude: ['README.md', 'playground/**'],
     markdown: {
     config: (md) => {
       md.use(footnote)
@@ -23,9 +24,7 @@ export default defineConfig({
       {
         text: 'About',
         items: [
-          { text: '', link: '/' },
-          { text: 'Introduction', link: '/introduction' },
-          { text: 'Showcase', link: '/showcase' }
+          { text: 'Introduction', link: '/introduction' }
         ]
       },
       {
