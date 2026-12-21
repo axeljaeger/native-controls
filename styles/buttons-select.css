@@ -87,13 +87,15 @@
       padding-left: 0.5em;
       display: grid;
       place-items: center;
-      anchor-name: --anchor_1;
     }
   }
 }
 
-ul[role="menu"] {
-  position-anchor: --anchor_1;
+/* No anchor-name needed: the button with popovertarget is the implicit
+   anchor of its popover. position-anchor: auto picks that anchor, so
+   every menu sticks to its own toggle, however many there are. */
+ul[role="menu"][popover] {
+  position-anchor: auto;
   top: anchor(bottom);
   right: anchor(right);
   left: auto;
