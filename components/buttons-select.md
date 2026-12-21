@@ -15,7 +15,6 @@ Buttons can have predefined actions for forms.
 <!--@include: @/components/buttons-select/button-roles.md-->
 ::: code-group
 <<< @/components/buttons-select/button-roles.md{html}[HTML]
-<<< @/styles/buttons-select.css#styled-button[CSS]
 :::
 
 ### Styling buttons
@@ -76,20 +75,21 @@ The menu is a popover. Its toggle button, the one with `popovertarget`, automati
 ## Toggle Controls (On/Off, Many-of-Many)
 Allow toggling of states or selecting multiple options:
 
-<input type="checkbox" id="terms">
-<label for="terms">Accept terms</label>
-
-```html
-<input type="checkbox" id="terms">
-<label for="terms">Accept terms</label>
-```
+<!--@include: @/components/buttons-select/checkbox-label.md-->
+::: code-group
+<<< @/components/buttons-select/checkbox-label.md{html}[HTML]
+:::
 
 HTML label element ensures that the label is also clickable
 
-<label class="toolbar-toggle">
-  <input type="checkbox" />
-  <span class="material-icons">format_bold</span>
-</label>
+### Toggle button in a toolbar
+A checkbox wrapped in a label can look like a checkable tool button. The checkbox itself is hidden, but still handles clicks, keyboard and the checked state.
+
+<!--@include: @/components/buttons-select/toolbar-toggle.md-->
+::: code-group
+<<< @/components/buttons-select/toolbar-toggle.md{html}[HTML]
+<<< @/styles/buttons-select.css#toolbar-toggle[CSS]
+:::
 
 ### Styling checkbox
 Change tickbox using emoji
@@ -131,10 +131,10 @@ Choose one option among several:
 - `<select>` (single mode)
 - Tab group (via ARIA)
 
-```html
-<input type="radio" name="color" value="red" checked> Red
-<input type="radio" name="color" value="blue"> Blue
-```
+<!--@include: @/components/buttons-select/radio-group.md-->
+::: code-group
+<<< @/components/buttons-select/radio-group.md{html}[HTML]
+:::
 
 ---
 
@@ -144,13 +144,10 @@ Choose multiple options from a list:
 - `<select multiple>`
 - Checkbox groups
 
-```html
-<select multiple>
-  <option>Apple</option>
-  <option>Banana</option>
-  <option>Cherry</option>
-</select>
-```
+<!--@include: @/components/buttons-select/select-multiple.md-->
+::: code-group
+<<< @/components/buttons-select/select-multiple.md{html}[HTML]
+:::
 
 ---
 

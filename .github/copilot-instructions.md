@@ -76,6 +76,12 @@ Add a MARK + region pair for the example.
 
 	4.	Preview and check a11y (see checklist).
 
+Rules that keep the live render and the shown code identical:
+	•	Never write example HTML twice (inline HTML plus a fenced ```html block). Always include the snippet file and show the same file in the code-group.
+	•	If an example relies on CSS from another region or chapter (e.g. `fancy-button`), add that region as an extra CSS tab, e.g. `<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]`.
+	•	Fenced code blocks are fine for code that is not rendered live (JS helpers, comparisons with older approaches).
+	•	`<script>` tags inside included snippets are dropped by VitePress/Vue. For tiny behavior use inline handler attributes (e.g. `onclose="…"`) so the snippet stays self-contained.
+
 ⸻
 
 4) Conventions (adapted to this project)

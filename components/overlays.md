@@ -10,6 +10,8 @@ Everything that appears on top of the page: dialogs, popovers, tool tips and men
 | `QToolTip`, `ToolTip` | `popover="hint"` + `interestfor`, or `title` |
 | `QMenu`, `ContextMenu` | `popover` containing a list of buttons |
 
+The buttons in the examples use the `fancy-button` styles from [Buttons & Selection](./buttons-select#styling-buttons).
+
 ## Modal dialog
 
 A dialog that blocks the rest of the application until the user answers, like `QMessageBox::question()`.
@@ -82,6 +84,7 @@ The second button uses the `title` attribute, the classic tool tip. It works eve
 ::: code-group
 <<< @/components/overlays/tooltip.md{html}[HTML]
 <<< @/styles/overlays.css#tooltip[CSS]
+<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
 :::
 
 > [!WARNING]
