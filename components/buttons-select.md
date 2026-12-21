@@ -97,7 +97,7 @@ A checkbox wrapped in a label can look like a checkable tool button. The checkbo
 ### Styling checkbox
 Change tickbox using emoji
 
-Icon only: Ex: Photoshop layer view
+Icon only: Ex: visibility toggle in a layer list
 
 Animations for transitioning
 - Up down

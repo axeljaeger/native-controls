@@ -1,6 +1,6 @@
 # Introduction
 
-Native Controls is for developers who know classic desktop UI toolkits such as Qt, GTK or WinForms and now build user interfaces for the web.
+Native Controls is for developers who know classic desktop UI toolkits and now build user interfaces for the web.
 
 Desktop toolkits ship a fixed set of widgets: buttons, menus, dialogs, tabs, tool bars. On the web it is tempting to rebuild all of them with `div` elements and JavaScript, or to pull in a large component library. Often that is not necessary. Modern HTML has native elements and APIs for many of these patterns, and a bit of CSS is enough to make them look the way you want.
 

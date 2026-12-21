@@ -4,11 +4,11 @@ Everything that appears on top of the page: dialogs, popovers, tool tips and men
 
 | Desktop | Web |
 |---|---|
-| `QDialog::exec()`, modal `Form.ShowDialog()` | `<dialog>` opened with `showModal()` |
+| Modal dialog | `<dialog>` opened with `showModal()` |
 | Non-modal window, popup | `popover` |
 | Status bar message, notification | `popover="manual"` |
-| `QToolTip`, `ToolTip` | `popover="hint"` + `interestfor`, or `title` |
-| `QMenu`, `ContextMenu` | `popover` containing a list of buttons |
+| Tool tip | `popover="hint"` + `interestfor`, or `title` |
+| Popup menu, context menu | `popover` containing a list of buttons |
 
 The buttons in the examples use the `fancy-button` styles from [Buttons & Selection](./buttons-select#styling-buttons).
 
@@ -18,12 +18,12 @@ The buttons in the examples use the `fancy-button` styles from [Buttons & Select
 <Baseline id="invoker-commands" />
 <Baseline id="dialog-closedby" />
 
-A dialog that blocks the rest of the application until the user answers, like `QMessageBox::question()`.
+A dialog that blocks the rest of the application until the user answers, like a message box asking a question.
 
 - **Opening without JavaScript:** a button with `commandfor` and `command="show-modal"` opens the dialog (Invoker Commands).
 - **Answering:** a `<form method="dialog">` inside the dialog closes it when one of its buttons is pressed. Nothing is sent to a server. The `value` of the pressed button ends up in `dialog.returnValue`.
-- **Reading the result:** the dialog fires a `close` event. That is the web counterpart of `exec()` returning: JavaScript cannot block and wait, but it can react when the dialog closes.
-- **Default button:** pressing <kbd>Enter</kbd> triggers the first submit button in the source, like `QPushButton::setDefault()`. The example puts *Save* first and reverses the visual order with CSS.
+- **Reading the result:** the dialog fires a `close` event. That is the web counterpart of a modal dialog call returning on the desktop: JavaScript cannot block and wait, but it can react when the dialog closes.
+- **Default button:** pressing <kbd>Enter</kbd> triggers the first submit button in the source, like the default button of a desktop dialog. The example puts *Save* first and reverses the visual order with CSS.
 - **Dismissing:** <kbd>Esc</kbd> always closes a modal dialog. With `closedby="any"`, a click on the backdrop does too. In both cases no button was pressed, so `returnValue` stays empty. Reset it after reading, because the browser keeps the old value for the next time the dialog opens.
 
 <!--@include: @/components/overlays/dialog-modal.md-->
@@ -36,7 +36,7 @@ A dialog that blocks the rest of the application until the user answers, like `Q
 
 <Baseline id="dialog" />
 
-Since the dialog contains a normal form, it can hold any form fields, like `QInputDialog` or a custom settings dialog. With `method="dialog"` the form is not submitted anywhere, so its fields keep their values. In the `close` event, `new FormData(form)` collects all of them at once, keyed by their `name`.
+Since the dialog contains a normal form, it can hold any form fields, like an input dialog or a custom settings dialog. With `method="dialog"` the form is not submitted anywhere, so its fields keep their values. In the `close` event, `new FormData(form)` collects all of them at once, keyed by their `name`.
 
 Form validation works as usual: *Rename* does nothing while the required name is empty. *Cancel* has `formnovalidate`, so it closes the dialog even when the form is invalid.
 
@@ -46,16 +46,16 @@ Form validation works as usual: *Rename* does nothing while the required name is
 <<< @/styles/overlays.css#dialog[CSS]
 :::
 
-If you prefer something closer to `exec()`, you can wrap the `close` event in a promise and `await` it:
+If you prefer something closer to a blocking dialog call, you can wrap the `close` event in a promise and `await` it:
 
 ```js
-function exec(dialog) {
+function showModalAsync(dialog) {
   dialog.showModal()
   return new Promise(resolve =>
     dialog.addEventListener('close', () => resolve(dialog.returnValue), { once: true }))
 }
 
-if (await exec(renameDialog) === 'ok') { /* … */ }
+if (await showModalAsync(renameDialog) === 'ok') { /* … */ }
 ```
 
 ## Popover

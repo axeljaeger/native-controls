@@ -33,14 +33,14 @@ onMounted(() => {
 
 # Canvas & Overlays
 
-A `<canvas>` is a blank bitmap you draw on with JavaScript, the web counterpart of a custom paint widget: a `QWidget` with its own `paintEvent()`, a WinForms `OnPaint`, or an OpenGL view. Desktop toolkits let you put real widgets on such a surface, for example with `QGraphicsProxyWidget` in a `QGraphicsView`. This chapter shows two ways to do the same on the web.
+A `<canvas>` is a blank bitmap you draw on with JavaScript, the web counterpart of a custom paint widget: a widget with its own paint handler, or an OpenGL view. Desktop toolkits let you put real widgets on such a surface, for example by embedding them in a graphics scene. This chapter shows two ways to do the same on the web.
 
 | Desktop | Web |
 |---|---|
-| Widgets floating over a paint widget or `QOpenGLWidget` | HTML stacked on top of the canvas with CSS Grid |
-| `QGraphicsProxyWidget`, controls inside a `QGraphicsScene` | HTML-in-Canvas: `<canvas content="drawable">` and `drawElementImage()` |
-| `paintEvent()` | the canvas `paint` event |
-| `update()` | `canvas.requestPaint()` |
+| Widgets floating over a paint widget or OpenGL view | HTML stacked on top of the canvas with CSS Grid |
+| Controls embedded in a graphics scene | HTML-in-Canvas: `<canvas content="drawable">` and `drawElementImage()` |
+| Paint event / paint handler | the canvas `paint` event |
+| Requesting a repaint | `canvas.requestPaint()` |
 
 Unlike the other chapters, every example here needs a few lines of JavaScript, because drawing on a canvas is always done by script. The JavaScript is shown in its own tab.
 
@@ -97,7 +97,7 @@ Text in a canvas used to mean `fillText()`: one line, one font, no wrapping, no 
 
 <Baseline id="canvas-html" />
 
-A form drawn rotated, like a widget in a rotated `QGraphicsView`. You can still click into the text field, type, tick the check box and move between them with <kbd>Tab</kbd>. The browser maps every click back through the rotation. Typing changes how the form looks, so the browser fires `paint` by itself. The slider sits outside the canvas, so it calls `requestPaint()`.
+A form drawn rotated, like a widget embedded in a rotated graphics scene. You can still click into the text field, type, tick the check box and move between them with <kbd>Tab</kbd>. The browser maps every click back through the rotation. Typing changes how the form looks, so the browser fires `paint` by itself. The slider sits outside the canvas, so it calls `requestPaint()`.
 
 <!--@include: @/components/canvas/rotated-card.md-->
 ::: code-group
