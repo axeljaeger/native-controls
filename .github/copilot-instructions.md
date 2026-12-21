@@ -85,6 +85,7 @@ Rules that keep the live render and the shown code identical:
 	•	If an example relies on CSS from another region or chapter (e.g. `fancy-button`), add that region as an extra CSS tab, e.g. `<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]`.
 	•	Fenced code blocks are fine for code that is not rendered live (JS helpers, comparisons with older approaches).
 	•	`<script>` tags inside included snippets are dropped by VitePress/Vue. For tiny behavior use inline handler attributes (e.g. `onclose="…"`) so the snippet stays self-contained.
+	•	Larger JS (e.g. a custom element) lives as a module next to the snippets (`components/<chapter>/<name>.js`), is loaded in the chapter page's `<script setup>` inside `onMounted`, and is shown with `<<< @/components/<chapter>/<name>.js[JS]`. New custom element tags must be added to `isCustomElement` in `.vitepress/config.mts`.
 	•	When an example needs more than an inline handler (e.g. canvas drawing; `onpaint="…"` does not work as an attribute), put the JavaScript in `components/<chapter>/<example>.js`: export a setup function wrapped in `// #region <name>` … `// #endregion <name>`. The chapter page imports it in `<script setup>` and calls it in `onMounted`, and shows the same code as a tab: `<<< @/components/<chapter>/<example>.js#<name>{js}[JS]`. See components/canvas.md.
 
 ⸻

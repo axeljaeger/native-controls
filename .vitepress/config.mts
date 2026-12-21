@@ -9,6 +9,14 @@ export default defineConfig({
   description: "Showcase of Native HTML Controls",
   appearance: 'force-auto', // oder 'force-dark', 'dark', false
   srcExclude: ['README.md', 'playground/**'],
+  vue: {
+    template: {
+      compilerOptions: {
+        // Native elements Vue does not know yet: render them as they are
+        isCustomElement: (tag) => ['rating-input', 'selectedcontent'].includes(tag)
+      }
+    }
+  },
   head: [
     // Icon font used by several examples, see guides/icons
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }]
@@ -36,6 +44,7 @@ export default defineConfig({
         items: [
           { text: 'Controls & Selection', link: '/components/buttons-select' },
           { text: 'Inputs', link: '/components/inputs' },
+          { text: 'Custom Form Controls', link: '/components/web-components' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
           { text: 'Canvas & Overlays', link: '/components/canvas' },
