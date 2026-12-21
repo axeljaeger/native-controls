@@ -130,6 +130,41 @@ test.describe('Home', () => {
   })
 })
 
+test.describe('Progress, Slider & Meter', () => {
+  test('slider updates its output and the progress bar', async ({ page }) => {
+    await page.goto('components/progress')
+    const zoom = page.locator('input[name="zoom"]')
+    await zoom.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.locator('output[name="percent"]')).toHaveText('125')
+    expect(await page.locator('form.progress-demo progress').evaluate((el) => el.value)).toBe(125)
+  })
+
+  test('styled slider passes its position to CSS', async ({ page }) => {
+    await page.goto('components/progress')
+    const slider = page.locator('input.slider')
+    await slider.focus()
+    await page.keyboard.press('End')
+    await expect(slider).toHaveValue('100')
+    expect(await slider.evaluate((el) => el.style.getPropertyValue('--fill'))).toBe('1')
+  })
+
+  test('vertical slider stands upright and rises with the up arrow', async ({ page }) => {
+    await page.goto('components/progress')
+    const music = page.locator('.mixer input').first()
+    const box = await music.boundingBox()
+    expect(box.height).toBeGreaterThan(box.width * 3)
+    await music.focus()
+    await page.keyboard.press('ArrowUp')
+    await expect(music).toHaveValue('81')
+  })
+
+  test('meter shows three values', async ({ page }) => {
+    await page.goto('components/progress')
+    expect(await page.locator('meter.meter').evaluateAll((els) => els.map((el) => el.value))).toEqual([35, 80, 96])
+  })
+})
+
 test.describe('Checkbox', () => {
   test('icon toggle swaps its icon when clicked', async ({ page }) => {
     await page.goto('components/checkbox')

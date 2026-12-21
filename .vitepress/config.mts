@@ -58,6 +58,7 @@ export default defineConfig({
           { text: 'Buttons & Selection', link: '/components/buttons-select' },
           { text: 'Checkbox', link: '/components/checkbox' },
           { text: 'Inputs', link: '/components/inputs' },
+          { text: 'Progress, Slider & Meter', link: '/components/progress' },
           { text: 'Custom Form Controls', link: '/components/web-components' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
