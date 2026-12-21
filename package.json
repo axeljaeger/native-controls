@@ -22,7 +22,7 @@
   },
   "homepage": "https://github.com/axeljaeger/native-controls#readme",
   "devDependencies": {
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.66.1",
     "lottie-web": "^5.13.0",
     "markdown-it-footnote": "^4.1.0",
     "three": "^0.188.0",
