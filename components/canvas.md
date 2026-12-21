@@ -4,7 +4,6 @@ import { sketchOverlay } from './canvas/sketch-overlay.js'
 import { chartLabels } from './canvas/chart-labels.js'
 import { rotatedCard } from './canvas/rotated-card.js'
 import { nodeEditor } from './canvas/node-editor.js'
-import { solarSystem } from './canvas/solar-system.js'
 
 onMounted(() => {
   sketchOverlay(document.getElementById('sketch-canvas'))
@@ -13,7 +12,8 @@ onMounted(() => {
     'chart-canvas': chartLabels,
     'card-canvas': rotatedCard,
     'nodes-canvas': nodeEditor,
-    'solar-canvas': solarSystem,
+    // three.js is large: load it only here, and only where it can be used
+    'solar-canvas': async (canvas) => (await import('./canvas/solar-system.js')).solarSystem(canvas),
   }
   const supported = 'drawElementImage' in CanvasRenderingContext2D.prototype
   for (const [id, setup] of Object.entries(examples)) {
