@@ -1,0 +1,39 @@
+{
+  "id": "/native-controls/",
+  "name": "Native Controls",
+  "short_name": "Native Controls",
+  "description": "Desktop UI patterns built with native HTML and CSS: buttons, dialogs, menus, splitters and more, each with a live example and its source code.",
+  "start_url": "/native-controls/",
+  "scope": "/native-controls/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/buttons-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Buttons, toolbars and split buttons"
+    },
+    {
+      "src": "screenshots/windows-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Splitters and floating tool windows"
+    },
+    {
+      "src": "screenshots/buttons-narrow.png",
+      "sizes": "780x1560",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Buttons, toolbars and split buttons"
+    }
+  ]
+}
