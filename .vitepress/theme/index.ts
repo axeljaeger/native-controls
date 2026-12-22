@@ -14,6 +14,7 @@ import '../../styles/installation.css'
 import '../../styles/dark-light.css'
 import '../../styles/drag-drop.css'
 import '../../styles/icons.css'
+import '../../styles/layouts.css'
 import '../../styles/progress.css'
 import '../../styles/lists.css'
 
