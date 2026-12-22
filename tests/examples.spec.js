@@ -491,3 +491,112 @@ test.describe('Installation', () => {
     await expect(page.locator('.display-status__app')).toBeHidden()
   })
 })
+
+test.describe('Notifications', () => {
+  // The real permission prompt and the system's notifications are outside the
+  // page. This stand-in records what the examples would show.
+  const fakeNotifications = (page, permission) => page.addInitScript((permission) => {
+    window.shown = []
+    window.Notification = class extends EventTarget {
+      static requestPermission = async () => permission
+      constructor(title, options) {
+        super()
+        window.shown.push({ title, ...options })
+        window.lastNotification = this
+      }
+      close() { window.closeCount = (window.closeCount ?? 0) + 1 }
+    }
+  }, permission)
+
+  test('button sends a notification and reacts to its click', async ({ page }) => {
+    await fakeNotifications(page, 'granted')
+    await page.goto('guides/notifications')
+    await page.locator('#notify-send').click()
+    await expect(page.locator('#notify-result')).toHaveText('Sent')
+    expect(await page.evaluate(() => window.shown.map((n) => n.title))).toEqual(['Backup finished'])
+    await page.evaluate(() => window.lastNotification.dispatchEvent(new Event('click')))
+    await expect(page.locator('#notify-result')).toHaveText('You clicked the notification')
+  })
+
+  test('blocked notifications are reported in the page', async ({ page }) => {
+    await fakeNotifications(page, 'denied')
+    await page.goto('guides/notifications')
+    await page.locator('#notify-send').click()
+    await expect(page.locator('#notify-result')).toHaveText('Notifications are blocked')
+    const notify = page.getByLabel('Notify me when it is done')
+    await notify.click()
+    await expect(notify).not.toBeChecked()
+  })
+
+  for (const focused of [true, false]) {
+    test(`export ${focused ? 'stays quiet while the page has the focus' : 'notifies a user in another window'}`, async ({ page }) => {
+      await fakeNotifications(page, 'granted')
+      await page.goto('guides/notifications')
+      await page.evaluate((focused) => { document.hasFocus = () => focused }, focused)
+      const form = page.locator('#export-task')
+      await form.getByRole('checkbox').check()
+      await form.getByRole('button').click()
+      await expect(form.locator('output')).toHaveText('Export finished', { timeout: 15_000 })
+      expect(await page.evaluate(() => window.shown.length)).toBe(focused ? 0 : 1)
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      expect(await page.evaluate(() => window.closeCount ?? 0)).toBe(focused ? 0 : 1)
+    })
+  }
+
+  test('service worker passes the pressed button on to the page', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Playwright only reaches service workers in Chromium')
+    await fakeNotifications(page, 'granted')
+    await page.goto('guides/notifications')
+    // Headless browsers show no notifications, so record the call instead
+    await page.evaluate(() => {
+      ServiceWorkerRegistration.prototype.showNotification = async (title, options) => window.shown.push(options)
+    })
+    const form = page.locator('#reminder')
+    const output = form.locator('output')
+    await form.locator('input[name="seconds"]').fill('1')
+    const started = context.waitForEvent('serviceworker')
+    await form.getByRole('button').click()
+    const worker = await started
+    await expect(output).toHaveText('Reminder shown')
+    expect(await page.evaluate(() => window.shown[0].actions.map((a) => a.action))).toEqual(['done', 'snooze'])
+    await worker.evaluate(() => handleClick('done', { task: 'water the plants' }))
+    await expect(output).toHaveText('Done: water the plants')
+  })
+
+  test('deleted files can be restored until the message is gone', async ({ page }) => {
+    await page.goto('guides/notifications')
+    const items = page.locator('#file-list li:visible')
+    const toasts = page.locator('.undo-toast')
+    await items.first().getByRole('button').click()
+    await items.first().getByRole('button').click()
+    await expect(items).toHaveCount(1)
+    await expect(toasts).toHaveText([/Invoice.pdf deleted/, /Holiday.jpg deleted/])
+    await toasts.first().getByRole('button', { name: 'Undo' }).click()
+    await expect(items).toHaveCount(2)
+    await expect(toasts).toHaveCount(1)
+    // End of the timer, without waiting for it
+    await page.mouse.move(0, 0)
+    await toasts.evaluate((el) => el.getAnimations()[0].finish())
+    await expect(toasts).toHaveCount(0)
+    await expect(page.locator('#file-list li')).toHaveCount(2)
+  })
+
+  test('messages wait while the pointer is over them', async ({ page }) => {
+    await page.goto('guides/notifications')
+    await page.locator('#file-list button').first().click()
+    const toast = page.locator('.undo-toast')
+    const state = () => toast.evaluate((el) => getComputedStyle(el).animationPlayState)
+    expect(await state()).toBe('running')
+    await toast.hover()
+    expect(await state()).toBe('paused')
+  })
+
+  test('unread count appears in the title of the tab', async ({ page }) => {
+    await page.goto('guides/notifications')
+    const title = await page.title()
+    await page.locator('#unread').fill('3')
+    await expect(page).toHaveTitle(`(3) ${title}`)
+    await page.locator('#unread').fill('0')
+    await expect(page).toHaveTitle(title)
+  })
+})
