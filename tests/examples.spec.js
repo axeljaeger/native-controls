@@ -166,6 +166,44 @@ test.describe('Progress, Slider & Meter', () => {
   })
 })
 
+test.describe('Lists, Tables & Trees', () => {
+  test('list view moves the selection with the arrow keys', async ({ page }) => {
+    await page.goto('components/lists')
+    const list = page.locator('.list-view')
+    await list.locator('label', { hasText: 'Invoices' }).click()
+    await expect(list.locator('input[value="invoices"]')).toBeChecked()
+    await page.keyboard.press('ArrowDown')
+    await expect(list.locator('input[value="photos"]')).toBeChecked()
+  })
+
+  test('details view keeps its header visible while scrolling', async ({ page }) => {
+    await page.goto('components/lists')
+    const scroller = page.locator('.table-scroll')
+    const header = scroller.locator('thead th').nth(1)
+    const before = await header.boundingBox()
+    await scroller.evaluate((el) => { el.scrollTop = 120 })
+    const after = await header.boundingBox()
+    expect(Math.abs(after.y - before.y)).toBeLessThan(2)
+  })
+
+  test('tree view opens and closes folders', async ({ page }) => {
+    await page.goto('components/lists')
+    const tree = page.locator('.tree-view')
+    const mainCss = tree.getByText('main.css')
+    await expect(mainCss).toBeHidden()
+    await tree.locator('summary', { hasText: 'styles' }).click()
+    await expect(mainCss).toBeVisible()
+  })
+
+  test('property grid aligns the value column across groups', async ({ page }) => {
+    await page.goto('components/lists')
+    const grid = page.locator('.property-grid')
+    const text = await grid.locator('#prop-text').boundingBox()
+    const width = await grid.locator('#prop-width').boundingBox()
+    expect(Math.abs(text.x - width.x)).toBeLessThan(1)
+  })
+})
+
 test.describe('Checkbox', () => {
   test('icon toggle swaps its icon when clicked', async ({ page }) => {
     await page.goto('components/checkbox')

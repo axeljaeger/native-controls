@@ -7,6 +7,7 @@ const pages = [
   'components/buttons-select',
   'components/inputs',
   'components/progress',
+  'components/lists',
   'components/checkbox',
   'components/web-components',
   'components/collapsible',
