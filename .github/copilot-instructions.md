@@ -87,6 +87,7 @@ Rules that keep the live render and the shown code identical:
 	•	`<script>` tags inside included snippets are dropped by VitePress/Vue. For tiny behavior use inline handler attributes (e.g. `onclose="…"`) so the snippet stays self-contained.
 	•	Larger JS (e.g. a custom element) lives as a module next to the snippets (`components/<chapter>/<name>.js`), is loaded in the chapter page's `<script setup>` inside `onMounted`, and is shown with `<<< @/components/<chapter>/<name>.js[JS]`. New custom element tags must be added to `isCustomElement` in `.vitepress/config.mts`.
 	•	When an example needs more than an inline handler (e.g. canvas drawing; `onpaint="…"` does not work as an attribute), put the JavaScript in `components/<chapter>/<example>.js`: export a setup function wrapped in `// #region <name>` … `// #endregion <name>`. The chapter page imports it in `<script setup>` and calls it in `onMounted`, and shows the same code as a tab: `<<< @/components/<chapter>/<example>.js#<name>{js}[JS]`. See components/canvas.md.
+	•	Examples that fill the whole window (`100dvh`) are shown in an iframe: `guides/layouts/demo/<example>.md` is a page with `layout: false` that includes the snippet, and the chapter embeds it in a `.page-frame`. See guides/layouts.md.
 
 ⸻
 

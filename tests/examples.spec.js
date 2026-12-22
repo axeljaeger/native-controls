@@ -5,6 +5,7 @@ const supports = {
   interestFor: (page) => page.evaluate(() => 'interestForElement' in HTMLButtonElement.prototype),
   htmlInCanvas: (page) => page.evaluate(() => 'drawElementImage' in CanvasRenderingContext2D.prototype),
   webInstall: (page) => page.evaluate(() => 'install' in navigator),
+  focusgroup: (page) => page.evaluate(() => 'focusGroup' in HTMLElement.prototype || 'focusgroup' in HTMLElement.prototype),
 }
 
 test.describe('Buttons & Selection', () => {
@@ -489,5 +490,77 @@ test.describe('Installation', () => {
     await page.goto('guides/installation')
     await expect(page.locator('.display-status__tab')).toBeVisible()
     await expect(page.locator('.display-status__app')).toBeHidden()
+  })
+})
+
+test.describe('Layouts', () => {
+  test('automatic margin pushes the last buttons to the right edge', async ({ page }) => {
+    await page.goto('guides/layouts')
+    const toolbar = page.getByRole('toolbar', { name: 'Document' })
+    const bar = await toolbar.boundingBox()
+    const last = await toolbar.getByRole('button', { name: 'Settings' }).boundingBox()
+    const italic = await toolbar.locator('.toolbar-toggle').last().boundingBox()
+    const share = await toolbar.getByRole('button', { name: 'Share' }).boundingBox()
+    expect(bar.x + bar.width - (last.x + last.width)).toBeLessThan(12)
+    expect(share.x - (italic.x + italic.width)).toBeGreaterThan(100)
+  })
+
+  test('arrow keys move inside the toolbar', async ({ page }) => {
+    await page.goto('guides/layouts')
+    test.skip(!(await supports.focusgroup(page)), 'needs focusgroup')
+    const toolbar = page.getByRole('toolbar', { name: 'Document' })
+    await toolbar.getByRole('button', { name: 'Undo' }).focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(toolbar.getByRole('button', { name: 'Redo' })).toBeFocused()
+  })
+
+  test('title is in the exact center', async ({ page }) => {
+    await page.goto('guides/layouts')
+    const bar = await page.locator('.title-toolbar').boundingBox()
+    const title = await page.locator('.title-toolbar__title').boundingBox()
+    expect(Math.abs(title.x + title.width / 2 - (bar.x + bar.width / 2))).toBeLessThan(1)
+  })
+
+  test('labels disappear in a narrow pane but still name the buttons', async ({ page }) => {
+    await page.goto('guides/layouts')
+    const pane = page.locator('.toolbar-pane')
+    const reply = pane.getByRole('button', { name: 'Reply' })
+    const wide = (await reply.boundingBox()).width
+    await pane.evaluate((el) => { el.style.width = '16rem' })
+    await expect.poll(async () => (await reply.boundingBox()).width).toBeLessThan(wide - 20)
+  })
+
+  test('welcome page is centered in the window', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 600 })
+    await page.goto('guides/layouts/demo/welcome')
+    const top = await page.locator('.welcome__icon').boundingBox()
+    const bottom = await page.locator('.welcome__actions').boundingBox()
+    expect(Math.abs((top.y + bottom.y + bottom.height) / 2 - 300)).toBeLessThan(2)
+  })
+
+  test('framed pages fit into a narrow frame', async ({ page }) => {
+    await page.setViewportSize({ width: 250, height: 500 })
+    for (const name of ['welcome', 'app-shell']) {
+      await page.goto(`guides/layouts/demo/${name}`)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(250)
+    }
+  })
+
+  test('app layout scrolls its content, not the page', async ({ page }) => {
+    await page.goto('guides/layouts')
+    const frame = page.frameLocator('iframe[title="App layout example"]')
+    await page.locator('iframe[title="App layout example"]').scrollIntoViewIfNeeded()
+    const content = frame.locator('.app-shell__content')
+    const result = await content.evaluate((el) => {
+      el.scrollTop = 1000
+      const root = document.documentElement
+      const status = document.querySelector('.app-shell__status').getBoundingClientRect()
+      return {
+        contentScrolls: el.scrollTop > 0,
+        pageScrolls: root.scrollHeight > root.clientHeight,
+        statusAtBottom: Math.abs(status.bottom - innerHeight) < 1,
+      }
+    })
+    expect(result).toEqual({ contentScrolls: true, pageScrolls: false, statusAtBottom: true })
   })
 })

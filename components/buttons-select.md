@@ -87,7 +87,7 @@ The menu is a popover. Its toggle button, the one with `popovertarget`, automati
 
 ### Toolbar button
 
-A tool button shows only an icon. Without visible text it needs an accessible name: `aria-label` names it for screen readers, `title` shows the same text as a tool tip.
+A tool button shows only an icon. Without visible text it needs an accessible name: `aria-label` names it for screen readers, `title` shows the same text as a tool tip. How to arrange several of them in a toolbar is described in the guide [Layouts](../guides/layouts#toolbar-with-a-spacer).
 
 <!--@include: @/components/buttons-select/button-toolbutton.md-->
 

@@ -80,6 +80,7 @@ export default defineConfig({
         items: [
           { text: 'Dark / Light', link: '/guides/dark-light' },
           { text: 'Icons', link: '/guides/icons' },
+          { text: 'Layouts', link: '/guides/layouts' },
           { text: 'Installation', link: '/guides/installation' }
         ]
       }
