@@ -661,6 +661,18 @@ test.describe('Drag & Drop', () => {
     await expect(page.locator('[class*="--drop"], .sortable__item--dragged')).toHaveCount(0)
   })
 
+  test('a very short drag leaves no faded item behind', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    const faded = await page.locator('#build-steps .sortable__item').first().evaluate(async (item) => {
+      const send = (type) => item.dispatchEvent(new DragEvent(type, { bubbles: true, dataTransfer: new DataTransfer() }))
+      send('dragstart')
+      send('dragend')
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      return item.classList.contains('sortable__item--dragged')
+    })
+    expect(faded).toBe(false)
+  })
+
   test('list is sorted with the keyboard and keeps the focus', async ({ page }) => {
     await page.goto('guides/drag-drop')
     const button = page.getByRole('button', { name: 'Move down: Check code style' })
