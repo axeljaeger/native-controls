@@ -13,8 +13,10 @@ import '../../styles/canvas.css'
 import '../../styles/installation.css'
 import '../../styles/notifications.css'
 import '../../styles/dark-light.css'
+import '../../styles/drag-drop.css'
 import '../../styles/icons.css'
 import '../../styles/progress.css'
+import '../../styles/lists.css'
 
 export default {
   ...DefaultTheme,

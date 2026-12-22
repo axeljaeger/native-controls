@@ -166,6 +166,44 @@ test.describe('Progress, Slider & Meter', () => {
   })
 })
 
+test.describe('Lists, Tables & Trees', () => {
+  test('list view moves the selection with the arrow keys', async ({ page }) => {
+    await page.goto('components/lists')
+    const list = page.locator('.list-view')
+    await list.locator('label', { hasText: 'Invoices' }).click()
+    await expect(list.locator('input[value="invoices"]')).toBeChecked()
+    await page.keyboard.press('ArrowDown')
+    await expect(list.locator('input[value="photos"]')).toBeChecked()
+  })
+
+  test('details view keeps its header visible while scrolling', async ({ page }) => {
+    await page.goto('components/lists')
+    const scroller = page.locator('.table-scroll')
+    const header = scroller.locator('thead th').nth(1)
+    const before = await header.boundingBox()
+    await scroller.evaluate((el) => { el.scrollTop = 120 })
+    const after = await header.boundingBox()
+    expect(Math.abs(after.y - before.y)).toBeLessThan(2)
+  })
+
+  test('tree view opens and closes folders', async ({ page }) => {
+    await page.goto('components/lists')
+    const tree = page.locator('.tree-view')
+    const mainCss = tree.getByText('main.css')
+    await expect(mainCss).toBeHidden()
+    await tree.locator('summary', { hasText: 'styles' }).click()
+    await expect(mainCss).toBeVisible()
+  })
+
+  test('property grid aligns the value column across groups', async ({ page }) => {
+    await page.goto('components/lists')
+    const grid = page.locator('.property-grid')
+    const text = await grid.locator('#prop-text').boundingBox()
+    const width = await grid.locator('#prop-width').boundingBox()
+    expect(Math.abs(text.x - width.x)).toBeLessThan(1)
+  })
+})
+
 test.describe('Checkbox', () => {
   test('icon toggle swaps its icon when clicked', async ({ page }) => {
     await page.goto('components/checkbox')
@@ -598,5 +636,115 @@ test.describe('Notifications', () => {
     await expect(page).toHaveTitle(`(3) ${title}`)
     await page.locator('#unread').fill('0')
     await expect(page).toHaveTitle(title)
+  })
+})
+
+test.describe('Drag & Drop', () => {
+  // Files cannot be dragged from the desktop in a test: send the events instead
+  async function dropFiles(page, selector, files) {
+    const data = await page.evaluateHandle((files) => {
+      const transfer = new DataTransfer()
+      for (const { name, type, content } of files) transfer.items.add(new File([content], name, { type }))
+      return transfer
+    }, files)
+    const accepted = await page.locator(selector).evaluate((target, dataTransfer) => {
+      const event = new DragEvent('dragover', { dataTransfer, bubbles: true, cancelable: true })
+      return !target.dispatchEvent(event)
+    }, data)
+    await page.dispatchEvent(selector, 'drop', { dataTransfer: data })
+    return accepted
+  }
+
+  const svg = { name: 'dot.svg', type: 'image/svg+xml', content: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>' }
+
+  test('drop zone previews images and skips other files', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    const text = { name: 'notes.txt', type: 'text/plain', content: 'Hello' }
+    expect(await dropFiles(page, '#image-drop', [svg, text])).toBe(true)
+    await expect(page.locator('#image-list li')).toHaveText(['dot.svg'])
+    await expect(page.locator('#image-status')).toHaveText('Added: 1, not an image: 1')
+    await expect(page.locator('#image-drop')).not.toHaveClass(/image-drop--over/)
+  })
+
+  test('drop zone accepts files from the file dialog', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    await page.locator('#image-drop input').setInputFiles({ name: svg.name, mimeType: svg.type, buffer: Buffer.from(svg.content) })
+    await expect(page.locator('#image-list li')).toHaveText(['dot.svg'])
+  })
+
+  test('files next to the drop zone are ignored, the file input still takes them', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    // Accepted by the page, so that the browser does not open the file
+    expect(await dropFiles(page, '.VPContent h1', [svg])).toBe(true)
+    await expect(page.locator('#image-list li')).toHaveCount(0)
+    // Left to the browser
+    expect(await dropFiles(page, '.attachments input', [svg])).toBe(false)
+  })
+
+  test('list is sorted by dragging', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    const items = page.locator('#build-steps .sortable__item')
+    const labels = page.locator('#build-steps .sortable__label')
+    await items.nth(4).dragTo(items.nth(0), { targetPosition: { x: 60, y: 4 } })
+    await expect(labels).toHaveText(['Publish', 'Check code style', 'Compile', 'Run tests', 'Create package'])
+    const { height } = await items.nth(4).boundingBox()
+    await items.nth(1).dragTo(items.nth(4), { targetPosition: { x: 60, y: height - 4 } })
+    await expect(labels).toHaveText(['Publish', 'Compile', 'Run tests', 'Create package', 'Check code style'])
+    await expect(page.locator('#build-steps-status')).toHaveText('Check code style: position 5 of 5')
+    // No insertion mark is left behind
+    await expect(page.locator('[class*="--drop"], .sortable__item--dragged')).toHaveCount(0)
+  })
+
+  test('list is sorted with the keyboard and keeps the focus', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    const button = page.getByRole('button', { name: 'Move down: Check code style' })
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(button).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#build-steps .sortable__label'))
+      .toHaveText(['Compile', 'Run tests', 'Check code style', 'Create package', 'Publish'])
+  })
+
+  test('file is dragged to the trash and put back', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    await page.locator('#file-photo').dragTo(page.locator('#trash'))
+    await expect(page.locator('#trash-count')).toHaveText('1')
+    await expect(page.locator('#desk-files li')).toHaveCount(3)
+    await expect(page.locator('#trash')).not.toHaveClass(/--/)
+    await page.locator('#trash').click()
+    await page.locator('#trash-content').getByRole('button', { name: 'Put back' }).click()
+    await expect(page.locator('#desk-files li')).toHaveCount(4)
+    await expect(page.locator('#trash-status')).toHaveText('Photo.jpg put back')
+  })
+
+  test('trash rejects other drags', async ({ page }) => {
+    // Tall enough to show both: scrolling before the drag starts would grab another element
+    await page.setViewportSize({ width: 1280, height: 9000 })
+    await page.goto('guides/drag-drop')
+    await page.locator('#contact').dragTo(page.locator('#trash'))
+    await expect(page.locator('#trash-count')).toHaveText('0')
+  })
+
+  test('file is moved, or copied with Ctrl', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    const [documents, backup] = [page.locator('.folder').nth(0), page.locator('.folder').nth(1)]
+    await documents.locator('li').nth(0).dragTo(backup)
+    await expect(documents.locator('.folder__name')).toHaveText(['Letter.docx', 'Plan.pdf'])
+    await expect(backup.locator('.folder__name')).toHaveText(['Archive.zip', 'Budget.xlsx'])
+    await page.keyboard.down('Control')
+    await documents.locator('li').nth(0).dragTo(backup)
+    await page.keyboard.up('Control')
+    await expect(documents.locator('.folder__name')).toHaveText(['Letter.docx', 'Plan.pdf'])
+    await expect(backup.locator('.folder__name')).toHaveText(['Archive.zip', 'Budget.xlsx', 'Letter.docx'])
+  })
+
+  test('inspector lists the formats of a drag', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    await page.locator('#contact').dragTo(page.locator('#inspector'))
+    const inspector = page.locator('#inspector')
+    await expect(inspector.locator('dt', { hasText: 'text/plain' })).toBeVisible()
+    await expect(inspector.locator('dt', { hasText: 'text/html' })).toBeVisible()
+    await expect(inspector.locator('dd').first()).toContainText('ada@example.com')
   })
 })
