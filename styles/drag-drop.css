@@ -1,0 +1,369 @@
+/* MARK: File input
+*/
+/* #region file-input */
+.attachments {
+  display: grid;
+  gap: .25rem;
+  font-weight: 600;
+
+  /* The whole box is the file input, so all of it accepts files */
+  input {
+    padding: 2rem 1rem;
+    border: 2px dashed light-dark(#9ca3af, #6b7280);
+    border-radius: .5rem;
+    background: light-dark(#f9fafb, #1f2937);
+    font-weight: normal;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #3b82f6;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    &::file-selector-button {
+      margin-right: .75rem;
+      padding: .3em .75em;
+      border: none;
+      border-radius: .5em;
+      background: #2563eb;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+  }
+}
+/* #endregion file-input */
+
+/* MARK: Image drop zone
+*/
+/* #region image-drop */
+.image-drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: 2rem 1rem;
+  border: 2px dashed light-dark(#9ca3af, #6b7280);
+  border-radius: .5rem;
+  background: light-dark(#f9fafb, #1f2937);
+  text-align: center;
+  cursor: pointer;
+
+  /* Invisible, but still reachable with the keyboard */
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+/* A dragged file is above the zone */
+.image-drop--over {
+  border-style: solid;
+  border-color: #3b82f6;
+  background: light-dark(#dbeafe, #1e3a8a);
+}
+
+ul.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: .75rem 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    width: 7rem;
+    margin: 0;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+  }
+
+  img {
+    width: 100%;
+    height: 5rem;
+    object-fit: cover;
+    border-radius: .375rem;
+  }
+}
+/* #endregion image-drop */
+
+/* MARK: Sortable list
+*/
+/* #region sortable-list */
+ol.sortable {
+  display: grid;
+  gap: .5rem;
+  max-width: 26rem;
+  margin: 0 0 .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sortable > .sortable__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin: 0;
+  padding: .25rem .5rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(white, #1f2937);
+  cursor: grab;
+}
+
+.sortable__grip {
+  color: light-dark(#6b7280, #9ca3af);
+}
+
+.sortable__label {
+  flex: 1;
+}
+
+/* The original stays in its place, faded, until the drop */
+.sortable__item--dragged {
+  opacity: .4;
+}
+
+/* Insertion mark in the gap between two items */
+.sortable__item--drop-before::before,
+.sortable--drop-end > :last-child::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: #3b82f6;
+}
+
+.sortable__item--drop-before::before {
+  top: calc(-.25rem - 2.5px);
+}
+
+.sortable--drop-end > :last-child::after {
+  bottom: calc(-.25rem - 2.5px);
+}
+/* #endregion sortable-list */
+
+/* MARK: Trash
+*/
+/* #region trash */
+.desk {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: .5rem;
+  padding: 1rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(#f9fafb, #111827);
+}
+
+ul.desk__files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk__files > .desk__file {
+  display: grid;
+  justify-items: center;
+  width: 6rem;
+  margin: 0;
+  padding: .5rem;
+  border-radius: .5rem;
+  font-size: .875rem;
+
+  &[draggable="true"] {
+    cursor: grab;
+  }
+
+  &:hover {
+    background: light-dark(#e5e7eb, #374151);
+  }
+
+  .material-icons {
+    font-size: 2.5rem;
+    color: light-dark(#2563eb, #93c5fd);
+  }
+}
+
+.desk__action {
+  padding: 0 .5rem;
+  border-radius: .25rem;
+  color: light-dark(#1d4ed8, #93c5fd);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.trash {
+  display: grid;
+  justify-items: center;
+  padding: .75rem 1rem;
+  border: 2px dashed transparent;
+  border-radius: .5rem;
+  font-size: .875rem;
+  cursor: pointer;
+
+  .material-icons {
+    font-size: 3rem;
+    transition: scale .15s;
+  }
+}
+
+.trash:focus-visible,
+.desk__action:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* A file is being dragged: show where it can go */
+.trash--ready {
+  border-color: light-dark(#dc2626, #f87171);
+}
+
+/* The file is above the trash */
+.trash--over {
+  background: light-dark(#fee2e2, #7f1d1d);
+
+  .material-icons {
+    scale: 1.2;
+  }
+}
+
+.trash__content {
+  /* Above the trash, aligned with its right edge */
+  position-anchor: auto;
+  position-area: top span-left;
+  margin: 0;
+  max-width: 20rem;
+  padding: 1rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  /* Only shown while the list has no items */
+  .trash__empty {
+    margin: 0;
+  }
+
+  ul:has(li) + .trash__empty {
+    display: none;
+  }
+}
+/* #endregion trash */
+
+/* MARK: Copy or move
+*/
+/* #region copy-move */
+.folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-bottom: .5rem;
+}
+
+.folder {
+  padding: .75rem;
+  border: 2px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+
+  ul {
+    min-height: 6rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .folder__file {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding-left: .5rem;
+    border-radius: .375rem;
+    cursor: grab;
+
+    &:hover {
+      background: light-dark(#f3f4f6, #1f2937);
+    }
+  }
+
+  .folder__name {
+    flex: 1;
+  }
+}
+
+.folder--over {
+  border-color: #3b82f6;
+  background: light-dark(#eff6ff, #172554);
+}
+/* #endregion copy-move */
+
+/* MARK: Data formats
+*/
+/* #region data-formats */
+.contact {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: fit-content;
+  margin-bottom: 1rem;
+  padding: .75rem 1rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(white, #1f2937);
+  cursor: grab;
+}
+
+.inspector {
+  padding: 1rem;
+  border: 2px dashed light-dark(#9ca3af, #6b7280);
+  border-radius: .5rem;
+
+  &:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  p, dl, dd {
+    margin: 0;
+  }
+
+  dt {
+    margin-top: .75rem;
+    font-weight: 600;
+  }
+
+  dd {
+    max-height: 8rem;
+    overflow: auto;
+    font-family: monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.inspector--over {
+  border-style: solid;
+  border-color: #3b82f6;
+}
+/* #endregion data-formats */
