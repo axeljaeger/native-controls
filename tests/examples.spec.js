@@ -540,6 +540,8 @@ test.describe('Layouts', () => {
 
   test('framed pages fit into a narrow frame', async ({ page }) => {
     await page.setViewportSize({ width: 250, height: 500 })
+    // Also while the icon font is missing and icons are plain words
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort())
     for (const name of ['welcome', 'app-shell']) {
       await page.goto(`guides/layouts/demo/${name}`)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(250)

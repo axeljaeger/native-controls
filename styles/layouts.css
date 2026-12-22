@@ -22,6 +22,13 @@
     background: light-dark(#ccc, #4b5563);
   }
 
+  /* Until the icon font has loaded, an icon is a plain word like "settings".
+     Cut it off, so that it does not widen the toolbar */
+  .material-icons {
+    width: 1em;
+    overflow: hidden;
+  }
+
   /* The check box inside a toggle is invisible, so show its focus on the label */
   .toolbar-toggle:has(:focus-visible) {
     outline: 2px solid #60a5fa;
@@ -238,6 +245,9 @@ body {
   .welcome__icon {
     font-size: 4rem;
     color: #3b82f6;
+    /* Cuts off the plain icon name until the icon font has loaded */
+    width: 1em;
+    overflow: hidden;
   }
 }
 
