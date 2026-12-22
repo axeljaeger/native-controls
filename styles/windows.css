@@ -35,16 +35,23 @@
 }
 
 .ide__editor {
-  flex: 1;
+  /* resize only grows to the right and down, so the editor above the console
+     carries the grip: it sits right on the divider, and dragging it down
+     makes the console smaller, like a real splitter */
+  resize: vertical;
+  overflow: auto;
+  flex: none;
+  height: 10rem;
+  min-height: 3rem;
+  max-height: calc(100% - 2.5rem);
   padding: .5rem .75rem;
 }
 
 .ide__console {
-  resize: vertical;
+  /* Takes the remaining height */
+  flex: 1;
+  min-height: 0;
   overflow: auto;
-  height: 5rem;
-  min-height: 2rem;
-  max-height: 80%;
   padding: .5rem .75rem;
   border-top: 1px solid light-dark(#ccc, #4b5563);
   background: light-dark(#f9fafb, #111827);
