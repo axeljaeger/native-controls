@@ -247,6 +247,24 @@ test.describe('Windows & Panels', () => {
     expect((await sidebar.boundingBox()).width).toBeGreaterThan(box.width + 50)
   })
 
+  test('dragging the grip on the divider up makes the console taller', async ({ page, browserName }) => {
+    // Same as above: the grip drag is only verified in Chromium
+    test.skip(browserName !== 'chromium', 'resize grip drag only verified in Chromium')
+    await page.goto('components/windows')
+    const editor = page.locator('.ide__editor')
+    const console = page.locator('.ide__console')
+    await editor.scrollIntoViewIfNeeded()
+    const box = await editor.boundingBox()
+    const consoleBefore = (await console.boundingBox()).height
+    // The grip sits right above the console, at the divider
+    expect(Math.abs(box.y + box.height - (await console.boundingBox()).y)).toBeLessThan(2)
+    await page.mouse.move(box.x + box.width - 3, box.y + box.height - 3)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width - 3, box.y + box.height - 63, { steps: 5 })
+    await page.mouse.up()
+    expect((await console.boundingBox()).height).toBeGreaterThan(consoleBefore + 40)
+  })
+
   test('tool window opens, moves by its title bar and closes', async ({ page }) => {
     await page.goto('components/windows')
     const win = page.locator('#color-window')

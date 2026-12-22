@@ -21,7 +21,9 @@ Desktop applications are built from panes that the user arranges: splitters betw
 
 ## Splitter
 
-The CSS `resize` property gives an element a resize grip in its bottom right corner. Combined with Flexbox, that is a splitter: the sidebar can be resized horizontally, the console vertically, and the editor takes the space that is left. `min-width` / `max-width` limit how far the user can drag, like the minimum sizes of a desktop splitter.
+The CSS `resize` property gives an element a resize grip in its bottom right corner. Combined with Flexbox, that is a splitter: the sidebar can be resized horizontally, the editor vertically, and the console takes the space that is left. `min-width` / `max-width` limit how far the user can drag, like the minimum sizes of a desktop splitter.
+
+The grip can only grow an element to the right and down. That is why the panes before the divider carry it, the sidebar and the editor, and not the console: on the console, the grip would sit at the bottom edge of the window, and dragging it toward the divider would make the console smaller.
 
 <Baseline id="resize" />
 
