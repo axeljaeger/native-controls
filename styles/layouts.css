@@ -1,0 +1,400 @@
+/* MARK: Toolbar
+   A row of tool buttons. The buttons themselves are in buttons-select.css */
+/* #region toolbar */
+.toolbar {
+  display: flex;
+  /* Wrap into a second row instead of cutting off buttons */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  padding: .25rem .5rem;
+  border-bottom: 1px solid light-dark(#ccc, #4b5563);
+  background: light-dark(#f3f4f6, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+
+  /* Separator: a thin line as high as the toolbar */
+  hr {
+    align-self: stretch;
+    width: 1px;
+    height: auto;
+    margin: .25rem;
+    border: none;
+    background: light-dark(#ccc, #4b5563);
+  }
+
+  /* Until the icon font has loaded, an icon is a plain word like "settings".
+     Cut it off, so that it does not widen the toolbar */
+  .material-icons {
+    width: 1em;
+    overflow: hidden;
+  }
+
+  /* The check box inside a toggle is invisible, so show its focus on the label */
+  .toolbar-toggle:has(:focus-visible) {
+    outline: 2px solid #60a5fa;
+  }
+}
+/* #endregion toolbar */
+
+/* MARK: Push
+   This item and everything after it moves to the right edge */
+/* #region toolbar-push */
+.toolbar__push {
+  margin-inline-start: auto;
+}
+/* #endregion toolbar-push */
+
+/* MARK: Spacer */
+/* #region toolbar-spacer */
+.toolbar__spacer {
+  /* All spacers share the free space equally */
+  flex: 1;
+}
+/* #endregion toolbar-spacer */
+
+/* MARK: Centered title */
+/* #region toolbar-title */
+.title-toolbar {
+  display: grid;
+  /* Both sides get the same width, so the title is in the exact center */
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: .5rem;
+  padding: .25rem .5rem;
+  border-bottom: 1px solid light-dark(#ccc, #4b5563);
+  background: light-dark(#f3f4f6, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+}
+
+.title-toolbar__side {
+  display: flex;
+
+  &:last-child {
+    justify-content: end;
+  }
+}
+
+.title-toolbar__title {
+  /* A long title is shortened with an ellipsis */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* #endregion toolbar-title */
+
+/* MARK: Adaptive toolbar */
+/* #region toolbar-adaptive */
+.toolbar-pane {
+  /* The toolbar reacts to the width of this pane, not of the window */
+  container-type: inline-size;
+
+  /* Resizable, to try it out */
+  resize: horizontal;
+  overflow: hidden;
+  min-width: 12rem;
+  max-width: 100%;
+  padding-bottom: 1rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+}
+
+.toolbar-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .6rem;
+  border-radius: .4rem;
+  cursor: pointer;
+
+  &:hover {
+    background: light-dark(#e5e7eb, #374151);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #60a5fa;
+  }
+}
+
+@container (width < 28rem) {
+  /* Hidden for the eye only: the label still names the button for screen readers */
+  .toolbar-action__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* #endregion toolbar-adaptive */
+
+/* MARK: Floating toolbar */
+/* #region toolbar-floating */
+.toolbar--floating {
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .75rem;
+  padding: .25rem;
+  background: light-dark(white, #1f2937);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.toolbar--vertical {
+  flex-direction: column;
+
+  /* The separator is horizontal here */
+  hr {
+    width: auto;
+    height: 1px;
+  }
+}
+
+.workspace {
+  display: grid;
+  height: 18rem;
+  padding: .75rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  background: light-dark(#e5e7eb, #111827);
+
+  /* Everything shares one cell; place-self picks the spot */
+  > * {
+    grid-area: 1 / 1;
+    place-self: center start;
+  }
+
+  > .workspace__zoom {
+    place-self: end center;
+  }
+
+  > .workspace__document {
+    place-self: center;
+    display: grid;
+    place-content: center;
+    width: 50%;
+    height: 60%;
+    background: white;
+    color: #4b5563;
+  }
+}
+/* #endregion toolbar-floating */
+
+/* MARK: Centering */
+/* #region centering */
+/* Vertically: any block with a height */
+.center-block {
+  align-content: center;
+}
+
+/* Both directions: the content as one group */
+.center-grid {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
+/* One item in the space that the others leave free */
+.center-auto {
+  display: flex;
+  flex-direction: column;
+
+  > :last-child {
+    margin: auto;
+  }
+}
+/* #endregion centering */
+
+/* MARK: Centering boxes
+   Only the frames of the three boxes */
+/* #region centering-boxes */
+.center-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.center-box {
+  min-height: 11rem;
+  padding: .75rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
+}
+/* #endregion centering-boxes */
+
+/* MARK: Welcome page */
+/* #region welcome */
+body {
+  margin: 0;
+}
+
+.welcome {
+  display: grid;
+  /* The rows as one group in the middle, each item centered in its row */
+  place-content: center;
+  justify-items: center;
+  gap: .75rem;
+
+  /* At least as high as the window, higher if the content needs it */
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 1rem;
+  text-align: center;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .welcome__icon {
+    font-size: 4rem;
+    color: #3b82f6;
+    /* Cuts off the plain icon name until the icon font has loaded */
+    width: 1em;
+    overflow: hidden;
+  }
+}
+
+.welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}
+/* #endregion welcome */
+
+/* MARK: App layout */
+/* #region app-shell */
+body {
+  margin: 0;
+}
+
+.app-shell {
+  display: grid;
+  grid-template:
+    "toolbar toolbar" auto
+    "sidebar content" minmax(0, 1fr)
+    "status  status"  auto
+    / 11rem  minmax(0, 1fr);
+
+  /* Exactly as high as the window: the page never scrolls, only the panes do */
+  height: 100dvh;
+
+  > .toolbar {
+    grid-area: toolbar;
+  }
+}
+
+.app-shell__sidebar {
+  grid-area: sidebar;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: .5rem;
+  border-right: 1px solid light-dark(#ccc, #4b5563);
+  background: light-dark(#f9fafb, #111827);
+
+  button {
+    flex: none;
+    padding: .35rem .6rem;
+    border-radius: .4rem;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: light-dark(#e5e7eb, #374151);
+    }
+
+    &[aria-current="true"] {
+      background: #2563eb;
+      color: white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 1px;
+    }
+  }
+}
+
+.app-shell__content {
+  grid-area: content;
+  overflow: auto;
+
+  &:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: -2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: .35rem .75rem;
+    text-align: start;
+  }
+
+  /* The header stays visible while the rows scroll */
+  th {
+    position: sticky;
+    top: 0;
+    background: light-dark(#e5e7eb, #374151);
+  }
+}
+
+.app-shell__status {
+  grid-area: status;
+  display: flex;
+  gap: 1rem;
+  padding: .2rem .75rem;
+  border-top: 1px solid light-dark(#ccc, #4b5563);
+  background: light-dark(#f3f4f6, #1f2937);
+  font-size: .85rem;
+}
+
+/* The spacer again: the rest of the status bar moves to the right */
+.app-shell__status-end {
+  margin-inline-start: auto;
+}
+
+/* Narrow window: the sidebar becomes a row above the content */
+@media (width < 32rem) {
+  .app-shell {
+    grid-template:
+      "toolbar" auto
+      "sidebar" auto
+      "content" minmax(0, 1fr)
+      "status"  auto
+      / minmax(0, 1fr);
+  }
+
+  .app-shell__sidebar {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid light-dark(#ccc, #4b5563);
+  }
+}
+/* #endregion app-shell */
+
+/* MARK: Full screen */
+/* #region fullscreen */
+.slide {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 14rem;
+  background: #1e3a8a;
+  color: white;
+
+  /* The browser stretches the element to the screen, only details change */
+  &:fullscreen .slide__text {
+    font-size: 5rem;
+  }
+}
+
+.slide__text {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+/* #endregion fullscreen */
