@@ -20,7 +20,7 @@ export default defineConfig({
   head: [
     // Icon font used by several examples, see guides/icons
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }],
-    // Makes the site installable, see components/installation
+    // Makes the site installable, see guides/installation
     ['link', { rel: 'manifest', href: '/native-controls/manifest.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' }],
     ['meta', { name: 'theme-color', content: '#1b1b1f', media: '(prefers-color-scheme: dark)' }],
@@ -69,7 +69,6 @@ export default defineConfig({
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
           { text: 'Windows & Panels', link: '/components/windows' },
           { text: 'Canvas & Overlays', link: '/components/canvas' },
-          { text: 'Installation', link: '/components/installation' },
           // { text: 'Form Structure & Validation', link: '/form' },
           // { text: 'Icons & Symbol Techniques', link: '/icons' },
           // { text: 'Containers & Layout Components', link: '/containers' },
@@ -80,7 +79,8 @@ export default defineConfig({
         text: 'Guides',
         items: [
           { text: 'Dark / Light', link: '/guides/dark-light' },
-          { text: 'Icons', link: '/guides/icons' }
+          { text: 'Icons', link: '/guides/icons' },
+          { text: 'Installation', link: '/guides/installation' }
         ]
       }
     ],

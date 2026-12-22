@@ -432,8 +432,14 @@ test.describe('Canvas & Overlays', () => {
 })
 
 test.describe('Installation', () => {
-  test('manifest is linked and all its images exist in the declared size', async ({ page }) => {
+  test('old address of the chapter redirects to the guide', async ({ page }) => {
     await page.goto('components/installation')
+    await expect(page).toHaveURL(/\/guides\/installation$/)
+    await expect(page.locator('.VPContent h1')).toContainText('Installation')
+  })
+
+  test('manifest is linked and all its images exist in the declared size', async ({ page }) => {
+    await page.goto('guides/installation')
     const wrong = await page.evaluate(async () => {
       const url = document.querySelector('link[rel="manifest"]').href
       const manifest = await (await fetch(url)).json()
@@ -451,7 +457,7 @@ test.describe('Installation', () => {
   })
 
   test('install button is only enabled where the browser can install', async ({ page }) => {
-    await page.goto('components/installation')
+    await page.goto('guides/installation')
     const button = page.locator('#install-app')
     if (await supports.webInstall(page)) {
       await expect(button).toBeEnabled()
@@ -462,7 +468,7 @@ test.describe('Installation', () => {
   })
 
   test('display mode example recognizes the browser tab', async ({ page }) => {
-    await page.goto('components/installation')
+    await page.goto('guides/installation')
     await expect(page.locator('.display-status__tab')).toBeVisible()
     await expect(page.locator('.display-status__app')).toBeHidden()
   })

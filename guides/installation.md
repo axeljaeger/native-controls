@@ -79,9 +79,9 @@ The button in the address bar is easy to miss. The `<install>` element puts one 
 
 <Baseline id="install" />
 
-<!--@include: @/components/installation/install-element.md-->
+<!--@include: @/guides/installation/install-element.md-->
 ::: code-group
-<<< @/components/installation/install-element.md{html}[HTML]
+<<< @/guides/installation/install-element.md{html}[HTML]
 <<< @/styles/installation.css#install-element[CSS]
 :::
 
@@ -93,12 +93,12 @@ With a `manifest` attribute, the element installs a different app than the curre
 
 If the button has to look like the others in your app, or if you want to react to the result, call `navigator.install()` from a click handler. It is available in the same browsers as the `<install>` element. The promise resolves after the installation and rejects when the user cancels.
 
-<!--@include: @/components/installation/install-button.md-->
+<!--@include: @/guides/installation/install-button.md-->
 ::: code-group
-<<< @/components/installation/install-button.md{html}[HTML]
+<<< @/guides/installation/install-button.md{html}[HTML]
 <<< @/styles/installation.css#install-button[CSS]
 <<< @/styles/buttons-select.css#styled-button[CSS (button)]
-<<< @/components/installation/install-button.js{js}[JS]
+<<< @/guides/installation/install-button.js{js}[JS]
 :::
 
 Older versions of Chrome and Edge only know the `beforeinstallprompt` event. The browser fires it when the app can be installed, and the page keeps it until the user clicks:
@@ -129,9 +129,9 @@ CSS can tell the difference with the `display-mode` media query, for example to 
 
 <Baseline id="display-mode" />
 
-<!--@include: @/components/installation/display-mode.md-->
+<!--@include: @/guides/installation/display-mode.md-->
 ::: code-group
-<<< @/components/installation/display-mode.md{html}[HTML]
+<<< @/guides/installation/display-mode.md{html}[HTML]
 <<< @/styles/installation.css#display-mode[CSS]
 :::
 
