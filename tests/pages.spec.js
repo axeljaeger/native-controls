@@ -13,9 +13,9 @@ const pages = [
   'components/overlays',
   'components/windows',
   'components/canvas',
-  'components/installation',
   'guides/dark-light',
   'guides/icons',
+  'guides/installation',
 ]
 
 for (const path of pages) {
