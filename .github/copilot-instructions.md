@@ -8,6 +8,7 @@
 ## 1) Site organization
 
 - **Chapters** group concepts (e.g., `buttons`, `menus`, `dialogs`). Every control has its own page (`buttons`, `checkbox`, `radio`, `lists`, …); do not collect several controls on one page. Show an example on one page only and link to it from related pages.
+- **Showcase** (`showcase/<page>.md`, snippets in `showcase/<page>/`, CSS in `styles/showcase-<page>.css`) collects controls styled in extravagant ways, like in computer games or playful UIs. Such examples do not go on the control's own page. The sidebar group `Showcase` sits between the control groups and `Guides`.
 - When a page moves, add a redirect for its old address in `public/` (see `public/components/inputs.html`).
 - Each **example** shows:
   1) An inline render (HTML included into the page).  
