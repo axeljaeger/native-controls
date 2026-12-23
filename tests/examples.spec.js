@@ -751,4 +751,36 @@ test.describe('Showcase', () => {
     await page.keyboard.press('Enter')
     await expect(select).toHaveValue('shield')
   })
+
+  test('squishy buttons do not lose a click at their upper edge', async ({ page }) => {
+    await page.goto('showcase/squishy-buttons')
+    const button = page.getByRole('button', { name: 'Play!' })
+    await button.evaluate((el) => {
+      el.scrollIntoView({ block: 'center' })
+      el.addEventListener('click', () => { el.dataset.clicked = 'true' })
+    })
+    const body = button.locator('span')
+    const before = await button.boundingBox()
+    await page.mouse.move(before.x + before.width / 2, before.y + 4)
+    await page.mouse.down()
+
+    // The soft body goes flat and wide, the button keeps its size
+    await expect.poll(async () => (await body.boundingBox()).height)
+      .toBeLessThan(before.height * .55)
+    expect((await body.boundingBox()).width).toBeGreaterThan(before.width * 1.2)
+    expect(await button.boundingBox()).toEqual(before)
+
+    await page.mouse.up()
+    await expect(button).toHaveAttribute('data-clicked', 'true')
+  })
+
+  test('squishy buttons stay in place with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('showcase/squishy-buttons')
+    const button = page.getByRole('button', { name: 'Teams' })
+    await button.hover()
+    await page.mouse.down()
+    await expect(button.locator('span')).toHaveCSS('scale', 'none')
+    await page.mouse.up()
+  })
 })

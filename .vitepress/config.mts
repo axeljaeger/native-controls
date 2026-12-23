@@ -79,7 +79,8 @@ export default defineConfig({
       {
         text: 'Showcase',
         items: [
-          { text: 'Item Wheel', link: '/showcase/item-wheel' }
+          { text: 'Item Wheel', link: '/showcase/item-wheel' },
+          { text: 'Squishy Buttons', link: '/showcase/squishy-buttons' }
         ]
       },
       {
