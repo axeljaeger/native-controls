@@ -723,13 +723,16 @@ test.describe('Showcase', () => {
     await expect(select).toHaveValue('map')
   })
 
+  // Browsers without the needed features show a normal select
+  const showsWheel = (page) => page.evaluate(() =>
+    CSS.supports('(appearance: base-select) and (rotate: calc(1deg * sibling-index()))'))
+
   test('item wheel opens around its button', async ({ page }) => {
     // Without the animation, the slices are in place at once
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('showcase/item-wheel')
-    const supported = await page.evaluate(() =>
-      CSS.supports('(appearance: base-select) and (rotate: calc(1deg * sibling-index()))'))
-    test.skip(!supported, 'shows a normal select')
+    // WebKit can miss input while the page is still starting up
+    await page.goto('showcase/item-wheel', { waitUntil: 'networkidle' })
+    test.skip(!await showsWheel(page), 'shows a normal select')
     const select = page.locator('select.item-wheel')
     const firstOption = select.locator('option').first()
     await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
@@ -742,14 +745,20 @@ test.describe('Showcase', () => {
     await page.mouse.click(center.x + 100, center.y)
     await expect(select).toHaveValue('storm')
     await expect(firstOption).toBeHidden()
+  })
 
-    // The arrow keys go around the wheel. Space opens it in every browser,
-    // Enter does not in Safari.
+  test('item wheel is used with the keyboard', async ({ page }) => {
+    // WebKit can miss input while the page is still starting up
+    await page.goto('showcase/item-wheel', { waitUntil: 'networkidle' })
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    const firstOption = select.locator('option').first()
     await select.press('Space')
     await expect(firstOption).toBeVisible()
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
-    await expect(select).toHaveValue('shield')
+    await expect(select).toHaveValue('ice')
+    await expect(firstOption).toBeHidden()
   })
 
   test('retro toolbar formats the page and New resets it', async ({ page }) => {
