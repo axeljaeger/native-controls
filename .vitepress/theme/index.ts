@@ -17,6 +17,7 @@ import '../../styles/icons.css'
 import '../../styles/layouts.css'
 import '../../styles/progress.css'
 import '../../styles/lists.css'
+import '../../styles/states.css'
 
 export default {
   ...DefaultTheme,
