@@ -77,6 +77,12 @@ export default defineConfig({
         ]
       },
       {
+        text: 'Showcase',
+        items: [
+          { text: 'Item Wheel', link: '/showcase/item-wheel' }
+        ]
+      },
+      {
         text: 'Guides',
         items: [
           { text: 'Dark / Light', link: '/guides/dark-light' },

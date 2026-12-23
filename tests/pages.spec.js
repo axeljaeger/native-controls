@@ -19,6 +19,7 @@ const pages = [
   'guides/icons',
   'guides/layouts',
   'guides/installation',
+  'showcase/item-wheel',
 ]
 
 for (const path of pages) {

@@ -714,3 +714,40 @@ test.describe('Drag & Drop', () => {
     await expect(inspector.locator('dd').first()).toContainText('ada@example.com')
   })
 })
+
+test.describe('Showcase', () => {
+  test('item wheel keeps its value', async ({ page }) => {
+    await page.goto('showcase/item-wheel')
+    const select = page.locator('select.item-wheel')
+    await select.selectOption('map')
+    await expect(select).toHaveValue('map')
+  })
+
+  test('item wheel opens around its button', async ({ page }) => {
+    // Without the animation, the slices are in place at once
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('showcase/item-wheel')
+    const supported = await page.evaluate(() =>
+      CSS.supports('(appearance: base-select) and (rotate: calc(1deg * sibling-index()))'))
+    test.skip(!supported, 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    const firstOption = select.locator('option').first()
+    await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await select.boundingBox()
+    const center = { x: x + width / 2, y: y + height / 2 }
+
+    // The third of eight slices points to the right
+    await page.mouse.click(center.x, center.y)
+    await expect(firstOption).toBeVisible()
+    await page.mouse.click(center.x + 100, center.y)
+    await expect(select).toHaveValue('storm')
+    await expect(firstOption).toBeHidden()
+
+    // The arrow keys go around the wheel
+    await select.press('Enter')
+    await expect(firstOption).toBeVisible()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await expect(select).toHaveValue('shield')
+  })
+})

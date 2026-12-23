@@ -19,7 +19,7 @@ export { data }
 const usage = /<Baseline\s+id="([^"]+)"/g
 
 export default {
-  watch: ['../../components/**/*.md', '../../guides/**/*.md', '../../*.md'],
+  watch: ['../../components/**/*.md', '../../guides/**/*.md', '../../showcase/**/*.md', '../../*.md'],
   load(files: string[]): Record<string, BaselineInfo> {
     const result: Record<string, BaselineInfo> = {}
     for (const file of files) {
