@@ -743,8 +743,9 @@ test.describe('Showcase', () => {
     await expect(select).toHaveValue('storm')
     await expect(firstOption).toBeHidden()
 
-    // The arrow keys go around the wheel
-    await select.press('Enter')
+    // The arrow keys go around the wheel. Space opens it in every browser,
+    // Enter does not in Safari.
+    await select.press('Space')
     await expect(firstOption).toBeVisible()
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
