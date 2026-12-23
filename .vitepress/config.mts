@@ -81,6 +81,7 @@ export default defineConfig({
         items: [
           { text: 'Dark / Light', link: '/guides/dark-light' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
+          { text: 'Open & Save Files', link: '/guides/files' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
           { text: 'Installation', link: '/guides/installation' }
