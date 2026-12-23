@@ -26,13 +26,21 @@ export function contextMenu(list, menu, choose) {
     event.preventDefault()
 
     const button = row.querySelector('button')
-    button.focus() // Closing the menu returns the focus to this button
-    menu.showPopover({ source: button })
+    const open = () => {
+      button.focus() // Closing the menu returns the focus to this button
+      menu.showPopover({ source: button })
 
-    // At the pointer instead of the button, but never outside of the window
-    menu.style.positionArea = 'none'
-    menu.style.left = `${Math.min(event.clientX, innerWidth - menu.offsetWidth)}px`
-    menu.style.top = `${Math.min(event.clientY, innerHeight - menu.offsetHeight)}px`
+      // At the pointer instead of the button, but never outside of the window
+      menu.style.positionArea = 'none'
+      menu.style.left = `${Math.min(event.clientX, innerWidth - menu.offsetWidth)}px`
+      menu.style.top = `${Math.min(event.clientY, innerHeight - menu.offsetHeight)}px`
+    }
+
+    // On macOS and Linux, the event fires while the mouse button is still down.
+    // Firefox and Safari would treat its release as a click outside of the menu
+    // and close it again, so wait for the release.
+    if (event.buttons) addEventListener('pointerup', () => setTimeout(open), { once: true })
+    else open()
   })
 
   // The next click on ⋮ shows the menu at the button again
