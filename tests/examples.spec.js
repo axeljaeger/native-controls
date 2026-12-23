@@ -730,7 +730,8 @@ test.describe('Showcase', () => {
   test('item wheel opens around its button', async ({ page }) => {
     // Without the animation, the slices are in place at once
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('showcase/item-wheel')
+    // WebKit can miss input while the page is still starting up
+    await page.goto('showcase/item-wheel', { waitUntil: 'networkidle' })
     test.skip(!await showsWheel(page), 'shows a normal select')
     const select = page.locator('select.item-wheel')
     const firstOption = select.locator('option').first()
@@ -747,7 +748,8 @@ test.describe('Showcase', () => {
   })
 
   test('item wheel is used with the keyboard', async ({ page }) => {
-    await page.goto('showcase/item-wheel')
+    // WebKit can miss input while the page is still starting up
+    await page.goto('showcase/item-wheel', { waitUntil: 'networkidle' })
     test.skip(!await showsWheel(page), 'shows a normal select')
     const select = page.locator('select.item-wheel')
     const firstOption = select.locator('option').first()
