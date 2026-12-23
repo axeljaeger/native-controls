@@ -751,4 +751,35 @@ test.describe('Showcase', () => {
     await page.keyboard.press('Enter')
     await expect(select).toHaveValue('shield')
   })
+
+  test('retro toolbar formats the page and New resets it', async ({ page }) => {
+    await page.goto('showcase/retro-toolbar')
+    const toolbar = page.locator('.retro-window')
+    const text = toolbar.getByRole('textbox', { name: 'Document' })
+    const original = await text.inputValue()
+
+    await toolbar.getByRole('checkbox', { name: 'Bold' }).click()
+    await toolbar.getByRole('radio', { name: 'Center' }).click()
+    await toolbar.locator('[name="font"]').selectOption('mono')
+    await toolbar.locator('[name="size"]').selectOption('18')
+    await text.fill('Changed')
+    await expect(text).toHaveCSS('font-weight', '700')
+    await expect(text).toHaveCSS('text-align', 'center')
+    await expect(text).toHaveCSS('font-family', /Courier New/)
+    await expect(text).toHaveCSS('font-size', '24px')
+
+    await toolbar.getByRole('button', { name: 'New' }).click()
+    await expect(text).toHaveValue(original)
+    await expect(text).toHaveCSS('font-weight', '400')
+    await expect(text).toHaveCSS('font-size', '16px')
+    await expect(toolbar.getByRole('radio', { name: 'Align left' })).toBeChecked()
+  })
+
+  test('retro toolbar toggles with the keyboard', async ({ page }) => {
+    await page.goto('showcase/retro-toolbar')
+    const italic = page.locator('.retro-window').getByRole('checkbox', { name: 'Italic' })
+    await italic.press('Space')
+    await expect(italic).toBeChecked()
+    await expect(page.locator('.retro-page')).toHaveCSS('font-style', 'italic')
+  })
 })

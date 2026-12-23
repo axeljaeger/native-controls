@@ -20,6 +20,7 @@ const pages = [
   'guides/layouts',
   'guides/installation',
   'showcase/item-wheel',
+  'showcase/retro-toolbar',
 ]
 
 for (const path of pages) {
