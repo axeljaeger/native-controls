@@ -18,6 +18,7 @@ const pages = [
   'guides/drag-drop',
   'guides/icons',
   'guides/layouts',
+  'guides/shortcuts',
   'guides/installation',
 ]
 

@@ -83,6 +83,7 @@ export default defineConfig({
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
+          { text: 'Shortcuts & Commands', link: '/guides/shortcuts' },
           { text: 'Installation', link: '/guides/installation' }
         ]
       }

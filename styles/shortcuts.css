@@ -1,0 +1,232 @@
+/* MARK: Button
+   Plain button used by the examples of this guide */
+/* #region command-button */
+.command-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: .25rem .75rem;
+  border: 1px solid light-dark(#9ca3af, #6b7280);
+  border-radius: .4rem;
+  background: light-dark(white, #374151);
+  color: light-dark(#1f2937, #f3f4f6);
+  cursor: pointer;
+
+  &:hover:enabled {
+    background: light-dark(#f3f4f6, #4b5563);
+  }
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#2563eb, #60a5fa);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: .45;
+    cursor: default;
+  }
+}
+/* #endregion command-button */
+
+/* MARK: Save a note */
+/* #region save-note */
+.note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .5rem .75rem;
+  max-width: 26rem;
+
+  label,
+  textarea {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  textarea {
+    padding: .5rem;
+    border: 1px solid light-dark(#9ca3af, #6b7280);
+    border-radius: .4rem;
+    background: light-dark(white, #1f2937);
+    resize: vertical;
+
+    &:focus-visible {
+      outline: 3px solid light-dark(#2563eb, #60a5fa);
+    }
+  }
+}
+/* #endregion save-note */
+
+/* MARK: Key tester */
+/* #region key-tester */
+.key-tester {
+  padding: 1rem;
+  border: 2px dashed light-dark(#9ca3af, #6b7280);
+  border-radius: .5rem;
+
+  &:focus {
+    border-style: solid;
+    border-color: #3b82f6;
+    outline: none;
+  }
+
+  p,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 2rem;
+    margin-top: .75rem;
+  }
+
+  dl > div {
+    min-width: 7rem;
+  }
+
+  dt {
+    font-size: .875rem;
+  }
+
+  dd {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+}
+/* #endregion key-tester */
+
+/* MARK: Card board */
+/* #region card-board */
+.board {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+}
+
+.board__bar,
+.board__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.board__menu {
+  /* Below the button that opened the menu, left edges aligned */
+  position-anchor: auto;
+  position-area: bottom span-right;
+  margin: .25rem 0;
+  min-width: 14rem;
+  padding: .25rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  button {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    width: 100%;
+    padding: .35rem .75rem;
+    border-radius: .3rem;
+    cursor: pointer;
+
+    &:hover:enabled {
+      background: light-dark(#e5e7eb, #374151);
+    }
+
+    &:focus-visible {
+      outline: 3px solid light-dark(#2563eb, #60a5fa);
+      outline-offset: -3px;
+    }
+
+    &:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+  }
+
+  /* The shortcut, in a column on the right */
+  kbd {
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    color: light-dark(#4b5563, #d1d5db);
+    font: inherit;
+  }
+
+  hr {
+    margin: .25rem 0;
+    border: none;
+    border-top: 1px solid light-dark(#d1d5db, #4b5563);
+  }
+}
+
+.board__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  min-height: 5.5rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+
+  legend {
+    padding: 0 0 .25rem;
+    font-weight: 600;
+  }
+
+  label {
+    display: grid;
+    place-items: center;
+    min-width: 6rem;
+    height: 3.5rem;
+    padding: 0 1rem;
+    border: 2px solid light-dark(#d1d5db, #4b5563);
+    border-radius: .5rem;
+    background: light-dark(#f9fafb, #1f2937);
+    cursor: pointer;
+
+    &:has(:checked) {
+      border-color: light-dark(#2563eb, #60a5fa);
+      background: light-dark(#dbeafe, #1e3a8a);
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid light-dark(#2563eb, #60a5fa);
+      outline-offset: 2px;
+    }
+  }
+
+  /* The card itself shows the selection, the radio button stays usable */
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.board__form input {
+  width: 10rem;
+  min-height: 2.25rem;
+  padding: .25rem .5rem;
+  border: 1px solid light-dark(#9ca3af, #6b7280);
+  border-radius: .4rem;
+  background: light-dark(white, #1f2937);
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#2563eb, #60a5fa);
+  }
+}
+/* #endregion card-board */
