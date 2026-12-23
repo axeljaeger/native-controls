@@ -10,6 +10,7 @@ const pages = [
   'components/lists',
   'components/checkbox',
   'components/web-components',
+  'components/forms',
   'components/collapsible',
   'components/overlays',
   'components/windows',
