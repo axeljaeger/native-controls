@@ -1,0 +1,604 @@
+/* MARK: Inspector controls
+*/
+/* #region inspector-controls */
+/* The whole editor is always dark, also on a light page */
+.inspector-scene {
+  color-scheme: dark;
+  display: flex;
+  flex-wrap: wrap;
+  margin-block: 1rem;
+  border: 1px solid #101014;
+  border-radius: .6rem;
+  overflow: clip;
+  background: #101014;
+  color: #dcdce4;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.anim-inspector {
+  flex: 1 1 16rem;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: .4rem;
+  background: #202027;
+
+  input,
+  select,
+  button {
+    box-sizing: border-box;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 1px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .1rem .2rem .3rem .5rem;
+    font-weight: 600;
+  }
+
+  button {
+    padding: .15rem .7rem;
+    border: none;
+    border-radius: 1rem;
+    background: #3a3a45;
+    font-weight: 400;
+    cursor: pointer;
+
+    &:hover {
+      background: #4c4c5a;
+    }
+  }
+
+  /* Every panel sets its pastel as text color. The controls inside pick it
+     up as currentColor, so a new panel only needs one line here. */
+  .transform { color: #f8b8a0; }
+  .look { color: #a5e3c4; }
+  .motion { color: #c9b8fa; }
+  .display { color: #a6d4f5; }
+
+  details {
+    padding: 0 .5rem;
+    border-radius: .4rem;
+    background: #2b2b34;
+
+    &[open] {
+      padding-bottom: .6rem;
+    }
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0 -.5rem;
+    padding: .35rem .5rem;
+    border-radius: .4rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: attr(data-icon) / "";
+      font: 1.1rem/1 "Material Icons";
+      font-feature-settings: "liga";
+    }
+
+    &::after {
+      content: "";
+      width: .35rem;
+      height: .35rem;
+      margin: 0 .2rem 0 auto;
+      border: solid;
+      border-width: 0 2px 2px 0;
+      rotate: -45deg;
+      transition: rotate .15s;
+    }
+
+    &:hover {
+      background: #363641;
+    }
+  }
+
+  [open] > summary::after {
+    rotate: 45deg;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  legend {
+    padding: 0;
+    color: #a9a9b8;
+    font-size: .72rem;
+  }
+
+  /* One property: the control and, if it can be animated, its key.
+     The key hangs in the right column of every row. */
+  .row {
+    position: relative;
+    margin-top: .3rem;
+    padding-right: 1.4rem;
+  }
+
+  /* Fields that belong together share one rounded box */
+  .joined {
+    display: flex;
+    gap: 1px;
+    border-radius: .35rem;
+    overflow: clip;
+
+    > * {
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 0;
+    }
+
+    :focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  /* The shared look of all fields: caption on the left, value on the right,
+     and a control that fills the whole field. The control lies above the
+     caption, so that it can be grabbed everywhere. */
+  .number-field,
+  .scrub-field,
+  .color-field,
+  .select-field,
+  .choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    height: 1.7rem;
+    padding-inline: .5rem;
+    border-radius: .35rem;
+    background: #33333e;
+
+    &:hover {
+      background: #3f3f4b;
+    }
+  }
+
+  .number-field input,
+  .scrub-field input,
+  .select-field select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: inherit;
+    background: none;
+  }
+
+  output {
+    position: relative;
+    color: white;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+
+    &::after {
+      content: attr(data-unit);
+    }
+  }
+
+  .number-field input {
+    padding: 0 .4rem 0 1.4rem;
+    color: white;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Radio buttons as a row of segments: the input itself is the background */
+  .choice {
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+
+    &:has(:checked) {
+      color: #202027;
+    }
+
+    input {
+      appearance: none;
+      position: absolute;
+      inset: 0;
+      cursor: inherit;
+    }
+  }
+
+  .color-field input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 1.1rem;
+    margin-inline: .6rem;
+    padding: 0;
+    border: none;
+    border-radius: .2rem;
+    overflow: clip;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    /* Not in one rule: a browser drops the rule if it does not know one */
+    &::-webkit-color-swatch {
+      border: none;
+    }
+
+    &::-moz-color-swatch {
+      border: none;
+    }
+  }
+
+  .select-field select {
+    padding: 0 .5rem 0 4rem;
+    color: white;
+    cursor: pointer;
+  }
+
+  .check-field {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .3rem;
+    color: #dcdce4;
+    cursor: pointer;
+  }
+}
+
+/* Two fills that need the pastel by name, currentColor is taken by the text */
+.anim-inspector .look .choice:has(:checked) { background: #a5e3c4; }
+.anim-inspector .display input { accent-color: #a6d4f5; }
+
+/* The popup of the select gets the same look, where browsers support it */
+@supports (appearance: base-select) {
+  .anim-inspector .select-field select,
+  .anim-inspector .select-field select::picker(select) {
+    appearance: base-select;
+  }
+
+  .anim-inspector .select-field select {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .4rem;
+
+    &::picker-icon {
+      margin: 0;
+      color: #c9b8fa;
+      font-size: .6rem;
+    }
+
+    &::picker(select) {
+      margin-block: .2rem;
+      padding: .25rem;
+      border: 1px solid #101014;
+      border-radius: .4rem;
+      background: #33333e;
+      box-shadow: 0 .5rem 1.5rem #0008;
+      color: white;
+    }
+
+    option {
+      padding: .2rem .5rem;
+      border-radius: .25rem;
+    }
+
+    option::checkmark {
+      color: #c9b8fa;
+    }
+
+    option:hover,
+    option:focus-visible {
+      outline: none;
+      background: #c9b8fa;
+      color: #202027;
+
+      &::checkmark {
+        color: inherit;
+      }
+    }
+  }
+}
+/* #endregion inspector-controls */
+
+/* MARK: Scrub field, a range input that looks like a number field
+*/
+/* #region inspector-scrub */
+.scrub-field input {
+  appearance: none;
+  overflow: clip;
+  cursor: ew-resize;
+
+  /* The thumb is only a thin line. Its huge shadow to the left is the bar,
+     cut off at the edges of the input. */
+  &::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 3px;
+    height: 100%;
+    background: currentColor;
+    box-shadow: -50rem 0 0 50rem color-mix(in srgb, currentColor 20%, transparent);
+  }
+
+  /* Firefox has a pseudo-element for the bar */
+  &::-moz-range-thumb {
+    width: 3px;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    background: currentColor;
+  }
+
+  &::-moz-range-progress {
+    height: 100%;
+    background: color-mix(in srgb, currentColor 20%, transparent);
+  }
+}
+/* #endregion inspector-scrub */
+
+/* MARK: Key, a checkbox as a keyframe diamond
+*/
+/* #region inspector-key */
+.anim-inspector .key {
+  appearance: none;
+  position: absolute;
+  right: .1rem;
+  bottom: .5rem;
+  width: .7rem;
+  height: .7rem;
+  border: 1.5px solid #8c8c9c;
+  border-radius: 2px;
+  rotate: 45deg;
+  cursor: pointer;
+
+  /* A larger target than the small diamond */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -.4rem;
+    rotate: -45deg;
+  }
+
+  &:hover {
+    border-color: #fbe08d;
+  }
+
+  &:checked {
+    border-color: #fbe08d;
+    background: #fbe08d;
+  }
+}
+
+/* The field of an animated property is marked as well */
+.anim-inspector .row:has(.key:checked) :is(.scrub-field, .number-field) {
+  color: #fbe08d;
+}
+/* #endregion inspector-key */
+
+/* MARK: Viewport of the inspector example
+*/
+/* #region inspector-viewport */
+.viewport {
+  flex: 999 1 17rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 20rem;
+  overflow: clip;
+  perspective: 40rem;
+  background: radial-gradient(circle at 50% 40%, #44445a, #25252e 75%);
+
+  /* The floor grid */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 55% -60% -40%;
+    background:
+      repeating-linear-gradient(#ffffff1c 0 1px, transparent 1px 2.5rem),
+      repeating-linear-gradient(90deg, #ffffff1c 0 1px, transparent 1px 2.5rem);
+    mask: linear-gradient(transparent, black 40%);
+    transform: rotateX(70deg);
+    transform-origin: top;
+  }
+}
+
+/* The object. The form stores every value in a custom property with the name
+   of its field, the fallbacks are the values after a reset. */
+.actor,
+.actor-shadow {
+  grid-area: 1 / 1;
+  width: 7.5rem;
+}
+
+.actor {
+  height: 7rem;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  /* Shading on top of the chosen color */
+  background:
+    radial-gradient(circle at 35% 25%, transparent 40%, #20104055)
+    var(--tint, #8fd3c1);
+  translate: calc(var(--x, 0) * 1px) calc(var(--y, 0) * -1px) calc(var(--z, 0) * 1px);
+  rotate: calc(var(--rotation, 0) * 1deg);
+  scale: calc(var(--size, 100) / 100);
+
+  /* Eyes and cheeks */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 45% 15% 20%;
+    background:
+      radial-gradient(circle at 25% 30%, #26202e .42rem, transparent .47rem),
+      radial-gradient(circle at 75% 30%, #26202e .42rem, transparent .47rem),
+      radial-gradient(circle at 12% 70%, #ff8fa3aa .4rem, transparent .5rem),
+      radial-gradient(circle at 88% 70%, #ff8fa3aa .4rem, transparent .5rem);
+  }
+
+  /* The highlight */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 9% 52% 68% 16%;
+    border-radius: 50%;
+    background: white;
+    filter: blur(3px);
+    rotate: -25deg;
+    opacity: calc(var(--gloss, 60) / 100);
+  }
+}
+
+.actor-shadow {
+  height: 1.4rem;
+  margin-top: 8.2rem;
+  border-radius: 50%;
+  background: #0008;
+  filter: blur(6px);
+  translate: calc(var(--x, 0) * 1px) 0 calc(var(--z, 0) * 1px);
+  scale: calc(var(--size, 100) / 100);
+}
+
+.inspector-scene {
+  &:has([value="drop"]:checked) .actor {
+    border-radius: 50% 50% 50% 50% / 75% 75% 25% 25%;
+  }
+
+  &:has([value="block"]:checked) .actor {
+    border-radius: 1.4rem;
+  }
+
+  &:has([name="outline"]:checked) .actor {
+    outline: 2px dashed #a6d4f5;
+    outline-offset: .5rem;
+  }
+
+  &:has([name="shadow"]:not(:checked)) .actor-shadow,
+  &:has([name="grid"]:not(:checked)) .viewport::before {
+    display: none;
+  }
+}
+/* #endregion inspector-viewport */
+
+/* MARK: Animation of the inspector example
+*/
+/* #region inspector-animation */
+/* Only the start is given. The missing end is the current value of the
+   property, so the animation always leads to what the inspector says. */
+@keyframes key-location { from { translate: none; } }
+@keyframes key-rotation { from { rotate: none; } }
+@keyframes key-size { from { scale: .6; } }
+@keyframes playhead { to { left: 100%; } }
+
+.inspector-scene:has([name="play"]:checked) {
+  .actor,
+  .actor-shadow {
+    animation: calc(var(--duration, 1.6) * 1s) var(--easing, ease-in-out) infinite alternate;
+    animation-name: var(--location-track, none), var(--rotation-track, none), var(--size-track, none);
+  }
+
+  /* Each key switches the animation of its property on */
+  &:has([name="key-location"]:checked) :is(.actor, .actor-shadow) { --location-track: key-location; }
+  &:has([name="key-rotation"]:checked) .actor { --rotation-track: key-rotation; }
+  &:has([name="key-size"]:checked) :is(.actor, .actor-shadow) { --size-track: key-size; }
+
+  .timeline::after {
+    animation: playhead calc(var(--duration, 1.6) * 1s) linear infinite alternate;
+  }
+}
+
+.transport {
+  position: absolute;
+  inset: auto .6rem .6rem;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+/* A checkbox as play button */
+.play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #fbe08d;
+  color: #202027;
+  cursor: pointer;
+
+  &::before {
+    content: "play_arrow" / "";
+    font: 1.4rem/1 "Material Icons";
+    font-feature-settings: "liga";
+  }
+
+  &:has(:checked)::before {
+    content: "stop" / "";
+  }
+
+  &:hover {
+    background: #fff0b8;
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    outline: none;
+    cursor: inherit;
+  }
+}
+
+.timeline {
+  position: relative;
+  flex: 1;
+  height: 1.4rem;
+  border-radius: .3rem;
+  background: repeating-linear-gradient(90deg, #ffffff30 0 1px, transparent 1px 5%) #15151acc;
+
+  /* The playhead */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block: -.2rem;
+    left: 0;
+    width: 2px;
+    border-radius: 1px;
+    background: #fbe08d;
+  }
+}
+/* #endregion inspector-animation */
