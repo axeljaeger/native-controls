@@ -4,11 +4,18 @@ const pages = [
   '',
   'introduction',
   'resources',
-  'components/buttons-select',
-  'components/inputs',
+  'components/buttons',
+  'components/checkbox',
+  'components/switch',
+  'components/radio',
+  'components/dropdown',
+  'components/slider',
   'components/progress',
   'components/lists',
-  'components/checkbox',
+  'components/tables',
+  'components/tree-view',
+  'components/property-grid',
+  'components/tabs',
   'components/web-components',
   'components/collapsible',
   'components/overlays',
@@ -25,6 +32,8 @@ for (const path of pages) {
   test(`page /${path} loads without errors`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('.VPContent h1').first()).toBeVisible()
+    // VitePress builds without an error when an included snippet does not exist
+    await expect(page.getByText('Code snippet path not found')).toHaveCount(0)
     await page.waitForLoadState('networkidle')
   })
 }

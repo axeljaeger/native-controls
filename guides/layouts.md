@@ -31,8 +31,8 @@ A toolbar is a flex container. In a flex row, an automatic margin takes all the 
 <<< @/guides/layouts/toolbar-push.md{html}[HTML]
 <<< @/styles/layouts.css#toolbar-push[CSS]
 <<< @/styles/layouts.css#toolbar[CSS (toolbar)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
-<<< @/styles/buttons-select.css#toolbar-toggle[CSS (toggle)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#toolbar-toggle[CSS (toggle)]
 :::
 
 The `focusgroup` attribute adds the keyboard behavior of a desktop toolbar: the whole bar is one stop for <kbd>Tab</kbd>, and the arrow keys move between the buttons. In browsers without it, every button is its own <kbd>Tab</kbd> stop, so the toolbar remains usable.
@@ -46,7 +46,7 @@ With more than one gap, a spacer element is easier to read. It works like the sp
 <<< @/guides/layouts/toolbar-spacer.md{html}[HTML]
 <<< @/styles/layouts.css#toolbar-spacer[CSS]
 <<< @/styles/layouts.css#toolbar[CSS (toolbar)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 ### Centered title
@@ -59,7 +59,7 @@ Two equal spacers only center the middle part if the left and right groups have 
 ::: code-group
 <<< @/guides/layouts/toolbar-title.md{html}[HTML]
 <<< @/styles/layouts.css#toolbar-title[CSS]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 ## Styling a toolbar
@@ -80,7 +80,7 @@ With a border on all sides, round corners and a shadow, the same toolbar floats 
 <<< @/guides/layouts/toolbar-floating.md{html}[HTML]
 <<< @/styles/layouts.css#toolbar-floating[CSS]
 <<< @/styles/layouts.css#toolbar[CSS (toolbar)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 ### Labels only when there is room
@@ -112,7 +112,7 @@ Vertical centering used to be famously difficult in CSS. Today it is one line, a
 <<< @/guides/layouts/centering.md{html}[HTML]
 <<< @/styles/layouts.css#centering[CSS]
 <<< @/styles/layouts.css#centering-boxes[CSS (boxes)]
-<<< @/styles/buttons-select.css#styled-button[CSS (button)]
+<<< @/styles/buttons.css#styled-button[CSS (button)]
 :::
 
 > [!TIP]
@@ -133,8 +133,8 @@ Use `min-height`, not `height`: if the window is too small for the content, the 
 ::: code-group
 <<< @/guides/layouts/welcome.md{html}[HTML]
 <<< @/styles/layouts.css#welcome[CSS]
-<<< @/styles/buttons-select.css#styled-button[CSS (button)]
-<<< @/styles/buttons-select.css#role-buttons[CSS (button roles)]
+<<< @/styles/buttons.css#styled-button[CSS (button)]
+<<< @/styles/buttons.css#role-buttons[CSS (button roles)]
 :::
 
 ## App layout
@@ -156,7 +156,7 @@ A desktop main window does not scroll as a whole. Toolbar and status bar stay in
 <<< @/styles/layouts.css#app-shell[CSS]
 <<< @/styles/layouts.css#toolbar[CSS (toolbar)]
 <<< @/styles/layouts.css#toolbar-push[CSS (push)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 > [!NOTE]
@@ -174,7 +174,7 @@ For a presentation, a video or a kiosk display, `requestFullscreen()` shows a si
 ::: code-group
 <<< @/guides/layouts/fullscreen.md{html}[HTML]
 <<< @/styles/layouts.css#fullscreen[CSS]
-<<< @/styles/buttons-select.css#styled-button[CSS (button)]
+<<< @/styles/buttons.css#styled-button[CSS (button)]
 :::
 
 ## Accessibility

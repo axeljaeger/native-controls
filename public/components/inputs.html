@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Inputs | Native Controls</title>
+  <!-- The chapter was split into one page per control, keep old links working -->
+  <script>
+    // Old section -> new page. Other sections kept their name on the default page.
+    const moved = {
+      'switch': 'switch',
+      'native-switch': 'switch#native-switch',
+      'switch-with-css': 'switch#switch-with-css'
+    }
+    location.replace(moved[location.hash.slice(1)] ?? 'dropdown' + location.hash)
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=dropdown"></noscript>
+  <link rel="canonical" href="https://axeljaeger.github.io/native-controls/components/dropdown">
+  <a href="dropdown">This chapter now has one page per control.</a>
+</html>

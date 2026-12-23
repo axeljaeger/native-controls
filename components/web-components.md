@@ -57,4 +57,4 @@ Native fields inside a disabled `<fieldset>` are disabled automatically. A form-
 
 ## When to build your own
 
-Check the native elements first. A custom control means re-implementing keyboard handling, focus and accessibility that native controls get for free. Many former reasons for custom controls are gone: see the [switch and customizable select](./inputs) or the [dialog and popover](./overlays) chapters.
+Check the native elements first. A custom control means re-implementing keyboard handling, focus and accessibility that native controls get for free. Many former reasons for custom controls are gone: see the [switch](./switch), the [customizable select](./dropdown#customizable-select) or the [dialog and popover](./overlays) chapters.

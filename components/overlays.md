@@ -10,7 +10,7 @@ Everything that appears on top of the page: dialogs, popovers, tool tips and men
 | Tool tip | `popover="hint"` + `interestfor`, or `title` |
 | Popup menu, context menu | `popover` containing a list of buttons |
 
-The buttons in the examples use the `fancy-button` styles from [Buttons & Selection](./buttons-select#styling-buttons).
+The buttons in the examples use the `fancy-button` styles from [Buttons](./buttons#styling-buttons).
 
 ## Modal dialog
 
@@ -65,7 +65,7 @@ if (await showModalAsync(renameDialog) === 'ok') { /* … */ }
 
 A popover is a non-modal overlay. A button with `popovertarget` opens and closes it, no JavaScript needed. By default (`popover` or `popover="auto"`) it closes again when the user clicks somewhere else or presses <kbd>Esc</kbd>, and only one such popover is open at a time.
 
-The button that opened the popover becomes its anchor, so `position-area` can place the popover right below it (see [Split button with menu](./buttons-select#split-button-with-menu)).
+The button that opened the popover becomes its anchor, so `position-area` can place the popover right below it (see [Split button with menu](./buttons#split-button-with-menu)).
 
 <!--@include: @/components/overlays/popover-basic.md-->
 ::: code-group
@@ -98,7 +98,7 @@ The second button uses the `title` attribute, the classic tool tip. It works eve
 ::: code-group
 <<< @/components/overlays/tooltip.md{html}[HTML]
 <<< @/styles/overlays.css#tooltip[CSS]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 > [!WARNING]
@@ -109,12 +109,12 @@ The second button uses the `title` attribute, the classic tool tip. It works eve
 <Baseline id="popover" />
 <Baseline id="anchor-positioning" />
 
-A menu is a popover with a list of buttons. Each menu item can close the menu again with `popovertargetaction="hide"`. The styling is the same as in the [split button](./buttons-select#split-button-with-menu), except that this menu starts at the left edge of its button, like a menu in a menu bar.
+A menu is a popover with a list of buttons. Each menu item can close the menu again with `popovertargetaction="hide"`. The styling is the same as in the [split button](./buttons#split-button-with-menu), except that this menu starts at the left edge of its button, like a menu in a menu bar.
 
 <!--@include: @/components/overlays/menu-button.md-->
 ::: code-group
 <<< @/components/overlays/menu-button.md{html}[HTML]
-<<< @/styles/buttons-select.css#split-button[CSS]
+<<< @/styles/buttons.css#split-button[CSS]
 <<< @/styles/overlays.css#menu-button[CSS (left aligned)]
 :::
 
