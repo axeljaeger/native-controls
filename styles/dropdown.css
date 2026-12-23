@@ -70,6 +70,12 @@
   .material-icons {
     font-size: 1.1em;
   }
+
+  /* The icon name comes from an attribute, so it is not part of the option's
+     text. The empty text after the slash hides it from screen readers. */
+  .material-icons::before {
+    content: attr(data-icon) / "";
+  }
 }
 
 .status-online { color: #22c55e; }

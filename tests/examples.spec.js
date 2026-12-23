@@ -101,6 +101,8 @@ test.describe('Switch and dropdown', () => {
     const select = page.locator('select.custom-select')
     await select.selectOption('busy')
     await expect(select).toHaveValue('busy')
+    // Icon names are not part of the option texts
+    expect(await select.evaluate((el) => [...el.options].map((o) => o.text))).toEqual(['Online', 'Away', 'Do not disturb'])
   })
 })
 

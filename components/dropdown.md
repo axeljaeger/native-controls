@@ -19,7 +19,7 @@ Without CSS, the browser draws the select and its list in the style of the opera
 
 With `appearance: base-select` on the select and on its `::picker(select)`, the select becomes fully stylable, and options may contain any content, such as icons. A `<button>` as the first child replaces the closed select's face, and `<selectedcontent>` inside it mirrors the content of the selected option, icon included.
 
-Keyboard handling, form submission and accessibility stay native. Browsers without support ignore `appearance: base-select` and the extra markup, and show a normal select with the option texts.
+Keyboard handling, form submission and accessibility stay native. Browsers without support ignore `appearance: base-select` and the extra markup, and show a normal select with the option texts. The name of the icon is in a `data-icon` attribute and drawn with `::before`: as normal text it would show up in that fallback, and typing the first letters of an option would not find it.
 
 <!--@include: @/components/dropdown/select-custom.md-->
 ::: code-group
