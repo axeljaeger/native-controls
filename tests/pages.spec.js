@@ -9,6 +9,7 @@ const pages = [
   'components/progress',
   'components/lists',
   'components/checkbox',
+  'components/custom-controls',
   'components/web-components',
   'components/collapsible',
   'components/overlays',
@@ -16,10 +17,12 @@ const pages = [
   'components/canvas',
   'guides/states',
   'guides/dark-light',
+  'guides/focus',
   'guides/drag-drop',
   'guides/icons',
   'guides/layouts',
   'guides/installation',
+  'guides/notifications',
 ]
 
 for (const path of pages) {

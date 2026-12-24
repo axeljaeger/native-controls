@@ -58,7 +58,7 @@ The focus is the most important state, because without it nobody can use the key
 | `:focus-visible` | when the user needs to see the focus: after <kbd>Tab</kbd>, and in text fields always |
 | `:focus-within` | on every element around the focused control |
 
-Use `:focus-visible` for the focus ring. Never remove the ring without a replacement. The [Tab Focus guide](https://axeljaeger.github.io/native-controls/guides/focus) explains how the focus moves.
+Use `:focus-visible` for the focus ring. Never remove the ring without a replacement. The [Tab Focus guide](./focus) explains how the focus moves.
 
 > [!NOTE]
 > Safari does not focus a button when it is clicked, so there the first button shows no ring after a click either.
