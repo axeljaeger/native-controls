@@ -128,7 +128,7 @@ Select a card, then delete it with the menu, the toolbar or <kbd>Del</kbd>. Undo
 
 **The focus has to stay inside.** Key presses go to the focused element, and a deleted card or a disabled button loses the focus. The script then moves it to the selected card. `tabindex="-1"` lets the board itself take the focus when the user clicks between the controls.
 
-For a complete menu bar with arrow keys, see [Context Menus & Menu Bars](https://axeljaeger.github.io/native-controls/guides/context-menus). How to make the toolbar a single tab stop is described in [Tab Focus](./focus#one-tab-stop-for-a-toolbar).
+For a complete menu bar with arrow keys, see [Context Menus & Menu Bars](./context-menus#a-menu-bar). How to make the toolbar a single tab stop is described in [Tab Focus](./focus#one-tab-stop-for-a-toolbar).
 
 ## Undo and Redo
 
