@@ -1,0 +1,91 @@
+/* MARK: Radio group
+   A fieldset groups the options, its legend names the group */
+/* #region radio-group */
+.radio-group {
+  display: grid;
+  gap: 0.4em;
+  justify-items: start;
+  margin: 0.5em 0;
+  padding: 0.6em 1em 0.8em;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 0.5em;
+  accent-color: #3b82f6;
+}
+
+.radio-group legend {
+  padding: 0 0.3em;
+  font-weight: 600;
+}
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.radio-group input {
+  margin: 0;
+  width: 1.1em;
+  height: 1.1em;
+}
+/* #endregion radio-group */
+
+/* MARK: Segmented
+   Radio buttons drawn as a row of joined buttons */
+/* #region segmented */
+.segmented {
+  display: inline-flex;
+  margin: 0.5em 0;
+  padding: 0;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 0.5em;
+  overflow: clip;
+}
+
+/* The group keeps its name for screen readers, but shows no visible legend */
+.segmented legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.segmented label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.3em 0.8em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.segmented label + label {
+  border-inline-start: 1px solid light-dark(#d1d5db, #4b5563);
+}
+
+.segmented label:hover {
+  background: light-dark(#f3f4f6, #374151);
+}
+
+/* The real radio button stays in the page for keyboard and forms, but invisible */
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label:has(:checked) {
+  background: #3b82f6;
+  color: white;
+}
+
+.segmented label:has(:focus-visible) {
+  outline: 2px solid #3b82f6;
+  outline-offset: -4px;
+}
+
+.segmented .material-icons {
+  font-size: 1.2em;
+}
+/* #endregion segmented */
