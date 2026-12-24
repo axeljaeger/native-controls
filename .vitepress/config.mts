@@ -13,7 +13,7 @@ export default defineConfig({
     template: {
       compilerOptions: {
         // Native elements Vue does not know yet: render them as they are
-        isCustomElement: (tag) => ['zoom-control', 'dial-gauge', 'rating-input', 'selectedcontent', 'install'].includes(tag)
+        isCustomElement: (tag) => ['zoom-control', 'dial-gauge', 'rating-input', 'selectedcontent', 'install', 'menubar', 'menulist', 'menuitem', 'menuitemcheckbox', 'submenu'].includes(tag)
       }
     }
   },
@@ -83,6 +83,7 @@ export default defineConfig({
           { text: 'Dark / Light', link: '/guides/dark-light' },
           { text: 'Tab Focus', link: '/guides/focus' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
+          { text: 'Context Menus & Menu Bars', link: '/guides/context-menus' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
           { text: 'Shortcuts & Commands', link: '/guides/shortcuts' },
