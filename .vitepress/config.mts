@@ -84,6 +84,7 @@ export default defineConfig({
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
           { text: 'Shortcuts & Commands', link: '/guides/shortcuts' },
+          { text: 'Notifications', link: '/guides/notifications' },
           { text: 'Installation', link: '/guides/installation' }
         ]
       }
