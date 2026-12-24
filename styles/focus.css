@@ -1,0 +1,198 @@
+/* MARK: Button
+   Plain button used by the examples of this guide */
+/* #region focus-button */
+.focus-button {
+  padding: .35rem .9rem;
+  border: 1px solid light-dark(#9ca3af, #6b7280);
+  border-radius: .4rem;
+  background: light-dark(white, #374151);
+  color: light-dark(#1f2937, #f3f4f6);
+  cursor: pointer;
+
+  &:hover {
+    background: light-dark(#f3f4f6, #4b5563);
+  }
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#2563eb, #60a5fa);
+    outline-offset: 2px;
+  }
+}
+/* #endregion focus-button */
+
+/* MARK: Focus ring */
+/* #region focus-ring */
+.focus-form {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+
+  input {
+    padding: .3rem .5rem;
+    border: 1px solid light-dark(#9ca3af, #6b7280);
+    border-radius: .3rem;
+    background: light-dark(white, #1f2937);
+  }
+
+  /* The element that has the focus */
+  input:focus-visible {
+    outline: 3px solid light-dark(#2563eb, #60a5fa);
+    outline-offset: 1px;
+  }
+}
+
+.focus-row {
+  display: grid;
+  grid-template-columns: 4rem auto;
+  align-items: center;
+  padding: .4rem .6rem;
+  border-radius: .4rem;
+
+  /* The row that contains the focused element */
+  &:focus-within {
+    background: light-dark(#dbeafe, #1e3a8a);
+  }
+}
+/* #endregion focus-ring */
+
+/* MARK: Inert panel */
+/* #region inert-panel */
+.inert-demo__panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .5rem;
+  padding: .75rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .4rem;
+
+  /* The browser does not change the look of inert content */
+  &[inert] {
+    opacity: .5;
+  }
+
+  input {
+    padding: .3rem .5rem;
+    border: 1px solid light-dark(#9ca3af, #6b7280);
+    border-radius: .3rem;
+    background: light-dark(white, #1f2937);
+  }
+}
+/* #endregion inert-panel */
+
+/* MARK: Reading flow */
+/* #region reading-flow */
+.flow-demo {
+  display: flex;
+  /* The first button in the HTML is shown on the right */
+  flex-direction: row-reverse;
+  justify-content: start;
+  gap: .5rem;
+
+  /* Tab follows what the user sees, not the HTML */
+  reading-flow: flex-visual;
+}
+/* #endregion reading-flow */
+
+/* MARK: Toolbar */
+/* #region focus-toolbar */
+.focus-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem;
+  padding: .35rem .5rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(#f3f4f6, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+
+  .toolbar-button:focus-visible {
+    outline: 3px solid light-dark(#2563eb, #60a5fa);
+    outline-offset: -1px;
+  }
+}
+/* #endregion focus-toolbar */
+
+/* MARK: Nested group */
+/* #region focus-toolbar-group */
+.focus-toolbar__group {
+  display: flex;
+  gap: .25rem;
+  padding: .15rem;
+  border: 1px solid light-dark(#9ca3af, #6b7280);
+  border-radius: .4rem;
+
+  /* The group itself, or one of its buttons, has the focus */
+  &:focus-within {
+    background: light-dark(#dbeafe, #1e3a8a);
+  }
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#2563eb, #60a5fa);
+    outline-offset: 1px;
+  }
+
+  [aria-pressed="true"] {
+    background: light-dark(#93c5fd, #2563eb);
+  }
+}
+/* #endregion focus-toolbar-group */
+
+/* MARK: Search field in a toolbar */
+/* #region focus-toolbar-search */
+.focus-toolbar input {
+  width: 9rem;
+  padding: .3rem .5rem;
+  border: 1px solid light-dark(#9ca3af, #6b7280);
+  border-radius: .3rem;
+  background: light-dark(white, #111827);
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#2563eb, #60a5fa);
+  }
+}
+/* #endregion focus-toolbar-search */
+
+/* MARK: Menu bar */
+/* #region focus-menubar */
+.focus-menubar {
+  display: flex;
+  border-bottom: 1px solid light-dark(#ccc, #4b5563);
+
+  button {
+    padding: .35rem .75rem;
+    border-radius: .3rem;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      background: light-dark(#e5e7eb, #374151);
+    }
+
+    &:focus-visible {
+      outline: 3px solid light-dark(#2563eb, #60a5fa);
+      outline-offset: -3px;
+    }
+  }
+}
+
+.focus-menu {
+  /* Below the button that opened the menu, left edges aligned */
+  position-anchor: auto;
+  position-area: bottom span-right;
+  margin: 0;
+  min-width: 10rem;
+  padding: .25rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .4rem;
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  &:popover-open {
+    display: grid;
+  }
+}
+/* #endregion focus-menubar */
