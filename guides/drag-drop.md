@@ -81,7 +81,7 @@ Drag an item to a new place. A line shows where it will land, and the list only 
 ::: code-group
 <<< @/guides/drag-drop/sortable-list.md{html}[HTML]
 <<< @/styles/drag-drop.css#sortable-list[CSS]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 <<< @/guides/drag-drop/sortable-list.js{js}[JS]
 :::
 
@@ -111,7 +111,7 @@ File managers move by default and copy while a modifier key is held. Drag a file
 ::: code-group
 <<< @/guides/drag-drop/copy-move.md{html}[HTML]
 <<< @/styles/drag-drop.css#copy-move[CSS]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 <<< @/guides/drag-drop/copy-move.js{js}[JS]
 :::
 

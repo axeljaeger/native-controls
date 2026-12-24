@@ -1,15 +1,27 @@
-# Lists, Tables & Trees
+# Lists
 
-Views that show many items: a list to pick from, a table with columns, a tree of folders, and a property grid. The web has no single "list view" widget, but radio buttons, `<table>` and `<details>` cover these patterns with very little CSS.
+A list shows several items and lets the user select one or more of them. Which element fits depends on what a row contains:
 
-| Desktop | Web |
-|---|---|
-| List box with icons, single selection | Radio buttons in a `<fieldset>`, styled as rows |
-| Details view, table view | `<table>` in a scroll container, sticky header |
-| Tree view | Nested lists with `<details>` for folders |
-| Property grid, property editor | Form with CSS Grid and `subgrid` |
+| Rows | One item | Several items |
+|---|---|---|
+| Plain text | `<select size="5">` | `<select multiple>`, see [List box](#list-box) |
+| Icons, several lines, any content | Radio buttons, see [List view](#list-view) | The same markup with check boxes |
 
-For a plain list of text items, the [list box](./buttons-select#list-box) made from `<select multiple>` is often enough.
+For rows with columns, see [Tables](./tables). For nested items, see [Tree View](./tree-view).
+
+## List box
+
+<Baseline id="select" />
+
+A `<select>` with a `size` attribute is a list box for plain text items. With `multiple`, the user can select several of them: <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + click adds single items, <kbd>Shift</kbd> + click selects a range. `size` sets the number of visible rows. `option:checked` styles the selected items.
+
+<!--@include: @/components/lists/list-box.md-->
+::: code-group
+<<< @/components/lists/list-box.md{html}[HTML]
+<<< @/styles/lists.css#list-box[CSS]
+:::
+
+These shortcuts are easy to miss. For a short list of options, a [checkbox group](./checkbox#checkbox-group) is easier to understand.
 
 ## List view
 
@@ -21,47 +33,4 @@ A list where exactly one row is selected is a radio group. Each row is a `<label
 ::: code-group
 <<< @/components/lists/list-view.md{html}[HTML]
 <<< @/styles/lists.css#list-view[CSS]
-:::
-
-## Details view
-
-<Baseline id="sticky-positioning" />
-
-Tabular data belongs in a `<table>`: screen readers announce rows, columns and headers, and the browser sizes the columns to their content. Put the table in a container with `overflow: auto` and a maximum height, and `position: sticky` keeps the header row visible while scrolling, like the column headers of a file manager.
-
-- `scope="col"` marks header cells, numbers are right-aligned with `tabular-nums`.
-- A check box per row selects it, and `tr:has(:checked)` highlights the selected rows.
-- The scroll container has `tabindex="0"` and a label, so keyboard users can scroll it, too.
-
-<!--@include: @/components/lists/details-view.md-->
-::: code-group
-<<< @/components/lists/details-view.md{html}[HTML]
-<<< @/styles/lists.css#details-view[CSS]
-:::
-
-## Tree view
-
-<Baseline id="details" />
-
-A tree is a nested list. Every folder is a `<details>` element: the `<summary>` is the folder row, and the nested list is its content. Expanding and collapsing, the open state for screen readers and the keyboard (<kbd>Enter</kbd> / <kbd>Space</kbd>) come for free. CSS draws the guide lines and turns the arrow.
-
-> This is a set of nested disclosure widgets, not the full [ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/). Arrow-key navigation between the rows and a selected item need JavaScript.
-
-<!--@include: @/components/lists/tree-view.md-->
-::: code-group
-<<< @/components/lists/tree-view.md{html}[HTML]
-<<< @/styles/lists.css#tree-view[CSS]
-:::
-
-## Property grid
-
-<Baseline id="subgrid" />
-<Baseline id="details-content" />
-
-A property grid lists the properties of an object in two columns, grouped into sections that can be collapsed. Every property is a normal form field with a `<label>`. The form is a two-column grid, and with `grid-template-columns: subgrid` each group, and the content of each `<details>`, takes part in it. So the name column has the same width in every group, sized by the longest name.
-
-<!--@include: @/components/lists/property-grid.md-->
-::: code-group
-<<< @/components/lists/property-grid.md{html}[HTML]
-<<< @/styles/lists.css#property-grid[CSS]
 :::
