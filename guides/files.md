@@ -52,7 +52,7 @@ If your app only reads files, a file input is all you need. It opens the file di
 
 To write to the file as well, you need a **file handle**. It is a reference to the file on the disk, similar to a path. You get one from `showOpenFilePicker()` or `showSaveFilePicker()`, but only after a click or a key press, and only for files the user has chosen.
 
-Open a text file, change it and press <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>⌘ Cmd</kbd>+<kbd>S</kbd> on macOS). A dot in front of the name marks unsaved changes.
+Open a text file, change it and press <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>⌘ Cmd</kbd>+<kbd>S</kbd> on macOS, see [Shortcuts](./shortcuts)). A dot in front of the name marks unsaved changes.
 
 <Baseline id="file-system-access" />
 <Baseline id="beforeunload" />
