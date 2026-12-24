@@ -23,6 +23,7 @@ const pages = [
   'components/overlays',
   'components/windows',
   'components/canvas',
+  'guides/states',
   'guides/dark-light',
   'guides/focus',
   'guides/drag-drop',

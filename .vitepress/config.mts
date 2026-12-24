@@ -105,6 +105,7 @@ export default defineConfig({
       {
         text: 'Guides',
         items: [
+          { text: 'Control States', link: '/guides/states' },
           { text: 'Dark / Light', link: '/guides/dark-light' },
           { text: 'Tab Focus', link: '/guides/focus' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },

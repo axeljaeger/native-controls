@@ -1075,6 +1075,56 @@ test.describe('Drag & Drop', () => {
   })
 })
 
+test.describe('Control States', () => {
+  test('the list follows the state of the field without a script', async ({ page }) => {
+    await page.goto('guides/states')
+    const field = page.locator('#state-email')
+    const active = () => page.locator('.state-view li').evaluateAll((items) =>
+      items.filter((li) => getComputedStyle(li, '::before').content.includes('●')).map((li) => li.textContent))
+    expect(await active()).toEqual([':placeholder-shown', ':invalid'])
+    await field.focus()
+    await page.keyboard.type('ada')
+    expect(await active()).toEqual(expect.arrayContaining([':focus', ':invalid']))
+    await field.blur()
+    expect(await active()).toEqual([':invalid', ':user-invalid'])
+    await field.fill('ada@example.com')
+    await field.blur()
+    expect(await active()).toEqual([':valid', ':user-valid'])
+  })
+
+  test('the error state comes from the browser, also for a custom rule', async ({ page }) => {
+    await page.goto('guides/states')
+    const field = page.locator('#error-name')
+    const invalid = () => field.evaluate((el) => el.matches(':user-invalid'))
+    expect(await invalid()).toBe(false)
+    await page.locator('.error-form button').click()
+    expect(await invalid()).toBe(true)
+    await field.fill('Demo')
+    await field.blur()
+    expect(await invalid()).toBe(true)
+    await field.fill('Rocket')
+    await field.blur()
+    expect(await invalid()).toBe(false)
+  })
+
+  test('autofilled fields get our own look', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Only Chromium can force the autofill state')
+    await page.goto('guides/states')
+    const client = await page.context().newCDPSession(page)
+    await client.send('DOM.enable')
+    await client.send('CSS.enable')
+    const { root } = await client.send('DOM.getDocument')
+    const { nodeId } = await client.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#autofill-name' })
+    await client.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: ['autofill'] })
+    const style = await page.locator('#autofill-name').evaluate((el) => {
+      const s = getComputedStyle(el)
+      return { shadow: s.boxShadow, text: s.webkitTextFillColor }
+    })
+    expect(style.shadow).toContain('inset')
+    expect(style.text).toBe('rgb(76, 29, 149)')
+  })
+})
+
 test.describe('Open & Save Files', () => {
   // The dialogs of the operating system cannot be operated in a test. Real file
   // handles from the private file system of the browser take their place.
