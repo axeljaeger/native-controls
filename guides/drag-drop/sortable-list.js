@@ -34,7 +34,10 @@ export function sortableList(list, status) {
     event.dataTransfer.setData('text/plain', dragged.querySelector('.sortable__label').textContent)
     // Later, so that the picture at the pointer is not faded as well
     const item = dragged
-    setTimeout(() => item.classList.add('sortable__item--dragged'))
+    setTimeout(() => {
+      // A very short drag can already be over
+      if (dragged === item) item.classList.add('sortable__item--dragged')
+    })
   })
 
   list.addEventListener('dragover', (event) => {
