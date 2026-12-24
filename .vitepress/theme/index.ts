@@ -35,6 +35,7 @@ import '../../styles/property-grid.css'
 import '../../styles/showcase-item-wheel.css'
 import '../../styles/showcase-retro-toolbar.css'
 import '../../styles/showcase-squishy-buttons.css'
+import '../../styles/showcase-inspector.css'
 
 export default {
   ...DefaultTheme,

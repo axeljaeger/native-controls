@@ -37,6 +37,7 @@ const pages = [
   'showcase/item-wheel',
   'showcase/retro-toolbar',
   'showcase/squishy-buttons',
+  'showcase/inspector',
 ]
 
 for (const path of pages) {

@@ -101,7 +101,8 @@ export default defineConfig({
         items: [
           { text: 'Item Wheel', link: '/showcase/item-wheel' },
           { text: 'Retro Toolbar', link: '/showcase/retro-toolbar' },
-          { text: 'Squishy Buttons', link: '/showcase/squishy-buttons' }
+          { text: 'Squishy Buttons', link: '/showcase/squishy-buttons' },
+          { text: 'Animation Inspector', link: '/showcase/inspector' }
         ]
       },
       {
