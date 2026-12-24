@@ -35,7 +35,7 @@ A toolbar is a flex container. In a flex row, an automatic margin takes all the 
 <<< @/styles/buttons-select.css#toolbar-toggle[CSS (toggle)]
 :::
 
-The `focusgroup` attribute adds the keyboard behavior of a desktop toolbar: the whole bar is one stop for <kbd>Tab</kbd>, and the arrow keys move between the buttons. In browsers without it, every button is its own <kbd>Tab</kbd> stop, so the toolbar remains usable.
+The `focusgroup` attribute adds the keyboard behavior of a desktop toolbar: the whole bar is one stop for <kbd>Tab</kbd>, and the arrow keys move between the buttons. In browsers without it, every button is its own <kbd>Tab</kbd> stop, so the toolbar remains usable. See [Tab Focus](./focus#one-tab-stop-for-a-toolbar) for details and nested groups.
 
 ### Several spacers
 

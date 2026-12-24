@@ -28,5 +28,6 @@ Background for individual chapters:
 - [HTML selects are actually styleable now](https://salehmubashar.com/blog/html-selects-are-actually-styleable-now), see [Inputs](./components/inputs)
 - [Animating details and accordions](https://youtu.be/44FTAS-qT8Q?t=290) (video), see [Collapsible & Accordion](./components/collapsible)
 - [CSS Popover API: the fast track to tooltips](https://javascript.plainenglish.io/css-popover-api-the-fast-track-to-beautiful-functional-tooltips-e66cda8b66de), see [Dialogs & Overlays](./components/overlays)
+- [Lit](https://lit.dev/): a small library for writing web components with less code, see [Custom Controls](./components/custom-controls#less-boilerplate-with-lit)
 - [Web components can now be native form elements](https://www.dannymoerkerke.com/blog/web-components-can-now-be-native-form-elements/), see [Custom Form Controls](./components/web-components)
 - [Free checkbox animations on LottieFiles](https://lottiefiles.com/free-animations/checkbox), see [Checkbox](./components/checkbox)
