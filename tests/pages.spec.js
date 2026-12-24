@@ -29,6 +29,7 @@ const pages = [
   'guides/context-menus',
   'guides/icons',
   'guides/layouts',
+  'guides/shortcuts',
   'guides/installation',
   'guides/notifications',
 ]
