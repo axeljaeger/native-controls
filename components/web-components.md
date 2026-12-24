@@ -7,15 +7,14 @@ onMounted(() => import('./web-components/rating-input.js'))
 
 # Custom Form Controls
 
-Sometimes no native element fits, and you need your own control, the way you would subclass a widget class for a custom editor in a desktop toolkit. On the web, a **custom element** is that subclass: a class that extends `HTMLElement` and gets its own tag. With `static formAssociated = true` and **`ElementInternals`**, it also becomes a real form field: the form submits its value, validates it, resets it, and `<label>` and `<fieldset disabled>` work with it, just like with `<input>`.
+The [previous chapter](./custom-controls) shows how to build your own control as a custom element. If that control is an input field, it should also behave like one. With `static formAssociated = true` and **`ElementInternals`**, a custom element becomes a real form field: the form submits its value, validates it, resets it, and `<label>` and `<fieldset disabled>` work with it, just like with `<input>`.
 
 | Desktop | Web |
 |---|---|
-| Subclass of the toolkit's widget class | `class … extends HTMLElement` + `customElements.define()` |
-| Internal child widgets | Shadow DOM |
 | Property for the value | `value` getter / setter |
 | Input validator | `internals.setValidity()` |
-| Style hooks for inner parts and states | `::part()`, custom states with `:state()` |
+| Resetting a dialog to its defaults | `formResetCallback()` |
+| Disabling a group box with its contents | `formDisabledCallback()` |
 
 ## A rating control
 
@@ -54,7 +53,3 @@ Native fields inside a disabled `<fieldset>` are disabled automatically. A form-
 <<< @/components/web-components/rating-disabled.md{html}[HTML]
 <<< @/styles/web-components.css#rating-form[CSS]
 :::
-
-## When to build your own
-
-Check the native elements first. A custom control means re-implementing keyboard handling, focus and accessibility that native controls get for free. Many former reasons for custom controls are gone: see the [switch](./switch), the [customizable select](./dropdown#customizable-select) or the [dialog and popover](./overlays) chapters.

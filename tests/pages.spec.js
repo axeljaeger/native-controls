@@ -16,16 +16,19 @@ const pages = [
   'components/tree-view',
   'components/property-grid',
   'components/tabs',
+  'components/custom-controls',
   'components/web-components',
   'components/collapsible',
   'components/overlays',
   'components/windows',
   'components/canvas',
   'guides/dark-light',
+  'guides/focus',
   'guides/drag-drop',
   'guides/icons',
   'guides/layouts',
   'guides/installation',
+  'guides/notifications',
 ]
 
 for (const path of pages) {
