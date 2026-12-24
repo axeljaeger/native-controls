@@ -1176,3 +1176,48 @@ test.describe('Tab Focus', () => {
     }
   })
 })
+
+test.describe('Showcase', () => {
+  test('item wheel keeps its value', async ({ page }) => {
+    await page.goto('showcase/item-wheel')
+    const select = page.locator('select.item-wheel')
+    await select.selectOption('map')
+    await expect(select).toHaveValue('map')
+  })
+
+  // Browsers without the needed features show a normal select
+  const showsWheel = (page) => page.evaluate(() =>
+    CSS.supports('(appearance: base-select) and (rotate: calc(1deg * sibling-index()))'))
+
+  test('item wheel opens around its button', async ({ page }) => {
+    // Without the animation, the slices are in place at once
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    const firstOption = select.locator('option').first()
+    await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await select.boundingBox()
+    const center = { x: x + width / 2, y: y + height / 2 }
+
+    // The third of eight slices points to the right
+    await page.mouse.click(center.x, center.y)
+    await expect(firstOption).toBeVisible()
+    await page.mouse.click(center.x + 100, center.y)
+    await expect(select).toHaveValue('storm')
+    await expect(firstOption).toBeHidden()
+  })
+
+  test('item wheel is used with the keyboard', async ({ page }) => {
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    const firstOption = select.locator('option').first()
+    await select.press('Space')
+    await expect(firstOption).toBeVisible()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await expect(select).toHaveValue('ice')
+    await expect(firstOption).toBeHidden()
+  })
+})

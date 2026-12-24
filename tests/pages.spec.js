@@ -32,6 +32,7 @@ const pages = [
   'guides/shortcuts',
   'guides/installation',
   'guides/notifications',
+  'showcase/item-wheel',
 ]
 
 for (const path of pages) {

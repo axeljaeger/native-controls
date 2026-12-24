@@ -30,6 +30,7 @@ import '../../styles/lists.css'
 import '../../styles/tables.css'
 import '../../styles/tree-view.css'
 import '../../styles/property-grid.css'
+import '../../styles/showcase-item-wheel.css'
 
 export default {
   ...DefaultTheme,
