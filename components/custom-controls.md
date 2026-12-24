@@ -25,7 +25,7 @@ Every desktop toolkit lets you subclass its widget class when the built-in contr
 
 ## When to build your own
 
-Check the native elements first. They come with keyboard handling, focus and accessibility, which a custom control has to provide itself. Many former reasons for custom controls are gone: see the [switch and customizable select](./inputs) or the [dialog and popover](./overlays) chapters.
+Check the native elements first. They come with keyboard handling, focus and accessibility, which a custom control has to provide itself. Many former reasons for custom controls are gone: see the [switch](./switch), the [customizable select](./dropdown#customizable-select) or the [dialog and popover](./overlays) chapters.
 
 If only the look is different, a CSS class on a native element is enough. A custom control pays off when a piece of UI has its own state and behavior and is used in several places.
 
