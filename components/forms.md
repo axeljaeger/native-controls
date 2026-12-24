@@ -20,7 +20,7 @@ Settings, login, "New project": many windows of a desktop application are forms.
 | Validator with custom code | `setCustomValidity()` |
 | Error icon next to a field | `:user-invalid` |
 
-The buttons in the examples use the `fancy-button` styles from [Buttons & Selection](./buttons-select).
+The buttons in the examples use the `fancy-button` styles from [Buttons](./buttons).
 
 ## Form layout
 

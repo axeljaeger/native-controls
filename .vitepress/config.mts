@@ -13,7 +13,7 @@ export default defineConfig({
     template: {
       compilerOptions: {
         // Native elements Vue does not know yet: render them as they are
-        isCustomElement: (tag) => ['zoom-control', 'dial-gauge', 'rating-input', 'selectedcontent', 'install'].includes(tag)
+        isCustomElement: (tag) => ['zoom-control', 'dial-gauge', 'rating-input', 'selectedcontent', 'install', 'menubar', 'menulist', 'menuitem', 'menuitemcheckbox', 'submenu'].includes(tag)
       }
     }
   },
@@ -58,23 +58,42 @@ export default defineConfig({
         ]
       },
       {
-        text: 'Components',
+        text: 'Basic Controls',
         items: [
-          { text: 'Buttons & Selection', link: '/components/buttons-select' },
+          { text: 'Buttons', link: '/components/buttons' },
           { text: 'Checkbox', link: '/components/checkbox' },
-          { text: 'Inputs', link: '/components/inputs' },
-          { text: 'Progress, Slider & Meter', link: '/components/progress' },
-          { text: 'Lists, Tables & Trees', link: '/components/lists' },
-          { text: 'Custom Controls', link: '/components/custom-controls' },
-          { text: 'Custom Form Controls', link: '/components/web-components' },
-          { text: 'Forms & Validation', link: '/components/forms' },
+          { text: 'Switch', link: '/components/switch' },
+          { text: 'Radio Group', link: '/components/radio' },
+          { text: 'Dropdown & Combo Box', link: '/components/dropdown' },
+          { text: 'Slider', link: '/components/slider' },
+          { text: 'Progress & Meter', link: '/components/progress' },
+          { text: 'Forms & Validation', link: '/components/forms' }
+        ]
+      },
+      {
+        text: 'Lists & Data',
+        items: [
+          { text: 'Lists', link: '/components/lists' },
+          { text: 'Tables', link: '/components/tables' },
+          { text: 'Tree View', link: '/components/tree-view' },
+          { text: 'Property Grid', link: '/components/property-grid' }
+        ]
+      },
+      {
+        text: 'Containers & Windows',
+        items: [
+          { text: 'Tabs', link: '/components/tabs' },
           { text: 'Collapsible & Accordion', link: '/components/collapsible' },
           { text: 'Dialogs & Overlays', link: '/components/overlays' },
-          { text: 'Windows & Panels', link: '/components/windows' },
-          { text: 'Canvas & Overlays', link: '/components/canvas' },
-          // { text: 'Icons & Symbol Techniques', link: '/icons' },
-          // { text: 'Containers & Layout Components', link: '/containers' },
-          // { text: 'Navigation & Focus', link: '/navigation' },
+          { text: 'Windows & Panels', link: '/components/windows' }
+        ]
+      },
+      {
+        text: 'Custom Drawing & Controls',
+        items: [
+          { text: 'Custom Controls', link: '/components/custom-controls' },
+          { text: 'Custom Form Controls', link: '/components/web-components' },
+          { text: 'Canvas & Overlays', link: '/components/canvas' }
         ]
       },
       {
@@ -83,6 +102,7 @@ export default defineConfig({
           { text: 'Dark / Light', link: '/guides/dark-light' },
           { text: 'Tab Focus', link: '/guides/focus' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
+          { text: 'Context Menus & Menu Bars', link: '/guides/context-menus' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
           { text: 'Notifications', link: '/guides/notifications' },
