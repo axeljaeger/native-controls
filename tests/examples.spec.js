@@ -9,9 +9,9 @@ const supports = {
   webInstall: (page) => page.evaluate(() => 'install' in navigator),
 }
 
-test.describe('Buttons & Selection', () => {
+test.describe('Buttons, radio groups, tabs and lists', () => {
   test('split button opens its menu right below the toggle', async ({ page }) => {
-    await page.goto('components/buttons-select')
+    await page.goto('components/buttons')
     const toggle = page.locator('#save-toggle')
     const menu = page.locator('#save-options')
     await toggle.click()
@@ -26,7 +26,7 @@ test.describe('Buttons & Selection', () => {
   })
 
   test('form buttons submit and reset', async ({ page }) => {
-    await page.goto('components/buttons-select')
+    await page.goto('components/buttons')
     const form = page.locator('form.button-row')
     const name = form.locator('input[name="name"]')
     await name.fill('Final')
@@ -37,7 +37,7 @@ test.describe('Buttons & Selection', () => {
   })
 
   test('toolbar toggle switches on and off', async ({ page }) => {
-    await page.goto('components/buttons-select')
+    await page.goto('components/buttons')
     const toggle = page.locator('.toolbar-toggle').first()
     const input = toggle.locator('input')
     await toggle.click()
@@ -47,7 +47,7 @@ test.describe('Buttons & Selection', () => {
   })
 
   test('segmented control selects one option at a time', async ({ page }) => {
-    await page.goto('components/buttons-select')
+    await page.goto('components/radio')
     const group = page.locator('.segmented')
     await group.locator('label', { hasText: 'Center' }).click()
     await expect(group.locator('input[value="center"]')).toBeChecked()
@@ -56,7 +56,7 @@ test.describe('Buttons & Selection', () => {
   })
 
   test('tab view shows only the chosen page', async ({ page }) => {
-    await page.goto('components/buttons-select')
+    await page.goto('components/tabs')
     const tabs = page.locator('.tab-view')
     const general = tabs.getByText('Restore open files on start')
     const editor = tabs.getByText('Show line numbers')
@@ -73,7 +73,7 @@ test.describe('Buttons & Selection', () => {
   })
 
   test('combo box accepts suggestions and free text', async ({ page }) => {
-    await page.goto('components/buttons-select')
+    await page.goto('components/dropdown')
     const input = page.locator('.combo-box input')
     await expect(input).toHaveAttribute('list', 'font-list')
     expect(await page.locator('#font-list option').count()).toBeGreaterThan(3)
@@ -82,26 +82,28 @@ test.describe('Buttons & Selection', () => {
   })
 
   test('list box allows several selected items', async ({ page }) => {
-    await page.goto('components/buttons-select')
+    await page.goto('components/lists')
     const select = page.locator('.list-box select')
     await select.selectOption(['Drawing', 'Review'])
     expect(await select.evaluate((el) => [...el.selectedOptions].map((o) => o.value))).toEqual(['Drawing', 'Review'])
   })
 })
 
-test.describe('Inputs', () => {
+test.describe('Switch and dropdown', () => {
   test('switch toggles when its label is clicked', async ({ page }) => {
-    await page.goto('components/inputs')
+    await page.goto('components/switch')
     const bluetooth = page.locator('label.switch', { hasText: 'Bluetooth' })
     await bluetooth.click()
     await expect(bluetooth.locator('input')).toBeChecked()
   })
 
   test('custom select keeps its value', async ({ page }) => {
-    await page.goto('components/inputs')
+    await page.goto('components/dropdown')
     const select = page.locator('select.custom-select')
     await select.selectOption('busy')
     await expect(select).toHaveValue('busy')
+    // Icon names are not part of the option texts
+    expect(await select.evaluate((el) => [...el.options].map((o) => o.text))).toEqual(['Online', 'Away', 'Do not disturb'])
   })
 })
 
@@ -135,7 +137,7 @@ test.describe('Home', () => {
 
 test.describe('Progress, Slider & Meter', () => {
   test('slider updates its output and the progress bar', async ({ page }) => {
-    await page.goto('components/progress')
+    await page.goto('components/slider')
     const zoom = page.locator('input[name="zoom"]')
     await zoom.focus()
     await page.keyboard.press('ArrowRight')
@@ -144,7 +146,7 @@ test.describe('Progress, Slider & Meter', () => {
   })
 
   test('styled slider passes its position to CSS', async ({ page }) => {
-    await page.goto('components/progress')
+    await page.goto('components/slider')
     const slider = page.locator('input.slider')
     await slider.focus()
     await page.keyboard.press('End')
@@ -153,7 +155,7 @@ test.describe('Progress, Slider & Meter', () => {
   })
 
   test('vertical slider stands upright and rises with the up arrow', async ({ page }) => {
-    await page.goto('components/progress')
+    await page.goto('components/slider')
     const music = page.locator('.mixer input').first()
     const box = await music.boundingBox()
     expect(box.height).toBeGreaterThan(box.width * 3)
@@ -179,7 +181,7 @@ test.describe('Lists, Tables & Trees', () => {
   })
 
   test('details view keeps its header visible while scrolling', async ({ page }) => {
-    await page.goto('components/lists')
+    await page.goto('components/tables')
     const scroller = page.locator('.table-scroll')
     const header = scroller.locator('thead th').nth(1)
     const before = await header.boundingBox()
@@ -189,7 +191,7 @@ test.describe('Lists, Tables & Trees', () => {
   })
 
   test('tree view opens and closes folders', async ({ page }) => {
-    await page.goto('components/lists')
+    await page.goto('components/tree-view')
     const tree = page.locator('.tree-view')
     const mainCss = tree.getByText('main.css')
     await expect(mainCss).toBeHidden()
@@ -198,7 +200,7 @@ test.describe('Lists, Tables & Trees', () => {
   })
 
   test('property grid aligns the value column across groups', async ({ page }) => {
-    await page.goto('components/lists')
+    await page.goto('components/property-grid')
     const grid = page.locator('.property-grid')
     const text = await grid.locator('#prop-text').boundingBox()
     const width = await grid.locator('#prop-width').boundingBox()
@@ -516,6 +518,25 @@ test.describe('Canvas & Overlays', () => {
   })
 })
 
+test.describe('Moved pages', () => {
+  for (const [from, to] of [
+    ['buttons-select', 'buttons'],
+    ['buttons-select#split-button-with-menu', 'buttons#split-button-with-menu'],
+    ['buttons-select#radio-group', 'radio'],
+    ['buttons-select#list-box', 'lists#list-box'],
+    ['inputs', 'dropdown'],
+    ['inputs#switch', 'switch'],
+    ['inputs#customizable-select', 'dropdown#customizable-select'],
+  ]) {
+    test(`/components/${from} redirects to ${to}`, async ({ page }) => {
+      await page.goto(`components/${from}`)
+      await expect(page).toHaveURL(new RegExp(`/components/${to}$`))
+      const hash = to.split('#')[1]
+      await expect(page.locator(hash ? `[id="${hash}"]` : '.VPContent h1')).toBeVisible()
+    })
+  }
+})
+
 test.describe('Notifications', () => {
   // The real permission prompt and the system's notifications are outside the
   // page. This stand-in records what the examples would show.
@@ -739,6 +760,100 @@ test.describe('Layouts', () => {
       }
     })
     expect(result).toEqual({ contentScrolls: true, pageScrolls: false, statusAtBottom: true })
+  })
+})
+
+test.describe('Context Menus', () => {
+  const opened = (page) => page.locator('.menu-popup:popover-open')
+
+  test('one menu serves all rows', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    await page.getByRole('button', { name: 'Actions for Photo.jpg' }).click()
+    await opened(page).getByText('Duplicate').click()
+    await expect(page.locator('#file-status')).toHaveText('Duplicate: Photo.jpg')
+    await expect(opened(page)).toHaveCount(0)
+  })
+
+  test('right click opens the menu at the pointer and it stays open', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    const name = page.locator('.file-list__row span').nth(2)
+    await name.scrollIntoViewIfNeeded()
+    const { x, y } = await name.boundingBox()
+    await page.mouse.move(x + 10, y + 5)
+    await page.mouse.down({ button: 'right' })
+    await page.mouse.up({ button: 'right' })
+    const menu = page.locator('#file-actions')
+    await expect(menu).toBeVisible()
+    await page.waitForTimeout(100)
+    const box = await menu.boundingBox()
+    expect(Math.abs(box.x - x - 10)).toBeLessThan(2)
+    expect(Math.abs(box.y - y - 5)).toBeLessThan(2)
+    await menu.getByText('Open').click()
+    await expect(page.locator('#file-status')).toHaveText('Open: Notes.txt')
+
+    // The button shows the menu at its own place again
+    const button = page.getByRole('button', { name: 'Actions for Notes.txt' })
+    await button.click()
+    expect(Math.abs((await menu.boundingBox()).x - (await button.boundingBox()).x)).toBeLessThan(2)
+  })
+
+  test('only files replace the menu of the browser', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    const replaced = (selector) => page.locator(selector).first().evaluate((element) =>
+      !element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })))
+    expect(await replaced('.vp-doc p')).toBe(false)
+    expect(await replaced('.file-list__row span')).toBe(true)
+  })
+
+  test('submenus open and close with the arrow keys', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    await page.getByRole('button', { name: 'Document', exact: true }).click()
+    const parent = page.locator('[popovertarget="export-menu"]')
+    await parent.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(opened(page)).toHaveCount(2)
+    await expect(page.locator('#export-menu').getByText('PDF')).toBeFocused()
+    await page.keyboard.press('ArrowLeft')
+    await expect(opened(page)).toHaveCount(1)
+    await expect(parent).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('Escape')
+    await expect(opened(page)).toHaveCount(1)
+    await expect(parent).toBeFocused()
+  })
+
+  test('submenus follow the mouse and close all together', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    await page.getByRole('button', { name: 'Document', exact: true }).click()
+    const parent = page.locator('[popovertarget="export-menu"]')
+    await parent.hover()
+    await expect(page.locator('#export-menu')).toBeVisible()
+    await parent.click()
+    await expect(page.locator('#export-menu')).toBeVisible()
+    await page.locator('#document-menu').getByText('Print').hover()
+    await expect(page.locator('#export-menu')).toBeHidden()
+    await parent.hover()
+    await page.locator('[popovertarget="image-menu"]').hover()
+    await page.locator('#image-menu').getByText('PNG').click()
+    await expect(opened(page)).toHaveCount(0)
+  })
+
+  test('menu bar switches between its menus', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    const bar = page.locator('#app-menubar')
+    const button = (name) => bar.locator('> button', { hasText: name })
+    await button('File').focus()
+    await page.keyboard.press('ArrowDown')
+    await expect(bar.getByText('New')).toBeFocused()
+    await page.keyboard.press('ArrowLeft')
+    await expect(bar.getByText('Zoom in')).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(bar.getByText('New')).toBeFocused()
+    await button('Edit').hover()
+    await expect(bar.getByText('Undo')).toBeFocused()
+    await expect(opened(page)).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(button('Edit')).toBeFocused()
   })
 })
 

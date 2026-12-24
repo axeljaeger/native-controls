@@ -1,3 +1,32 @@
+/* MARK: List box
+   A multi-selection list styled like a desktop list box */
+/* #region list-box */
+.list-box {
+  display: inline-grid;
+  gap: 0.3em;
+}
+
+.list-box select {
+  min-width: 12em;
+  padding: 0.2em;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 0.4em;
+  background: light-dark(white, #1f2937);
+  color: inherit;
+  font: inherit;
+}
+
+.list-box option {
+  padding: 0.25em 0.5em;
+  border-radius: 0.25em;
+}
+
+.list-box option:checked {
+  background: #3b82f6;
+  color: white;
+}
+/* #endregion list-box */
+
 /* MARK: List view
    Radio buttons as list rows: one selected item, arrow keys move the selection */
 /* #region list-view */
@@ -55,243 +84,3 @@
   }
 }
 /* #endregion list-view */
-
-/* MARK: Details view
-   A scrolling table whose header row stays visible */
-/* #region details-view */
-.table-scroll {
-  max-height: 14rem;
-  margin: 1rem 0;
-  overflow: auto;
-  border: 1px solid light-dark(#d1d5db, #4b5563);
-  border-radius: .5rem;
-}
-
-.table-scroll:focus-visible {
-  outline: 2px solid #93c5fd;
-}
-
-/* VitePress styles tables in the docs, so reset what matters here */
-table.details-view {
-  display: table;
-  width: 100%;
-  margin: 0;
-  border-collapse: collapse;
-  font-size: .875rem;
-
-  th,
-  td {
-    padding: .35rem .75rem;
-    border: none;
-    text-align: start;
-    white-space: nowrap;
-  }
-
-  tr {
-    border: none;
-    background: none;
-  }
-
-  /* The header row stays at the top of the scroll container */
-  thead th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    background: light-dark(#f3f4f6, #1f2937);
-    box-shadow: inset 0 -1px light-dark(#d1d5db, #4b5563);
-  }
-
-  tbody tr:nth-child(even) {
-    background: light-dark(#f9fafb, #111827);
-  }
-
-  tbody tr:hover {
-    background: light-dark(#eef2ff, #1e293b);
-  }
-
-  /* Rows whose check box is ticked */
-  tbody tr:has(:checked) {
-    background: light-dark(#dbeafe, #1e3a8a);
-  }
-
-  /* The check box column is only as wide as the check box */
-  th:first-child,
-  td:first-child {
-    width: 1px;
-  }
-
-  .number {
-    text-align: end;
-    font-variant-numeric: tabular-nums;
-  }
-
-  input {
-    accent-color: #3b82f6;
-  }
-}
-
-/* Hidden visually, but still read by screen readers */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-/* #endregion details-view */
-
-/* MARK: Tree view
-   Nested lists; folders are details elements */
-/* #region tree-view */
-.tree-view,
-.tree-view ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.tree-view {
-  margin: 1rem 0;
-  font-size: .9rem;
-
-  /* Each level is indented and gets a guide line */
-  ul {
-    margin-inline-start: .6rem;
-    padding-inline-start: .9rem;
-    border-inline-start: 1px solid light-dark(#d1d5db, #4b5563);
-  }
-
-  li,
-  li + li {
-    margin: 0;
-  }
-
-  li,
-  summary {
-    display: flex;
-    align-items: center;
-    gap: .35rem;
-    padding: .1rem .3rem;
-    border-radius: .25rem;
-  }
-
-  li:has(> details) {
-    display: block;
-    padding: 0;
-  }
-
-  summary {
-    margin: 0;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* Own expand arrow, turned when the folder is open */
-  summary::before {
-    content: "chevron_right";
-    font-family: "Material Icons";
-    font-size: 1.1rem;
-    transition: rotate .15s ease;
-  }
-
-  details[open] > summary::before {
-    rotate: 90deg;
-  }
-
-  /* Files line up with the folder names, not with the arrows */
-  li:not(:has(> details)) {
-    padding-inline-start: calc(1.1rem + .65rem);
-  }
-
-  summary:hover,
-  li:not(:has(> details)):hover {
-    background: light-dark(#f3f4f6, #374151);
-  }
-
-  .material-icons {
-    font-size: 1.1rem;
-    color: light-dark(#6b7280, #9ca3af);
-  }
-
-  summary .material-icons {
-    color: #eab308;
-  }
-}
-/* #endregion tree-view */
-
-/* MARK: Property grid
-   Name and value columns shared by all groups (subgrid) */
-/* #region property-grid */
-.property-grid {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  width: min(100%, 22rem);
-  margin: 1rem 0;
-  border: 1px solid light-dark(#d1d5db, #4b5563);
-  border-radius: .5rem;
-  overflow: hidden;
-  font-size: .875rem;
-
-  /* The groups take part in the grid of the form */
-  details {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-  }
-
-  summary {
-    grid-column: 1 / -1;
-    margin: 0;
-    padding: .3rem .6rem;
-    background: light-dark(#f3f4f6, #1f2937);
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  details::details-content {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    align-items: center;
-  }
-
-  label {
-    padding: .25rem .6rem .25rem 1.4rem;
-  }
-
-  label,
-  input,
-  select {
-    border-top: 1px solid light-dark(#e5e7eb, #374151);
-  }
-
-  input:not([type="checkbox"]),
-  select {
-    width: 100%;
-    min-width: 0;
-    padding: .25rem .5rem;
-    border-inline: none;
-    border-bottom: none;
-    border-left: 1px solid light-dark(#e5e7eb, #374151);
-    background: transparent;
-    color: inherit;
-    font: inherit;
-  }
-
-  input[type="checkbox"] {
-    justify-self: start;
-    margin: .3rem .5rem;
-    accent-color: #3b82f6;
-  }
-
-  input[type="color"] {
-    height: 1.9rem;
-    padding: .15rem .5rem;
-  }
-}
-/* #endregion property-grid */
