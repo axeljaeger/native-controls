@@ -77,7 +77,7 @@ The button that opened the popover becomes its anchor, so `position-area` can pl
 
 <Baseline id="popover" />
 
-With `popover="manual"`, the popover stays open until it is closed explicitly, by a button or by `hidePopover()` in JavaScript. Clicking elsewhere does not close it, and it does not close other popovers. That fits notifications and status messages. `role="status"` makes screen readers announce the text.
+With `popover="manual"`, the popover stays open until it is closed explicitly, by a button or by `hidePopover()` in JavaScript. Clicking elsewhere does not close it, and it does not close other popovers. That fits notifications and status messages. `role="status"` makes screen readers announce the text. The guide [Notifications](../guides/notifications) shows several messages at once, and notifications of the operating system.
 
 <!--@include: @/components/overlays/popover-manual.md-->
 ::: code-group
@@ -119,7 +119,7 @@ A menu is a popover with a list of buttons. Each menu item can close the menu ag
 :::
 
 > [!NOTE]
-> Desktop menus can be navigated with the arrow keys. Native HTML has no such behavior yet, so this menu is navigated with <kbd>Tab</kbd>. If you need arrow keys, add a small script, or follow the `focusgroup` proposal, which aims to provide it natively.
+> Desktop menus can be navigated with the arrow keys. This menu is navigated with <kbd>Tab</kbd>. For arrow keys, see the [menu bar](../guides/focus#menu-bar) with the new `focusgroup` attribute.
 
 ## Accessibility
 

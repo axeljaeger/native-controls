@@ -1,0 +1,68 @@
+/* MARK: Zoom control
+   The shadow DOM hides the buttons from outside CSS, ::part() opens them up */
+/* #region zoom-control */
+zoom-control::part(button) {
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .4rem;
+  background: light-dark(white, #1f2937);
+  color: inherit;
+  cursor: pointer;
+}
+
+zoom-control::part(button):hover {
+  background: light-dark(#f3f4f6, #374151);
+}
+
+zoom-control::part(button):focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+zoom-control::part(button):disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+/* #endregion zoom-control */
+
+/* MARK: Zoom demo
+   Layout of the example */
+/* #region zoom-demo */
+.zoom-demo {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+  margin: 1rem 0;
+}
+
+.zoom-demo__page {
+  max-width: 100%;
+  padding: 1rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
+}
+/* #endregion zoom-demo */
+
+/* MARK: Dial gauge
+   The arc is a part, its color follows the state of the control */
+/* #region dial-gauge */
+dial-gauge::part(arc) {
+  stroke: #3b82f6;
+}
+
+dial-gauge:state(high)::part(arc) {
+  stroke: #ef4444;
+}
+
+.gauge-demo {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+  margin: 1rem 0;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+}
+/* #endregion dial-gauge */
