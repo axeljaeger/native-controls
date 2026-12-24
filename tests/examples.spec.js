@@ -1075,6 +1075,116 @@ test.describe('Drag & Drop', () => {
   })
 })
 
+test.describe('Open & Save Files', () => {
+  // The dialogs of the operating system cannot be operated in a test. Real file
+  // handles from the private file system of the browser take their place.
+  const replacePickers = (page) => page.addInitScript(() => {
+    const file = async (name, options) =>
+      (await navigator.storage.getDirectory()).getFileHandle(name, options)
+    window.showOpenFilePicker = async () => [await file('notes.txt')]
+    window.showSaveFilePicker = async () => file('copy.txt', { create: true })
+  })
+  const writeFile = (page, name, text) => page.evaluate(async ([name, text]) => {
+    const root = await navigator.storage.getDirectory()
+    const stream = await (await root.getFileHandle(name, { create: true })).createWritable()
+    await stream.write(text)
+    await stream.close()
+  }, [name, text])
+  const readFile = (page, name) => page.evaluate(async (name) => {
+    const root = await navigator.storage.getDirectory()
+    return (await (await root.getFileHandle(name)).getFile()).text()
+  }, name)
+  const control = (page, name) => page.locator(`#text-editor [name="${name}"]`)
+
+  test('file input shows the content of a file', async ({ page }) => {
+    await page.goto('guides/files')
+    await page.locator('.file-viewer input').setInputFiles({ name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('Hello') })
+    await expect(page.locator('#viewer-text')).toHaveValue('Hello')
+  })
+
+  test('editor opens, saves in place and saves as', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'needs the File System Access API')
+    await replacePickers(page)
+    await page.goto('guides/files')
+    await writeFile(page, 'notes.txt', 'one\r\ntwo')
+    await control(page, 'open').click()
+    await expect(control(page, 'text')).toHaveValue('one\ntwo')
+    await expect(control(page, 'title')).toHaveText('notes.txt')
+
+    await control(page, 'text').fill('one\ntwo\nthree')
+    await expect(control(page, 'title')).toHaveText('• notes.txt')
+    await page.keyboard.press('Control+s')
+    await expect(control(page, 'status')).toHaveText('Saved notes.txt')
+    await expect(control(page, 'title')).toHaveText('notes.txt')
+    // The line ends of the file are kept
+    expect(await readFile(page, 'notes.txt')).toBe('one\r\ntwo\r\nthree')
+
+    await control(page, 'save-as').click()
+    await expect(control(page, 'title')).toHaveText('copy.txt')
+    expect(await readFile(page, 'copy.txt')).toBe('one\r\ntwo\r\nthree')
+  })
+
+  test('unsaved changes are only discarded after a question', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'needs the File System Access API')
+    await replacePickers(page)
+    await page.goto('guides/files')
+    await writeFile(page, 'notes.txt', 'from disk')
+    await control(page, 'text').fill('draft')
+    // The question can appear while click() is still waiting, so answer it in parallel
+    const openAnd = (answer) => Promise.all([
+      page.waitForEvent('dialog').then((dialog) => dialog[answer]()),
+      control(page, 'open').click(),
+    ])
+    await openAnd('dismiss')
+    await expect(control(page, 'text')).toHaveValue('draft')
+    await openAnd('accept')
+    await expect(control(page, 'text')).toHaveValue('from disk')
+  })
+
+  test('recent files survive a reload', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'needs the File System Access API')
+    await replacePickers(page)
+    await page.goto('guides/files')
+    await writeFile(page, 'notes.txt', 'remember me')
+    const recent = page.locator('.recent-files ul button')
+    await control(page, 'open').click()
+    await expect(recent).toHaveText(['notes.txt'])
+    // The second command is clicked while the first one is still running, and must not get lost
+    await page.locator('#text-editor').evaluate((form) => {
+      form.elements.open.click()
+      form.elements['save-as'].click()
+    })
+    // Newest first, and no file twice
+    await expect(recent).toHaveText(['copy.txt', 'notes.txt'])
+
+    await page.reload()
+    await recent.filter({ hasText: 'notes.txt' }).click()
+    await expect(control(page, 'text')).toHaveValue('remember me')
+    await page.locator('#recent-clear').click()
+    await expect(recent).toHaveCount(0)
+    await expect(page.locator('.recent-files__empty')).toBeVisible()
+  })
+
+  test('without the pickers, the editor uses a file input and a download', async ({ page }) => {
+    await page.addInitScript(() => {
+      delete window.showOpenFilePicker
+      delete window.showSaveFilePicker
+    })
+    await page.goto('guides/files')
+    await expect(control(page, 'save')).toHaveText('Download')
+    await expect(control(page, 'save-as')).toBeHidden()
+    const chooser = page.waitForEvent('filechooser')
+    await control(page, 'open').click()
+    await (await chooser).setFiles({ name: 'list.txt', mimeType: 'text/plain', buffer: Buffer.from('milk') })
+    await expect(control(page, 'text')).toHaveValue('milk')
+    await control(page, 'text').fill('milk and eggs')
+    const download = page.waitForEvent('download')
+    await control(page, 'save').click()
+    expect((await download).suggestedFilename()).toBe('list.txt')
+    await expect(control(page, 'title')).toHaveText('list.txt')
+  })
+})
+
 test.describe('Tab Focus', () => {
   // Presses the keys one after the other and checks the focused element after each one
   const walk = async (page, scope, steps) => {

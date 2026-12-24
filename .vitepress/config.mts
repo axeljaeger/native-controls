@@ -108,6 +108,7 @@ export default defineConfig({
           { text: 'Dark / Light', link: '/guides/dark-light' },
           { text: 'Tab Focus', link: '/guides/focus' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
+          { text: 'Open & Save Files', link: '/guides/files' },
           { text: 'Context Menus & Menu Bars', link: '/guides/context-menus' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
