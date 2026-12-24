@@ -9,6 +9,7 @@ const pages = [
   'components/progress',
   'components/lists',
   'components/checkbox',
+  'components/custom-controls',
   'components/web-components',
   'components/collapsible',
   'components/overlays',

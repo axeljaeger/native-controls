@@ -226,6 +226,33 @@ test.describe('Checkbox', () => {
   })
 })
 
+test.describe('Custom Controls', () => {
+  test('zoom control steps its value, fires change and stops at the limits', async ({ page }) => {
+    await page.goto('components/custom-controls')
+    const zoom = page.locator('zoom-control')
+    const zoomIn = zoom.getByRole('button', { name: 'Zoom in' })
+    await expect(zoom.locator('output')).toHaveText('100 %')
+    await zoomIn.click()
+    await expect(zoom.locator('output')).toHaveText('125 %')
+    await expect(page.locator('#zoom-page')).toHaveCSS('zoom', '1.25')
+
+    // attribute and property are the same value
+    await zoom.evaluate((el) => { el.value = 200 })
+    await expect(zoom).toHaveAttribute('value', '200')
+    await expect(zoomIn).toBeDisabled()
+  })
+
+  test('dial gauge follows the slider and reports its high state', async ({ page }) => {
+    await page.goto('components/custom-controls')
+    const gauge = page.locator('dial-gauge')
+    await expect(gauge.locator('text')).toHaveText('60')
+    expect(await gauge.evaluate((el) => el.matches(':state(high)'))).toBe(false)
+    await page.getByLabel('Temperature', { exact: true }).fill('110')
+    await expect(gauge.locator('text')).toHaveText('110')
+    expect(await gauge.evaluate((el) => el.matches(':state(high)'))).toBe(true)
+  })
+})
+
 test.describe('Custom Form Controls', () => {
   test('rating input takes part in submit, reset and validation', async ({ page }) => {
     await page.goto('components/web-components')
