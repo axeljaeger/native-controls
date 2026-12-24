@@ -47,7 +47,7 @@ One habit from animation programs is missing: a scrub field cannot be double-cli
 
 ## Should you use it?
 
-The dense layout and the scrub fields are a good fit for an editor that people work in all day. For a settings page they are too small and too unusual. The [property grid](/components/lists#property-grid) is the plain version of the same idea.
+The dense layout and the scrub fields are a good fit for an editor that people work in all day. For a settings page they are too small and too unusual. The [property grid](/components/property-grid) is the plain version of the same idea.
 
 The look is our own. Programs like Blender [^blender] were the inspiration for the way it works.
 

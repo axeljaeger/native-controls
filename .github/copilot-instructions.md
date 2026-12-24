@@ -7,7 +7,9 @@
 
 ## 1) Site organization
 
-- **Chapters** group concepts (e.g., `buttons`, `menus`, `dialogs`).
+- **Chapters** group concepts (e.g., `buttons`, `menus`, `dialogs`). Every control has its own page (`buttons`, `checkbox`, `radio`, `lists`, …); do not collect several controls on one page. Show an example on one page only and link to it from related pages.
+- **Showcase** (`showcase/<page>.md`, snippets in `showcase/<page>/`, CSS in `styles/showcase-<page>.css`) collects controls styled in extravagant ways, like in computer games or playful UIs. Such examples do not go on the control's own page. The sidebar group `Showcase` sits between the control groups and `Guides`.
+- When a page moves, add a redirect for its old address in `public/` (see `public/components/inputs.html`).
 - Each **example** shows:
   1) An inline render (HTML included into the page).  
   2) A **code-group** with tabs for `HTML` and `CSS`.
@@ -31,12 +33,12 @@ Repo layout (the VitePress root is the repository root, there is no docs/ folder
   config.mts          # nav + sidebar
   theme/index.ts      # imports the chapter stylesheets
 components/
-  buttons-select.md   # chapter page
-  buttons-select/     # HTML snippets for that chapter
+  buttons.md          # chapter page
+  buttons/            # HTML snippets for that chapter
     button-styled.md
     button-styled-split.md
 styles/
-  buttons-select.css  # chapter CSS with MARK + #region blocks
+  buttons.css         # chapter CSS with MARK + #region blocks
 guides/
   dark-light.md
 index.md
@@ -82,7 +84,7 @@ Browser support badges:
 
 Rules that keep the live render and the shown code identical:
 	•	Never write example HTML twice (inline HTML plus a fenced ```html block). Always include the snippet file and show the same file in the code-group.
-	•	If an example relies on CSS from another region or chapter (e.g. `fancy-button`), add that region as an extra CSS tab, e.g. `<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]`.
+	•	If an example relies on CSS from another region or chapter (e.g. `fancy-button`), add that region as an extra CSS tab, e.g. `<<< @/styles/buttons.css#tool-button[CSS (tool button)]`.
 	•	Fenced code blocks are fine for code that is not rendered live (JS helpers, comparisons with older approaches).
 	•	`<script>` tags inside included snippets are dropped by VitePress/Vue. For tiny behavior use inline handler attributes (e.g. `onclose="…"`) so the snippet stays self-contained.
 	•	Larger JS (e.g. a custom element) lives as a module next to the snippets (`components/<chapter>/<name>.js`), is loaded in the chapter page's `<script setup>` inside `onMounted`, and is shown with `<<< @/components/<chapter>/<name>.js[JS]`. New custom element tags must be added to `isCustomElement` in `.vitepress/config.mts`.

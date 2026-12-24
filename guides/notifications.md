@@ -44,7 +44,7 @@ Not every message belongs there. Pick the quietest place that still reaches the 
 <<< @/guides/notifications/system-notification.md{html}[HTML]
 <<< @/guides/notifications/system-notification.js{js}[JS]
 <<< @/styles/notifications.css#notify-row[CSS]
-<<< @/styles/buttons-select.css#styled-button[CSS (button)]
+<<< @/styles/buttons.css#styled-button[CSS (button)]
 :::
 
 - **Appearance:** title, text and icon are yours, everything else belongs to the operating system. Notifications cannot be styled with CSS.
@@ -65,7 +65,7 @@ Ask when the user requests something that needs a notification. In this example,
 <<< @/guides/notifications/export-task.md{html}[HTML]
 <<< @/guides/notifications/export-task.js{js}[JS]
 <<< @/styles/notifications.css#export-task[CSS]
-<<< @/styles/buttons-select.css#styled-button[CSS (button)]
+<<< @/styles/buttons.css#styled-button[CSS (button)]
 :::
 
 `document.hasFocus()` tells whether the user is working in this window. When the user comes back, the example closes the notification, because it has nothing new to say anymore.
@@ -83,7 +83,7 @@ Notifications with buttons come from a **service worker**, a script that the bro
 <<< @/guides/notifications/reminder.js{js}[JS (page)]
 <<< @/public/notifications-sw.js{js}[JS (service worker)]
 <<< @/styles/notifications.css#notify-row[CSS]
-<<< @/styles/buttons-select.css#styled-button[CSS (button)]
+<<< @/styles/buttons.css#styled-button[CSS (button)]
 :::
 
 - Safari shows the notification without the buttons. Others show only the first few, `Notification.maxActions` tells how many. Clicking the notification itself should always lead to a place where the same actions are available.

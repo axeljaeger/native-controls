@@ -24,8 +24,8 @@ Where to look things up, and articles that inspired examples on this site.
 
 Background for individual chapters:
 
-- [Dropdowns and selects](https://www.youtube.com/watch?v=op4YGYoD36o) (video), see [Inputs](./components/inputs)
-- [HTML selects are actually styleable now](https://salehmubashar.com/blog/html-selects-are-actually-styleable-now), see [Inputs](./components/inputs)
+- [Dropdowns and selects](https://www.youtube.com/watch?v=op4YGYoD36o) (video), see [Dropdown & Combo Box](./components/dropdown)
+- [HTML selects are actually styleable now](https://salehmubashar.com/blog/html-selects-are-actually-styleable-now), see [Dropdown & Combo Box](./components/dropdown)
 - [Animating details and accordions](https://youtu.be/44FTAS-qT8Q?t=290) (video), see [Collapsible & Accordion](./components/collapsible)
 - [CSS Popover API: the fast track to tooltips](https://javascript.plainenglish.io/css-popover-api-the-fast-track-to-beautiful-functional-tooltips-e66cda8b66de), see [Dialogs & Overlays](./components/overlays)
 - [Lit](https://lit.dev/): a small library for writing web components with less code, see [Custom Controls](./components/custom-controls#less-boilerplate-with-lit)

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Buttons &amp; Selection | Native Controls</title>
+  <!-- The chapter was split into one page per control, keep old links working -->
+  <script>
+    // Old section -> new page. Other sections kept their name on the default page.
+    const moved = {
+      'toggle-controls-on-off': 'checkbox',
+      'toggle-button-in-a-toolbar': 'buttons#toggle-button',
+      'styling-check-boxes': 'checkbox',
+      'switch': 'switch',
+      'exclusive-selection-one-of-many': 'radio',
+      'radio-group': 'radio',
+      'segmented-control': 'radio#segmented-control',
+      'tabs': 'tabs',
+      'editable-combo-box': 'dropdown#editable-combo-box',
+      'multi-selection-many-of-many': 'lists',
+      'list-box': 'lists#list-box',
+      'checkbox-group': 'checkbox#checkbox-group'
+    }
+    location.replace(moved[location.hash.slice(1)] ?? 'buttons' + location.hash)
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=buttons"></noscript>
+  <link rel="canonical" href="https://axeljaeger.github.io/native-controls/components/buttons">
+  <a href="buttons">This chapter now has one page per control.</a>
+</html>

@@ -1,0 +1,84 @@
+/* MARK: Details view
+   A scrolling table whose header row stays visible */
+/* #region details-view */
+.table-scroll {
+  max-height: 14rem;
+  margin: 1rem 0;
+  overflow: auto;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid #93c5fd;
+}
+
+/* VitePress styles tables in the docs, so reset what matters here */
+table.details-view {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: .875rem;
+
+  th,
+  td {
+    padding: .35rem .75rem;
+    border: none;
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  tr {
+    border: none;
+    background: none;
+  }
+
+  /* The header row stays at the top of the scroll container */
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: light-dark(#f3f4f6, #1f2937);
+    box-shadow: inset 0 -1px light-dark(#d1d5db, #4b5563);
+  }
+
+  tbody tr:nth-child(even) {
+    background: light-dark(#f9fafb, #111827);
+  }
+
+  tbody tr:hover {
+    background: light-dark(#eef2ff, #1e293b);
+  }
+
+  /* Rows whose check box is ticked */
+  tbody tr:has(:checked) {
+    background: light-dark(#dbeafe, #1e3a8a);
+  }
+
+  /* The check box column is only as wide as the check box */
+  th:first-child,
+  td:first-child {
+    width: 1px;
+  }
+
+  .number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input {
+    accent-color: #3b82f6;
+  }
+}
+
+/* Hidden visually, but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* #endregion details-view */
