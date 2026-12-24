@@ -1,5 +1,5 @@
 /* MARK: Toolbar
-   A row of tool buttons. The buttons themselves are in buttons-select.css */
+   A row of tool buttons. The buttons themselves are in buttons.css */
 /* #region toolbar */
 .toolbar {
   display: flex;

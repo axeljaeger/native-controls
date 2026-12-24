@@ -181,7 +181,7 @@ Do not rely on color alone. Some users cannot tell the colors apart, and in the 
 | Mandatory or not | `:required`, `:optional` | [Forms & Validation](https://axeljaeger.github.io/native-controls/components/forms) |
 | Correct or wrong | `:user-valid`, `:user-invalid`, `:valid`, `:invalid` | [above](#errors) |
 | Number inside or outside of `min` and `max` | `:in-range`, `:out-of-range` | [Forms & Validation](https://axeljaeger.github.io/native-controls/components/forms) |
-| Opened: dialog, details, drop-down list | `:open` | [Collapsible & Accordion](../components/collapsible) |
+| Opened: dialog, details, drop-down list | `:open` | [Dropdown & Combo Box](../components/dropdown) |
 | Opened: popover | `:popover-open` | [Dialogs & Overlays](../components/overlays) |
 | States of your own controls | `:state()` | [Custom Form Controls](../components/web-components) |
 
