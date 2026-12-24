@@ -23,9 +23,11 @@ const pages = [
   'components/overlays',
   'components/windows',
   'components/canvas',
+  'guides/states',
   'guides/dark-light',
   'guides/focus',
   'guides/drag-drop',
+  'guides/files',
   'guides/context-menus',
   'guides/icons',
   'guides/layouts',
@@ -33,6 +35,7 @@ const pages = [
   'guides/installation',
   'guides/notifications',
   'showcase/item-wheel',
+  'showcase/retro-toolbar',
   'showcase/squishy-buttons',
 ]
 
