@@ -19,6 +19,7 @@ const pages = [
   'guides/icons',
   'guides/layouts',
   'guides/installation',
+  'guides/notifications',
   'showcase/item-wheel',
   'showcase/retro-toolbar',
 ]

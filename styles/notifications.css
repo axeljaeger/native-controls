@@ -1,0 +1,142 @@
+/* MARK: Notification row */
+/* #region notify-row */
+.notify-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+
+  input {
+    max-width: 100%;
+    padding: .3rem .5rem;
+    border: 1px solid light-dark(#9ca3af, #6b7280);
+    border-radius: .4rem;
+    background: light-dark(white, #111827);
+  }
+
+  input[type="number"] {
+    width: 4.5rem;
+  }
+
+  button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+}
+/* #endregion notify-row */
+
+/* MARK: Export task */
+/* #region export-task */
+.export-task {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+  max-width: 24rem;
+  padding: 1rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
+  background: light-dark(white, #1f2937);
+
+  input {
+    appearance: auto;
+  }
+
+  progress {
+    width: 100%;
+    accent-color: #3b82f6;
+  }
+
+  button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+}
+/* #endregion export-task */
+
+/* MARK: Undo toast */
+/* #region undo-toast */
+.toast-stack {
+  /* Popovers are centered by default: pin this one to the bottom right */
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  overflow: visible;
+
+  /* New messages appear below the older ones */
+  &:popover-open {
+    display: grid;
+    gap: .5rem;
+  }
+}
+
+.undo-toast {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  background: light-dark(#1f2937, #f3f4f6);
+  color: light-dark(white, #1f2937);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+  /* The timer: when this animation ends, the toast is removed */
+  animation: toast-life 8s;
+
+  button {
+    color: light-dark(#93c5fd, #1d4ed8);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+/* Nobody should have to hurry: the time stands still while the user is there */
+.toast-stack:is(:hover, :focus-within) .undo-toast {
+  animation-play-state: paused;
+}
+
+@keyframes toast-life {
+  0%, 100% { opacity: 0; }
+  3%, 97% { opacity: 1; }
+}
+/* #endregion undo-toast */
+
+/* MARK: File list */
+/* #region file-list */
+ul.file-list {
+  max-width: 24rem;
+  min-height: 8rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: .4rem .75rem;
+    border-bottom: 1px solid light-dark(#ddd, #374151);
+  }
+
+  li[hidden] {
+    display: none;
+  }
+
+  button {
+    color: light-dark(#b91c1c, #fca5a5);
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+/* #endregion file-list */

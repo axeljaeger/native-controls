@@ -77,7 +77,7 @@ The button that opened the popover becomes its anchor, so `position-area` can pl
 
 <Baseline id="popover" />
 
-With `popover="manual"`, the popover stays open until it is closed explicitly, by a button or by `hidePopover()` in JavaScript. Clicking elsewhere does not close it, and it does not close other popovers. That fits notifications and status messages. `role="status"` makes screen readers announce the text.
+With `popover="manual"`, the popover stays open until it is closed explicitly, by a button or by `hidePopover()` in JavaScript. Clicking elsewhere does not close it, and it does not close other popovers. That fits notifications and status messages. `role="status"` makes screen readers announce the text. The guide [Notifications](../guides/notifications) shows several messages at once, and notifications of the operating system.
 
 <!--@include: @/components/overlays/popover-manual.md-->
 ::: code-group
