@@ -80,6 +80,7 @@ export default defineConfig({
         text: 'Guides',
         items: [
           { text: 'Dark / Light', link: '/guides/dark-light' },
+          { text: 'Tab Focus', link: '/guides/focus' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },

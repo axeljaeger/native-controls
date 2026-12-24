@@ -15,6 +15,7 @@ const pages = [
   'components/windows',
   'components/canvas',
   'guides/dark-light',
+  'guides/focus',
   'guides/drag-drop',
   'guides/icons',
   'guides/layouts',
