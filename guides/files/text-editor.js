@@ -61,29 +61,32 @@ export function textEditor(form, { signal, onFile = () => {} }) {
     if (handle) onFile(handle)
   }
 
-  // Runs one command at a time and reports what went wrong
-  let busy = false
-  async function run(command) {
-    if (busy) return
-    busy = true
-    try {
-      await command()
-    } catch (error) {
-      // AbortError: the user closed the file dialog, that is not a failure
-      if (error.name !== 'AbortError') status.value = `Failed: ${error.message}`
-    } finally {
-      busy = false
-    }
-  }
+  const saveAs = () => save({ as: true })
 
-  buttons.new.onclick = () => {
+  function create() {
     if (!mayDiscard()) return
     handle = null
     show('')
   }
+
+  // Runs one command after the other and reports what went wrong
+  let queue = Promise.resolve()
+  let latest = null
+  function run(command) {
+    if (command === latest) return // A double-click opens only one dialog
+    latest = command
+    queue = queue.then(command).catch((error) => {
+      // AbortError: the user closed the file dialog, that is not a failure
+      if (error.name !== 'AbortError') status.value = `Failed: ${error.message}`
+    }).finally(() => {
+      if (latest === command) latest = null
+    })
+  }
+
+  buttons.new.onclick = () => run(create)
   buttons.open.onclick = () => run(open)
   buttons.save.onclick = () => run(save)
-  buttons['save-as'].onclick = () => run(() => save({ as: true }))
+  buttons['save-as'].onclick = () => run(saveAs)
   if (!canSaveInPlace) {
     buttons.save.textContent = 'Download'
     buttons['save-as'].hidden = true
@@ -92,7 +95,7 @@ export function textEditor(form, { signal, onFile = () => {} }) {
   form.onkeydown = (event) => {
     if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's') return
     event.preventDefault() // Do not save the web page
-    run(() => save({ as: event.shiftKey }))
+    run(event.shiftKey ? saveAs : save)
   }
 
   text.oninput = showTitle

@@ -1149,8 +1149,11 @@ test.describe('Open & Save Files', () => {
     const recent = page.locator('.recent-files ul button')
     await control(page, 'open').click()
     await expect(recent).toHaveText(['notes.txt'])
-    await control(page, 'open').click()
-    await control(page, 'save-as').click()
+    // The second command is clicked while the first one is still running, and must not get lost
+    await page.locator('#text-editor').evaluate((form) => {
+      form.elements.open.click()
+      form.elements['save-as'].click()
+    })
     // Newest first, and no file twice
     await expect(recent).toHaveText(['copy.txt', 'notes.txt'])
 
