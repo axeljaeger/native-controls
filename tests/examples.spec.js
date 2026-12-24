@@ -763,6 +763,100 @@ test.describe('Layouts', () => {
   })
 })
 
+test.describe('Context Menus', () => {
+  const opened = (page) => page.locator('.menu-popup:popover-open')
+
+  test('one menu serves all rows', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    await page.getByRole('button', { name: 'Actions for Photo.jpg' }).click()
+    await opened(page).getByText('Duplicate').click()
+    await expect(page.locator('#file-status')).toHaveText('Duplicate: Photo.jpg')
+    await expect(opened(page)).toHaveCount(0)
+  })
+
+  test('right click opens the menu at the pointer and it stays open', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    const name = page.locator('.file-list__row span').nth(2)
+    await name.scrollIntoViewIfNeeded()
+    const { x, y } = await name.boundingBox()
+    await page.mouse.move(x + 10, y + 5)
+    await page.mouse.down({ button: 'right' })
+    await page.mouse.up({ button: 'right' })
+    const menu = page.locator('#file-actions')
+    await expect(menu).toBeVisible()
+    await page.waitForTimeout(100)
+    const box = await menu.boundingBox()
+    expect(Math.abs(box.x - x - 10)).toBeLessThan(2)
+    expect(Math.abs(box.y - y - 5)).toBeLessThan(2)
+    await menu.getByText('Open').click()
+    await expect(page.locator('#file-status')).toHaveText('Open: Notes.txt')
+
+    // The button shows the menu at its own place again
+    const button = page.getByRole('button', { name: 'Actions for Notes.txt' })
+    await button.click()
+    expect(Math.abs((await menu.boundingBox()).x - (await button.boundingBox()).x)).toBeLessThan(2)
+  })
+
+  test('only files replace the menu of the browser', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    const replaced = (selector) => page.locator(selector).first().evaluate((element) =>
+      !element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })))
+    expect(await replaced('.vp-doc p')).toBe(false)
+    expect(await replaced('.file-list__row span')).toBe(true)
+  })
+
+  test('submenus open and close with the arrow keys', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    await page.getByRole('button', { name: 'Document', exact: true }).click()
+    const parent = page.locator('[popovertarget="export-menu"]')
+    await parent.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(opened(page)).toHaveCount(2)
+    await expect(page.locator('#export-menu').getByText('PDF')).toBeFocused()
+    await page.keyboard.press('ArrowLeft')
+    await expect(opened(page)).toHaveCount(1)
+    await expect(parent).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('Escape')
+    await expect(opened(page)).toHaveCount(1)
+    await expect(parent).toBeFocused()
+  })
+
+  test('submenus follow the mouse and close all together', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    await page.getByRole('button', { name: 'Document', exact: true }).click()
+    const parent = page.locator('[popovertarget="export-menu"]')
+    await parent.hover()
+    await expect(page.locator('#export-menu')).toBeVisible()
+    await parent.click()
+    await expect(page.locator('#export-menu')).toBeVisible()
+    await page.locator('#document-menu').getByText('Print').hover()
+    await expect(page.locator('#export-menu')).toBeHidden()
+    await parent.hover()
+    await page.locator('[popovertarget="image-menu"]').hover()
+    await page.locator('#image-menu').getByText('PNG').click()
+    await expect(opened(page)).toHaveCount(0)
+  })
+
+  test('menu bar switches between its menus', async ({ page }) => {
+    await page.goto('guides/context-menus')
+    const bar = page.locator('#app-menubar')
+    const button = (name) => bar.locator('> button', { hasText: name })
+    await button('File').focus()
+    await page.keyboard.press('ArrowDown')
+    await expect(bar.getByText('New')).toBeFocused()
+    await page.keyboard.press('ArrowLeft')
+    await expect(bar.getByText('Zoom in')).toBeFocused()
+    await page.keyboard.press('ArrowRight')
+    await expect(bar.getByText('New')).toBeFocused()
+    await button('Edit').hover()
+    await expect(bar.getByText('Undo')).toBeFocused()
+    await expect(opened(page)).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(button('Edit')).toBeFocused()
+  })
+})
+
 test.describe('Drag & Drop', () => {
   // Files cannot be dragged from the desktop in a test: send the events instead
   async function dropFiles(page, selector, files) {

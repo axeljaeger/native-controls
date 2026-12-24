@@ -8,7 +8,8 @@ Everything that appears on top of the page: dialogs, popovers, tool tips and men
 | Non-modal window, popup | `popover` |
 | Status bar message, notification | `popover="manual"` |
 | Tool tip | `popover="hint"` + `interestfor`, or `title` |
-| Popup menu, context menu | `popover` containing a list of buttons |
+| Popup menu | `popover` containing a list of buttons |
+| Context menu | Better avoided, see [Context Menus & Menu Bars](../guides/context-menus) |
 
 The buttons in the examples use the `fancy-button` styles from [Buttons](./buttons#styling-buttons).
 

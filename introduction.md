@@ -37,4 +37,5 @@ A badge links to the feature on webstatus.dev. The data comes from the [web-feat
 - [Windows & Panels](./components/windows): splitters, floating tool windows and separate windows.
 - [Custom Controls](./components/custom-controls): your own controls as web components, and [Custom Form Controls](./components/web-components) that work in forms like native ones.
 - [Drag & Drop](./guides/drag-drop): accept files, sort lists and exchange data with other applications.
+- [Context Menus & Menu Bars](./guides/context-menus): when to leave the right click alone, submenus and a complete menu bar.
 - [Dark / Light](./guides/dark-light) and [Icons](./guides/icons) cover topics that apply to all components.

@@ -25,6 +25,7 @@ const pages = [
   'guides/dark-light',
   'guides/focus',
   'guides/drag-drop',
+  'guides/context-menus',
   'guides/icons',
   'guides/layouts',
   'guides/installation',
