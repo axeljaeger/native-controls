@@ -66,7 +66,8 @@ export default defineConfig({
           { text: 'Radio Group', link: '/components/radio' },
           { text: 'Dropdown & Combo Box', link: '/components/dropdown' },
           { text: 'Slider', link: '/components/slider' },
-          { text: 'Progress & Meter', link: '/components/progress' }
+          { text: 'Progress & Meter', link: '/components/progress' },
+          { text: 'Forms & Validation', link: '/components/forms' }
         ]
       },
       {
@@ -110,6 +111,7 @@ export default defineConfig({
           { text: 'Context Menus & Menu Bars', link: '/guides/context-menus' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
+          { text: 'Shortcuts & Commands', link: '/guides/shortcuts' },
           { text: 'Notifications', link: '/guides/notifications' },
           { text: 'Installation', link: '/guides/installation' }
         ]
