@@ -18,6 +18,7 @@ const pages = [
   'components/tabs',
   'components/custom-controls',
   'components/web-components',
+  'components/forms',
   'components/collapsible',
   'components/overlays',
   'components/windows',

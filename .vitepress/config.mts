@@ -66,7 +66,8 @@ export default defineConfig({
           { text: 'Radio Group', link: '/components/radio' },
           { text: 'Dropdown & Combo Box', link: '/components/dropdown' },
           { text: 'Slider', link: '/components/slider' },
-          { text: 'Progress & Meter', link: '/components/progress' }
+          { text: 'Progress & Meter', link: '/components/progress' },
+          { text: 'Forms & Validation', link: '/components/forms' }
         ]
       },
       {
