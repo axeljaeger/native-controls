@@ -58,7 +58,7 @@ Every row has a <kbd>⋮</kbd> button. It can be seen, tapped and reached with <
 <<< @/guides/context-menus/context-menu.js#file-actions{js}[JS]
 :::
 
-Opening, closing and positioning need no script. It only remembers the row, so that the menu knows which file is meant. In browsers with [`focusgroup`](https://open-ui.org/components/scoped-focusgroup.explainer/), <kbd>↑</kbd> and <kbd>↓</kbd> move through the menu. In all others, <kbd>Tab</kbd> does.
+Opening, closing and positioning need no script. It only remembers the row, so that the menu knows which file is meant. In browsers with [`focusgroup`](./focus#one-tab-stop-for-a-toolbar), <kbd>↑</kbd> and <kbd>↓</kbd> move through the menu. In all others, <kbd>Tab</kbd> does.
 
 ## If you still want one: the same menu on right click
 
@@ -122,7 +122,7 @@ A menu bar is a row of menu buttons, so it is possible with the same parts. Open
 <<< @/guides/context-menus/menu-keys.js#open-menu{js}[JS (helper)]
 :::
 
-`focusgroup` makes the bar a single tab stop and moves the focus with the arrow keys. The script connects the menus with each other: <kbd>↓</kbd> opens a menu, <kbd>←</kbd> and <kbd>→</kbd> switch to the next one, and so does the mouse while a menu is open. Without `focusgroup`, each button of the bar is its own tab stop.
+[`focusgroup`](./focus#menu-bar) makes the bar a single tab stop and moves the focus with the arrow keys. The script connects the menus with each other: <kbd>↓</kbd> opens a menu, <kbd>←</kbd> and <kbd>→</kbd> switch to the next one, and so does the mouse while a menu is open. Without `focusgroup`, each button of the bar is its own tab stop.
 
 Before you build one, consider:
 

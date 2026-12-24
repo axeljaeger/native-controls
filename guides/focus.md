@@ -150,7 +150,7 @@ A menu bar is a nested group too. The bar moves with <kbd>←</kbd> and <kbd>→
 <<< @/styles/focus.css#focus-menubar[CSS]
 :::
 
-Two things of a desktop menu bar are still missing and need a script: <kbd>↓</kbd> on the bar does not open the menu, press <kbd>Enter</kbd> or <kbd>Space</kbd> instead. And <kbd>→</kbd> in an open menu does not switch to the next one.
+Two things of a desktop menu bar are still missing and need a script: <kbd>↓</kbd> on the bar does not open the menu, press <kbd>Enter</kbd> or <kbd>Space</kbd> instead. And <kbd>→</kbd> in an open menu does not switch to the next one. [Context Menus & Menu Bars](./context-menus#a-menu-bar) shows a menu bar with that script.
 
 ## Text fields in a toolbar
 
