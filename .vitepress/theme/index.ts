@@ -33,6 +33,7 @@ import '../../styles/tables.css'
 import '../../styles/tree-view.css'
 import '../../styles/property-grid.css'
 import '../../styles/showcase-item-wheel.css'
+import '../../styles/showcase-retro-toolbar.css'
 
 export default {
   ...DefaultTheme,

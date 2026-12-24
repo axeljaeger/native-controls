@@ -99,7 +99,8 @@ export default defineConfig({
       {
         text: 'Showcase',
         items: [
-          { text: 'Item Wheel', link: '/showcase/item-wheel' }
+          { text: 'Item Wheel', link: '/showcase/item-wheel' },
+          { text: 'Retro Toolbar', link: '/showcase/retro-toolbar' }
         ]
       },
       {
