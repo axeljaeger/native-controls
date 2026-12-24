@@ -119,7 +119,7 @@ A menu is a popover with a list of buttons. Each menu item can close the menu ag
 :::
 
 > [!NOTE]
-> Desktop menus can be navigated with the arrow keys. Native HTML has no such behavior yet, so this menu is navigated with <kbd>Tab</kbd>. If you need arrow keys, add a small script, or follow the `focusgroup` proposal, which aims to provide it natively.
+> Desktop menus can be navigated with the arrow keys. This menu is navigated with <kbd>Tab</kbd>. For arrow keys, see the [menu bar](../guides/focus#menu-bar) with the new `focusgroup` attribute.
 
 ## Accessibility
 
