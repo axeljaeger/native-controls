@@ -4,8 +4,9 @@ import { test, expect } from './fixtures.js'
 const supports = {
   interestFor: (page) => page.evaluate(() => 'interestForElement' in HTMLButtonElement.prototype),
   htmlInCanvas: (page) => page.evaluate(() => 'drawElementImage' in CanvasRenderingContext2D.prototype),
+  focusgroup: (page) => page.evaluate(() => 'focusGroup' in HTMLElement.prototype),
+  readingFlow: (page) => page.evaluate(() => CSS.supports('reading-flow', 'flex-visual')),
   webInstall: (page) => page.evaluate(() => 'install' in navigator),
-  focusgroup: (page) => page.evaluate(() => 'focusGroup' in HTMLElement.prototype || 'focusgroup' in HTMLElement.prototype),
 }
 
 test.describe('Buttons & Selection', () => {
@@ -222,6 +223,33 @@ test.describe('Checkbox', () => {
     await expect(box.locator('.lottie-checkbox__animation svg')).toBeVisible()
     await box.click()
     await expect(box.locator('input')).toBeChecked()
+  })
+})
+
+test.describe('Custom Controls', () => {
+  test('zoom control steps its value, fires change and stops at the limits', async ({ page }) => {
+    await page.goto('components/custom-controls')
+    const zoom = page.locator('zoom-control')
+    const zoomIn = zoom.getByRole('button', { name: 'Zoom in' })
+    await expect(zoom.locator('output')).toHaveText('100 %')
+    await zoomIn.click()
+    await expect(zoom.locator('output')).toHaveText('125 %')
+    await expect(page.locator('#zoom-page')).toHaveCSS('zoom', '1.25')
+
+    // attribute and property are the same value
+    await zoom.evaluate((el) => { el.value = 200 })
+    await expect(zoom).toHaveAttribute('value', '200')
+    await expect(zoomIn).toBeDisabled()
+  })
+
+  test('dial gauge follows the slider and reports its high state', async ({ page }) => {
+    await page.goto('components/custom-controls')
+    const gauge = page.locator('dial-gauge')
+    await expect(gauge.locator('text')).toHaveText('60')
+    expect(await gauge.evaluate((el) => el.matches(':state(high)'))).toBe(false)
+    await page.getByLabel('Temperature', { exact: true }).fill('110')
+    await expect(gauge.locator('text')).toHaveText('110')
+    expect(await gauge.evaluate((el) => el.matches(':state(high)'))).toBe(true)
   })
 })
 
@@ -488,6 +516,115 @@ test.describe('Canvas & Overlays', () => {
   })
 })
 
+test.describe('Notifications', () => {
+  // The real permission prompt and the system's notifications are outside the
+  // page. This stand-in records what the examples would show.
+  const fakeNotifications = (page, permission) => page.addInitScript((permission) => {
+    window.shown = []
+    window.Notification = class extends EventTarget {
+      static requestPermission = async () => permission
+      constructor(title, options) {
+        super()
+        window.shown.push({ title, ...options })
+        window.lastNotification = this
+      }
+      close() { window.closeCount = (window.closeCount ?? 0) + 1 }
+    }
+  }, permission)
+
+  test('button sends a notification and reacts to its click', async ({ page }) => {
+    await fakeNotifications(page, 'granted')
+    await page.goto('guides/notifications')
+    await page.locator('#notify-send').click()
+    await expect(page.locator('#notify-result')).toHaveText('Sent')
+    expect(await page.evaluate(() => window.shown.map((n) => n.title))).toEqual(['Backup finished'])
+    await page.evaluate(() => window.lastNotification.dispatchEvent(new Event('click')))
+    await expect(page.locator('#notify-result')).toHaveText('You clicked the notification')
+  })
+
+  test('blocked notifications are reported in the page', async ({ page }) => {
+    await fakeNotifications(page, 'denied')
+    await page.goto('guides/notifications')
+    await page.locator('#notify-send').click()
+    await expect(page.locator('#notify-result')).toHaveText('Notifications are blocked')
+    const notify = page.getByLabel('Notify me when it is done')
+    await notify.click()
+    await expect(notify).not.toBeChecked()
+  })
+
+  for (const focused of [true, false]) {
+    test(`export ${focused ? 'stays quiet while the page has the focus' : 'notifies a user in another window'}`, async ({ page }) => {
+      await fakeNotifications(page, 'granted')
+      await page.goto('guides/notifications')
+      await page.evaluate((focused) => { document.hasFocus = () => focused }, focused)
+      const form = page.locator('#export-task')
+      await form.getByRole('checkbox').check()
+      await form.getByRole('button').click()
+      await expect(form.locator('output')).toHaveText('Export finished', { timeout: 15_000 })
+      expect(await page.evaluate(() => window.shown.length)).toBe(focused ? 0 : 1)
+      await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+      expect(await page.evaluate(() => window.closeCount ?? 0)).toBe(focused ? 0 : 1)
+    })
+  }
+
+  test('service worker passes the pressed button on to the page', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Playwright only reaches service workers in Chromium')
+    await fakeNotifications(page, 'granted')
+    await page.goto('guides/notifications')
+    // Headless browsers show no notifications, so record the call instead
+    await page.evaluate(() => {
+      ServiceWorkerRegistration.prototype.showNotification = async (title, options) => window.shown.push(options)
+    })
+    const form = page.locator('#reminder')
+    const output = form.locator('output')
+    await form.locator('input[name="seconds"]').fill('1')
+    const started = context.waitForEvent('serviceworker')
+    await form.getByRole('button').click()
+    const worker = await started
+    await expect(output).toHaveText('Reminder shown')
+    expect(await page.evaluate(() => window.shown[0].actions.map((a) => a.action))).toEqual(['done', 'snooze'])
+    await worker.evaluate(() => handleClick('done', { task: 'water the plants' }))
+    await expect(output).toHaveText('Done: water the plants')
+  })
+
+  test('deleted files can be restored until the message is gone', async ({ page }) => {
+    await page.goto('guides/notifications')
+    const items = page.locator('#file-list li:visible')
+    const toasts = page.locator('.undo-toast')
+    await items.first().getByRole('button').click()
+    await items.first().getByRole('button').click()
+    await expect(items).toHaveCount(1)
+    await expect(toasts).toHaveText([/Invoice.pdf deleted/, /Holiday.jpg deleted/])
+    await toasts.first().getByRole('button', { name: 'Undo' }).click()
+    await expect(items).toHaveCount(2)
+    await expect(toasts).toHaveCount(1)
+    // End of the timer, without waiting for it
+    await page.mouse.move(0, 0)
+    await toasts.evaluate((el) => el.getAnimations()[0].finish())
+    await expect(toasts).toHaveCount(0)
+    await expect(page.locator('#file-list li')).toHaveCount(2)
+  })
+
+  test('messages wait while the pointer is over them', async ({ page }) => {
+    await page.goto('guides/notifications')
+    await page.locator('#file-list button').first().click()
+    const toast = page.locator('.undo-toast')
+    const state = () => toast.evaluate((el) => getComputedStyle(el).animationPlayState)
+    expect(await state()).toBe('running')
+    await toast.hover()
+    expect(await state()).toBe('paused')
+  })
+
+  test('unread count appears in the title of the tab', async ({ page }) => {
+    await page.goto('guides/notifications')
+    const title = await page.title()
+    await page.locator('#unread').fill('3')
+    await expect(page).toHaveTitle(`(3) ${title}`)
+    await page.locator('#unread').fill('0')
+    await expect(page).toHaveTitle(title)
+  })
+})
+
 test.describe('Installation', () => {
   test('old address of the chapter redirects to the guide', async ({ page }) => {
     await page.goto('components/installation')
@@ -661,6 +798,18 @@ test.describe('Drag & Drop', () => {
     await expect(page.locator('[class*="--drop"], .sortable__item--dragged')).toHaveCount(0)
   })
 
+  test('a very short drag leaves no faded item behind', async ({ page }) => {
+    await page.goto('guides/drag-drop')
+    const faded = await page.locator('#build-steps .sortable__item').first().evaluate(async (item) => {
+      const send = (type) => item.dispatchEvent(new DragEvent(type, { bubbles: true, dataTransfer: new DataTransfer() }))
+      send('dragstart')
+      send('dragend')
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      return item.classList.contains('sortable__item--dragged')
+    })
+    expect(faded).toBe(false)
+  })
+
   test('list is sorted with the keyboard and keeps the focus', async ({ page }) => {
     await page.goto('guides/drag-drop')
     const button = page.getByRole('button', { name: 'Move down: Check code style' })
@@ -819,5 +968,107 @@ test.describe('Open & Save Files', () => {
     await control(page, 'save').click()
     expect((await download).suggestedFilename()).toBe('list.txt')
     await expect(control(page, 'title')).toHaveText('list.txt')
+  })
+})
+
+test.describe('Tab Focus', () => {
+  // Presses the keys one after the other and checks the focused element after each one
+  const walk = async (page, scope, steps) => {
+    for (const [key, name] of steps) {
+      await page.keyboard.press(key)
+      await expect(scope.getByLabel(name, { exact: true }), `${key} moves to ${name}`).toBeFocused()
+    }
+  }
+
+  test('inert panel can only be focused when it is switched on', async ({ page }) => {
+    await page.goto('guides/focus')
+    const demo = page.locator('.inert-demo')
+    const address = demo.locator('input[name="proxy"]')
+    await address.evaluate((el) => el.focus())
+    await expect(address).not.toBeFocused()
+    await demo.getByRole('checkbox').check()
+    await address.focus()
+    await expect(address).toBeFocused()
+  })
+
+  test('tab follows the visual order', async ({ page }) => {
+    await page.goto('guides/focus')
+    test.skip(!(await supports.readingFlow(page)), 'needs reading-flow')
+    const demo = page.locator('.flow-demo')
+    await demo.getByRole('button', { name: 'Help' }).focus()
+    await page.keyboard.press('Tab')
+    await expect(demo.getByRole('button', { name: 'Cancel' })).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(demo.getByRole('button', { name: 'OK' })).toBeFocused()
+  })
+
+  test('toolbar is one tab stop and remembers its position', async ({ page }) => {
+    await page.goto('guides/focus')
+    test.skip(!(await supports.focusgroup(page)), 'needs focusgroup')
+    const bar = page.locator('.focus-toolbar[aria-label="File"]')
+    await bar.getByLabel('New').focus()
+    await walk(page, bar, [['ArrowRight', 'Open'], ['End', 'Print'], ['Home', 'New'], ['ArrowRight', 'Open']])
+    await page.keyboard.press('Tab')
+    await expect(bar.locator(':focus')).toHaveCount(0)
+    await walk(page, bar, [['Shift+Tab', 'Open']])
+  })
+
+  test('nested group is skipped by the arrow keys and is its own tab stop', async ({ page }) => {
+    await page.goto('guides/focus')
+    test.skip(!(await supports.focusgroup(page)), 'needs focusgroup')
+    const bar = page.locator('.focus-toolbar[aria-label="Editor"]')
+    await bar.getByLabel('Undo').focus()
+    await walk(page, bar, [['ArrowRight', 'Redo'], ['ArrowRight', 'Insert link'], ['Home', 'Undo']])
+    await walk(page, bar, [['Tab', 'Bold'], ['ArrowRight', 'Italic'], ['ArrowRight', 'Underline'], ['ArrowRight', 'Underline'], ['Tab', 'Insert link']])
+    await page.keyboard.press('Tab')
+    await expect(bar.locator(':focus')).toHaveCount(0)
+  })
+
+  test('nested group with tabindex is a stop for the arrow keys', async ({ page }) => {
+    await page.goto('guides/focus')
+    test.skip(!(await supports.focusgroup(page)), 'needs focusgroup')
+    const bar = page.locator('.focus-toolbar[aria-label="Editor with group stop"]')
+    await bar.getByLabel('Redo').focus()
+    await walk(page, bar, [['ArrowRight', 'Text style'], ['ArrowRight', 'Insert link'], ['ArrowLeft', 'Text style'], ['Tab', 'Bold'], ['ArrowRight', 'Italic']])
+  })
+
+  test('toggle in the nested group switches on and off', async ({ page }) => {
+    await page.goto('guides/focus')
+    const bold = page.locator('.focus-toolbar[aria-label="Editor"]').getByLabel('Bold')
+    await bold.click()
+    await expect(bold).toHaveAttribute('aria-pressed', 'true')
+    await bold.click()
+    await expect(bold).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  test('arrow keys pass over the search field, tab reaches it', async ({ page }) => {
+    await page.goto('guides/focus')
+    test.skip(!(await supports.focusgroup(page)), 'needs focusgroup')
+    const bar = page.locator('.focus-toolbar[aria-label="Mail"]')
+    await bar.getByLabel('Archive').focus()
+    await walk(page, bar, [['ArrowRight', 'Refresh'], ['ArrowLeft', 'Archive'], ['Tab', 'Search mail'], ['Tab', 'Refresh']])
+  })
+
+  test('menu bar opens a menu with its own arrow keys', async ({ page }) => {
+    await page.goto('guides/focus')
+    const bar = page.locator('.focus-menubar')
+    const edit = bar.locator('[popovertarget="focus-menu-edit"]').first()
+    const menu = page.locator('#focus-menu-edit')
+    const item = (name) => menu.getByText(name, { exact: true })
+    await edit.focus()
+    await page.keyboard.press('Enter')
+    await expect(menu).toBeVisible()
+    await expect(item('Cut')).toBeFocused()
+    if (await supports.focusgroup(page)) {
+      await page.keyboard.press('ArrowDown')
+      await expect(item('Copy')).toBeFocused()
+    }
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(edit).toBeFocused()
+    if (await supports.focusgroup(page)) {
+      await page.keyboard.press('ArrowRight')
+      await expect(bar.locator('[popovertarget="focus-menu-view"]').first()).toBeFocused()
+    }
   })
 })
