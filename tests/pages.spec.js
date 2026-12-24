@@ -21,6 +21,7 @@ const pages = [
   'guides/installation',
   'showcase/item-wheel',
   'showcase/inspector',
+  'guides/notifications',
 ]
 
 for (const path of pages) {
