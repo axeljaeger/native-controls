@@ -1,0 +1,211 @@
+/* MARK: Native
+   VitePress resets button styles, so the examples bring the browser's own look back */
+/* #region native-button */
+.native-button {
+  all: revert;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1ex;
+}
+/* #endregion native-button */
+
+/* MARK: Styled  
+*/
+/* #region styled-button */
+.fancy-button {
+  padding: 0.3em 0.6em;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  background-color: #3b82f6;
+  border: none;
+  border-radius: 0.5em;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  &:hover {
+    background-color: #2563eb;
+  }
+  
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+  }
+}
+/* #endregion styled-button */
+
+/* MARK: Icon */
+/* #region styled-button-icon */
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+/* #endregion styled-button-icon */
+
+/* MARK: Roles
+*/
+/* #region role-buttons */
+.fancy-button {
+  &.secondary {
+    background-color: #6b7280;
+  }
+
+  &.secondary:hover {
+    background-color: #4b5563;
+  }
+
+  &.danger {
+    background-color: #ef4444;
+  }
+
+  &.danger:hover {
+    background-color: #dc2626;
+  }
+}
+/* #endregion role-buttons */
+
+/* MARK: Split
+/* #region split-button */
+.split-button {
+  display: inline-flex;
+
+  button {
+    border: none;
+    padding: 0.5em 1em;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  
+    &:hover {
+      background: #2563eb;
+    }
+  
+    &:first-child {
+      border-radius: 0.5em 0 0 0.5em;
+      padding-right: 0.5em;
+    }
+  
+    &:last-child {
+      border-radius: 0 0.5em 0.5em 0;
+      padding-left: 0.5em;
+      display: grid;
+      place-items: center;
+    }
+  }
+}
+
+/* No anchor-name needed: the button with popovertarget is the implicit
+   anchor of its popover. position-anchor: auto picks that anchor, so
+   every menu sticks to its own toggle, however many there are. */
+ul[role="menu"][popover] {
+  position-anchor: auto;
+  top: anchor(bottom);
+  right: anchor(right);
+  left: auto;
+  bottom: auto;
+
+  min-width: 12rem;
+  margin-top: .25rem;
+  padding: .25rem;
+  
+  /* light-dark(): first value for light mode, second for dark mode */
+  border: 1px solid light-dark(#ccc, #4b5563);
+  background: light-dark(white, #1f2937);
+  color: light-dark(#1f2937, #f3f4f6);
+  border-radius: .5rem;
+  box-shadow: 0 4px 10px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
+
+  li {
+    margin: 0;
+    padding: 0;
+
+    button {
+      width: 100%;
+      text-align: left;
+      padding: .5rem;
+      border-radius: .4rem;
+
+      &:hover,
+      &:focus-visible {
+        background: light-dark(#f3f4f6, #374151);
+      }
+    }
+  }
+}
+
+/* #endregion split-button */
+
+/* MARK: Tool-Button
+*/
+/* #region tool-button */
+
+.toolbar-button {
+  width: 2.5em;
+  height: 2.5em;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 0.4em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.toolbar-button:hover {
+  background-color: light-dark(#e5e7eb, #374151);
+}
+
+.toolbar-button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.material-icons {
+  font-size: 1.4em;
+}
+/* #endregion tool-button */
+
+/* MARK: Tool-Toggle
+*/
+/* #region toolbar-toggle */
+.toolbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4em;
+  background: transparent;
+  padding: 0.4em;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.toolbar-toggle:hover {
+  background-color: light-dark(#e5e7eb, #374151);
+}
+
+.toolbar-toggle input {
+  appearance: none;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toolbar-toggle input:checked+.material-icons {
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 0.3em;
+}
+
+/* #endregion toolbar-toggle */

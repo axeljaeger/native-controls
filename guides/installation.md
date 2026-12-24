@@ -97,7 +97,7 @@ If the button has to look like the others in your app, or if you want to react t
 ::: code-group
 <<< @/guides/installation/install-button.md{html}[HTML]
 <<< @/styles/installation.css#install-button[CSS]
-<<< @/styles/buttons-select.css#styled-button[CSS (button)]
+<<< @/styles/buttons.css#styled-button[CSS (button)]
 <<< @/guides/installation/install-button.js{js}[JS]
 :::
 

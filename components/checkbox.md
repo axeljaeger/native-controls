@@ -12,6 +12,27 @@ onMounted(async () => {
 
 On the web, a checkbox is `<input type="checkbox">`, ideally wrapped in a `<label>` so the text is clickable too. Its look can be changed in several steps, from one CSS line to a designer's animation. In every step, the real checkbox stays in the page: it keeps keyboard handling, focus, the checked state and form submission. Only its drawing changes.
 
+## Check box with label
+
+<Baseline id="input-checkbox" />
+
+A check box switches one option on or off. Wrap it in a `<label>`, so the text is clickable too and names the check box for screen readers.
+
+<!--@include: @/components/checkbox/checkbox-label.md-->
+::: code-group
+<<< @/components/checkbox/checkbox-label.md{html}[HTML]
+:::
+
+## Checkbox group
+
+Several check boxes in a `<fieldset>` let the user choose any number of options, and the `<legend>` names the group. Every option shows its state, so this is easier to discover than a [list box](./lists#list-box) with multiple selection. It uses the same styles as the [radio group](./radio).
+
+<!--@include: @/components/checkbox/checkbox-group.md-->
+::: code-group
+<<< @/components/checkbox/checkbox-group.md{html}[HTML]
+<<< @/styles/radio.css#radio-group[CSS (radio group)]
+:::
+
 ## Accent color
 
 `accent-color` recolors the native checkbox without redrawing it. The browser still picks a check mark color with enough contrast.
@@ -63,3 +84,9 @@ The animation used here (`checkmark.lottie.json`, 0.5 s) is made for this page: 
 
 > [!NOTE]
 > Lottie needs a JavaScript library ([lottie-web](https://github.com/airbnb/lottie-web), about 150 KB for the SVG-only build), so it is a trade-off. For simple transitions, the CSS versions above are lighter. Use Lottie when the animation is designed elsewhere and should be played back exactly.
+
+## Related topics
+
+- [Switch](./switch): an on/off switch, which is a checkbox in disguise
+- [Toggle button](./buttons#toggle-button): a checkbox that looks like a tool button
+- [Radio Group](./radio): choose exactly one of several options

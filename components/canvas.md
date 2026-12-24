@@ -48,15 +48,15 @@ Unlike the other chapters, every example here needs a few lines of JavaScript, b
 
 <Baseline id="canvas-2d" />
 
-The classic approach works in every browser: the canvas does the drawing, and normal HTML controls sit on top of it. Instead of `position: absolute`, the canvas and the toolbar share one cell of a CSS grid (`grid-area: 1 / 1`). The toolbar reuses the [tool buttons](./buttons-select#toolbar-button) and stays a separate element, so it is not part of the drawing.
+The classic approach works in every browser: the canvas does the drawing, and normal HTML controls sit on top of it. Instead of `position: absolute`, the canvas and the toolbar share one cell of a CSS grid (`grid-area: 1 / 1`). The toolbar reuses the [tool buttons](./buttons#toolbar-button) and stays a separate element, so it is not part of the drawing.
 
 <!--@include: @/components/canvas/sketch-overlay.md-->
 ::: code-group
 <<< @/components/canvas/sketch-overlay.md{html}[HTML]
 <<< @/components/canvas/sketch-overlay.js#sketch-overlay{js}[JS]
 <<< @/styles/canvas.css#sketch-overlay[CSS]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
-<<< @/styles/buttons-select.css#toolbar-toggle[CSS (toggle)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#toolbar-toggle[CSS (toggle)]
 :::
 
 The limit of this approach: the HTML can only sit *above* the drawing, axis-aligned, in its own layer. It cannot be rotated with a scene, drawn behind other shapes, or follow an object that the canvas animates. That is what HTML-in-Canvas is for.
@@ -121,7 +121,7 @@ Menus, tool tips and dialogs live outside the canvas, in the top layer. Anchor p
 <<< @/components/canvas/node-editor.md{html}[HTML]
 <<< @/components/canvas/node-editor.js#node-editor{js}[JS]
 <<< @/styles/canvas.css#node-editor[CSS]
-<<< @/styles/buttons-select.css#split-button[CSS (menu)]
+<<< @/styles/buttons.css#split-button[CSS (menu)]
 <<< @/styles/overlays.css#menu-button[CSS (left aligned)]
 <<< @/styles/overlays.css#tooltip[CSS (tool tip)]
 <<< @/styles/overlays.css#dialog[CSS (dialog)]
