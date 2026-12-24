@@ -10,7 +10,7 @@ Desktop toolkits load icons from resource files or an icon theme. On the web the
 | CSS mask | yes (`background-color`) | no | one file per icon, or data URL |
 | `<img>` | no | yes | one file per icon |
 
-In every technique, a purely decorative icon gets `aria-hidden="true"` (or `alt=""` on an image), because the text next to it already says what it means. An icon without text, such as a [tool button](../components/buttons-select#toolbar-button), needs an accessible name on its button instead.
+In every technique, a purely decorative icon gets `aria-hidden="true"` (or `alt=""` on an image), because the text next to it already says what it means. An icon without text, such as a [tool button](../components/buttons#toolbar-button), needs an accessible name on its button instead.
 
 ## Icon font
 
@@ -46,7 +46,7 @@ When the same icons appear many times, define each one once as a `<symbol>` in a
 <<< @/guides/icons/svg-sprite.md{html}[HTML]
 <<< @/styles/icons.css#svg-sprite[CSS]
 <<< @/styles/icons.css#inline-svg[CSS (inline SVG)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 ## CSS mask

@@ -80,7 +80,7 @@ A toolbar with twenty buttons should not cost twenty presses of <kbd>Tab</kbd>. 
 ::: code-group
 <<< @/guides/focus/toolbar.md{html}[HTML]
 <<< @/styles/focus.css#focus-toolbar[CSS]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 - <kbd>Tab</kbd> enters the toolbar, and the next <kbd>Tab</kbd> leaves it.
@@ -101,7 +101,7 @@ The first word of the attribute names the kind of widget. It sets the roles and 
 
 More words change these defaults: `inline` or `block` for the direction, `wrap` or `nowrap` for the behavior at the end, and `nomemory` to forget the last position. A vertical tool palette is `focusgroup="toolbar block"`. The separate attribute `focusgroupstart` marks the item that gets the focus first.
 
-`focusgroup` only moves the focus. Selecting a tab or an option, and keeping `aria-selected` up to date, remains your job. If a native control fits, such as [radio buttons](../components/buttons-select), prefer it.
+`focusgroup` only moves the focus. Selecting a tab or an option, and keeping `aria-selected` up to date, remains your job. If a native control fits, such as [radio buttons](../components/radio), prefer it.
 
 ## Nested groups
 
@@ -114,7 +114,7 @@ A `focusgroup` inside another one is independent: it has its own arrow keys, its
 <<< @/guides/focus/toolbar-nested.md{html}[HTML]
 <<< @/styles/focus.css#focus-toolbar-group[CSS (group)]
 <<< @/styles/focus.css#focus-toolbar[CSS (toolbar)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 Try it with the keyboard:
@@ -134,7 +134,7 @@ Someone who only uses the arrow keys does not notice that the group was skipped.
 <<< @/guides/focus/toolbar-nested-stop.md{html}[HTML]
 <<< @/styles/focus.css#focus-toolbar-group[CSS (group)]
 <<< @/styles/focus.css#focus-toolbar[CSS (toolbar)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 > [!TIP]
@@ -161,7 +161,7 @@ A text field needs the arrow keys for its own cursor. `focusgroup` respects that
 <<< @/guides/focus/toolbar-search.md{html}[HTML]
 <<< @/styles/focus.css#focus-toolbar-search[CSS (search field)]
 <<< @/styles/focus.css#focus-toolbar[CSS (toolbar)]
-<<< @/styles/buttons-select.css#tool-button[CSS (tool button)]
+<<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
 ## Browsers without `focusgroup`

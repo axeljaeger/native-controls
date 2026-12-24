@@ -30,8 +30,9 @@ A badge links to the feature on webstatus.dev. The data comes from the [web-feat
 
 ## Where to start
 
-- [Buttons & Selection](./components/buttons-select): push buttons, tool buttons, radio groups, tabs and list boxes.
-- [Inputs](./components/inputs) and [Checkbox](./components/checkbox): switches, drop-down lists and styled check boxes.
+- [Buttons](./components/buttons): push buttons, tool buttons, split buttons and toggle buttons.
+- [Checkbox](./components/checkbox), [Switch](./components/switch), [Radio Group](./components/radio) and [Dropdown & Combo Box](./components/dropdown): choose between options.
+- [Lists](./components/lists), [Tables](./components/tables) and [Tree View](./components/tree-view): show and select many items.
 - [Dialogs & Overlays](./components/overlays): modal dialogs, popovers, tool tips and menus.
 - [Windows & Panels](./components/windows): splitters, floating tool windows and separate windows.
 - [Custom Controls](./components/custom-controls): your own controls as web components, and [Custom Form Controls](./components/web-components) that work in forms like native ones.

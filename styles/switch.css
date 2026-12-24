@@ -1,0 +1,56 @@
+/* MARK: Switch
+*/
+/* #region switch-css */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  cursor: pointer;
+
+  input {
+    /* Remove the checkbox look, keep its behavior */
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 2.5rem;
+    height: 1.4rem;
+    margin: 0;
+    border-radius: 999px;
+    background: light-dark(#d1d5db, #4b5563);
+    cursor: inherit;
+    transition: background-color .2s ease;
+
+    /* The knob */
+    &::before {
+      content: "";
+      position: absolute;
+      top: .2rem;
+      left: .2rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      transition: translate .2s ease;
+    }
+
+    &:checked {
+      background: #3b82f6;
+    }
+
+    &:checked::before {
+      translate: 1.1rem 0;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 2px;
+    }
+  }
+
+  &:has(input:disabled) {
+    opacity: .6;
+    cursor: not-allowed;
+  }
+}
+/* #endregion switch-css */
