@@ -36,6 +36,8 @@ The new parts can be styled individually:
 | `option::checkmark` | the check mark in front of the selected option |
 | `:open` | the select while its list is open |
 
+How far this can go shows the [Item Wheel](../showcase/item-wheel) in the Showcase: a `<select>` that opens as a round wheel.
+
 ## Editable combo box
 
 <Baseline id="datalist" />
