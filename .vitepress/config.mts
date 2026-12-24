@@ -100,15 +100,18 @@ export default defineConfig({
         text: 'Showcase',
         items: [
           { text: 'Item Wheel', link: '/showcase/item-wheel' },
+          { text: 'Retro Toolbar', link: '/showcase/retro-toolbar' },
           { text: 'Animation Inspector', link: '/showcase/inspector' }
         ]
       },
       {
         text: 'Guides',
         items: [
+          { text: 'Control States', link: '/guides/states' },
           { text: 'Dark / Light', link: '/guides/dark-light' },
           { text: 'Tab Focus', link: '/guides/focus' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
+          { text: 'Open & Save Files', link: '/guides/files' },
           { text: 'Context Menus & Menu Bars', link: '/guides/context-menus' },
           { text: 'Icons', link: '/guides/icons' },
           { text: 'Layouts', link: '/guides/layouts' },
