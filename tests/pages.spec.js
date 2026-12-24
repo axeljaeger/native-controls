@@ -18,6 +18,7 @@ const pages = [
   'components/tabs',
   'components/custom-controls',
   'components/web-components',
+  'components/forms',
   'components/collapsible',
   'components/overlays',
   'components/windows',
@@ -26,11 +27,14 @@ const pages = [
   'guides/dark-light',
   'guides/focus',
   'guides/drag-drop',
+  'guides/files',
   'guides/context-menus',
   'guides/icons',
   'guides/layouts',
+  'guides/shortcuts',
   'guides/installation',
   'guides/notifications',
+  'showcase/item-wheel',
 ]
 
 for (const path of pages) {

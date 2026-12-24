@@ -1,0 +1,171 @@
+/* MARK: Item wheel
+*/
+/* #region item-wheel */
+/* The stage: always dark, like a game screen */
+.game-scene {
+  color-scheme: dark;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 24rem;
+  margin-block: 1rem;
+  border-radius: .75rem;
+  background:
+    radial-gradient(circle at 50% 110%, #f9731688, transparent 55%),
+    radial-gradient(circle at 15% 0%, #7c3aed88, transparent 50%),
+    #0b1020;
+  color: #cbd5e1;
+  font-size: .85rem;
+
+  /* The open wheel covers the label, do not let it show through the gaps */
+  &:has(.item-wheel:open) {
+    color: transparent;
+  }
+}
+
+/* Registered as an angle, so that it is calculated on the option and its
+   content inherits the result, not the formula */
+@property --turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* Only browsers with all the pieces get the wheel, the others keep
+   their normal select */
+@supports (appearance: base-select) and (rotate: calc(1deg * sibling-index())) {
+  .item-wheel,
+  .item-wheel::picker(select) {
+    appearance: base-select;
+  }
+
+  /* The closed select: a round button, later the hub of the wheel */
+  .item-wheel {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 5.5rem;
+    height: 5.5rem;
+    padding: 0;
+    border: 2px solid #fbbf24;
+    border-radius: 50%;
+    background: #111827;
+    box-shadow: 0 0 1.25rem #fbbf2466, inset 0 0 1rem #fbbf2433;
+    color: #fde68a;
+    font-size: .8rem;
+    cursor: pointer;
+
+    &::picker-icon {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 3px;
+    }
+
+    /* Icon above text. The icon name comes from an attribute, so it is not
+       part of the option's text. */
+    .wheel-item {
+      display: grid;
+      justify-items: center;
+      line-height: 1.2;
+
+      &::before {
+        content: attr(data-icon) / "";
+        font: 1.75rem/1 "Material Icons";
+        font-feature-settings: "liga";
+      }
+    }
+
+    /* The popup: a transparent square, centered on the button */
+    &::picker(select) {
+      position-area: center;
+      /* Do not move below or above the button when space is tight */
+      position-try-fallbacks: none;
+      box-sizing: border-box;
+      width: 18rem;
+      height: 18rem;
+      max-height: none;
+      padding: 0;
+      border: none;
+      overflow: visible;
+      background: none;
+      /* Clicks in the middle go through to the button */
+      pointer-events: none;
+      transition: scale .3s ease-out, rotate .3s ease-out, opacity .3s ease-out;
+    }
+
+    /* Every option covers the whole square and is cut to one slice.
+       The slice points up and is then turned to its place. */
+    option {
+      /* The button is the first sibling, so it is not counted */
+      --slice: calc(360deg / (sibling-count() - 1));
+      --turn: calc(var(--slice) * (sibling-index() - 2));
+      /* Half the angle of a slice, minus a small gap */
+      --half: calc(var(--slice) / 2 - 1deg);
+
+      position: absolute;
+      inset: 0;
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      padding: 1.1rem 0 0;
+      border-radius: 0;
+      rotate: var(--turn);
+      /* From the outer arc (radius 50%) to the inner arc (radius 21%) */
+      clip-path: shape(
+        from calc(50% - 50% * sin(var(--half))) calc(50% - 50% * cos(var(--half))),
+        arc to calc(50% + 50% * sin(var(--half))) calc(50% - 50% * cos(var(--half))) of 50% cw,
+        line to calc(50% + 21% * sin(var(--half))) calc(50% - 21% * cos(var(--half))),
+        arc to calc(50% - 21% * sin(var(--half))) calc(50% - 21% * cos(var(--half))) of 21% ccw,
+        close
+      );
+      background: radial-gradient(circle, #1e293b 40%, #475569);
+      color: #e2e8f0;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: scale .15s ease-out;
+    }
+
+    /* Turn the content back, so that it stays upright */
+    option .wheel-item {
+      rotate: calc(-1 * var(--turn));
+    }
+
+    option::checkmark {
+      display: none;
+    }
+
+    option:checked {
+      color: #fbbf24;
+    }
+
+    /* The active slice lights up and moves outwards */
+    option:hover,
+    option:focus-visible {
+      outline: none;
+      scale: 1.08;
+      background: radial-gradient(circle, #f97316 25%, #fde047);
+      color: #1c1917;
+    }
+  }
+
+  /* When the wheel opens, it grows and spins into place */
+  @starting-style {
+    .item-wheel:open::picker(select) {
+      scale: .4;
+      rotate: -120deg;
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .item-wheel::picker(select),
+    .item-wheel option {
+      transition: none;
+    }
+  }
+}
+/* #endregion item-wheel */

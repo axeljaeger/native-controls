@@ -301,6 +301,102 @@ test.describe('Custom Form Controls', () => {
   })
 })
 
+test.describe('Forms & Validation', () => {
+  const formWith = (page, field) => page.locator('form.form').filter({ has: page.locator(field) })
+
+  test('form layout aligns fields across groups and submits all values', async ({ page }) => {
+    await page.goto('components/forms')
+    const host = await page.locator('#server-host').boundingBox()
+    const level = await page.locator('#log-level').boundingBox()
+    expect(Math.abs(host.x - level.x)).toBeLessThan(1)
+    // Enter triggers the default button
+    await page.locator('#server-host').fill('example.com')
+    await page.locator('#server-host').press('Enter')
+    await expect(formWith(page, '#server-host').locator('output'))
+      .toHaveText('{"host":"example.com","port":"8080","tls":"on","level":"Warnings","comment":""}')
+  })
+
+  test('form layout puts labels above the fields when narrow', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 })
+    await page.goto('components/forms')
+    const label = await page.locator('label[for="server-host"]').boundingBox()
+    const field = await page.locator('#server-host').boundingBox()
+    expect(field.y).toBeGreaterThanOrEqual(label.y + label.height)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  })
+
+  test('built-in rules block the form until all fields are valid', async ({ page }) => {
+    await page.goto('components/forms')
+    const form = formWith(page, '#project-name')
+    const create = form.getByRole('button', { name: 'Create' })
+    await create.click()
+    await expect(page.locator('#project-name')).toBeFocused()
+    await page.locator('#project-name').fill('Demo')
+    await create.click()
+    await expect(page.locator('#project-version')).toBeFocused()
+    await expect(form.locator('output')).toHaveText('–')
+    await page.locator('#project-version').fill('1.0.0')
+    await create.click()
+    await expect(form.locator('output')).toHaveText('Project created')
+  })
+
+  test('fields turn invalid only after the user edited them', async ({ page }) => {
+    await page.goto('components/forms')
+    const login = page.locator('#user-login')
+    const isUserInvalid = () => login.evaluate((el) => el.matches(':user-invalid'))
+    expect(await login.evaluate((el) => el.matches(':invalid'))).toBe(true)
+    expect(await isUserInvalid()).toBe(false)
+    await login.pressSequentially('A')
+    await login.blur()
+    await expect.poll(isUserInvalid).toBe(true)
+    await expect(login).toHaveCSS('border-top-color', 'rgb(220, 38, 38)')
+    await login.fill('sam')
+    await expect.poll(isUserInvalid).toBe(false)
+  })
+
+  test('page range checks both fields together', async ({ page }) => {
+    await page.goto('components/forms')
+    const form = formWith(page, '#print-from')
+    const print = form.getByRole('button', { name: 'Print' })
+    await page.locator('#print-from').fill('12')
+    await print.click()
+    await expect(form.locator('output')).toHaveText('–')
+    expect(await page.locator('#print-to').evaluate((el) => el.validationMessage)).toContain('must not be before')
+    await page.locator('#print-from').fill('2')
+    await print.click()
+    await expect(form.locator('output')).toHaveText('Printing pages 2 to 8')
+  })
+
+  test('inline errors show own and browser messages', async ({ page }) => {
+    await page.goto('components/forms')
+    const form = page.locator('#account-form')
+    const add = form.getByRole('button', { name: 'Add account' })
+    const mailError = page.locator('#account-mail-error')
+    await add.click()
+    await expect(page.locator('#account-name')).toBeFocused()
+    await expect(page.locator('#account-name-error')).toHaveText(/Give the account a name/)
+    await expect(mailError).toHaveText(/Enter the address/)
+    await expect(page.locator('#account-type-error')).not.toBeEmpty()
+    await expect(page.locator('#account-mail')).toHaveCSS('border-top-color', 'rgb(220, 38, 38)')
+
+    // Another rule, another message. It disappears while typing.
+    await page.locator('#account-mail').fill('sam')
+    await expect(mailError).toHaveText(/not complete/)
+    await page.locator('#account-mail').fill('sam@example.com')
+    await expect(mailError).toBeHidden()
+    await expect(page.locator('#account-mail')).not.toHaveAttribute('aria-invalid')
+
+    await form.getByRole('button', { name: 'Reset' }).click()
+    await expect(page.locator('#account-name-error')).toBeHidden()
+
+    await page.locator('#account-name').fill('Work')
+    await page.locator('#account-mail').fill('sam@example.com')
+    await page.locator('#account-type').selectOption('IMAP')
+    await add.click()
+    await expect(form.locator('output')).toHaveText('Account added')
+  })
+})
+
 test.describe('Windows & Panels', () => {
   test('splitter sidebar can be resized with its grip', async ({ page, browserName }) => {
     // The position of the resize grip differs per engine; the drag is only verified in Chromium
@@ -1029,6 +1125,116 @@ test.describe('Control States', () => {
   })
 })
 
+test.describe('Open & Save Files', () => {
+  // The dialogs of the operating system cannot be operated in a test. Real file
+  // handles from the private file system of the browser take their place.
+  const replacePickers = (page) => page.addInitScript(() => {
+    const file = async (name, options) =>
+      (await navigator.storage.getDirectory()).getFileHandle(name, options)
+    window.showOpenFilePicker = async () => [await file('notes.txt')]
+    window.showSaveFilePicker = async () => file('copy.txt', { create: true })
+  })
+  const writeFile = (page, name, text) => page.evaluate(async ([name, text]) => {
+    const root = await navigator.storage.getDirectory()
+    const stream = await (await root.getFileHandle(name, { create: true })).createWritable()
+    await stream.write(text)
+    await stream.close()
+  }, [name, text])
+  const readFile = (page, name) => page.evaluate(async (name) => {
+    const root = await navigator.storage.getDirectory()
+    return (await (await root.getFileHandle(name)).getFile()).text()
+  }, name)
+  const control = (page, name) => page.locator(`#text-editor [name="${name}"]`)
+
+  test('file input shows the content of a file', async ({ page }) => {
+    await page.goto('guides/files')
+    await page.locator('.file-viewer input').setInputFiles({ name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('Hello') })
+    await expect(page.locator('#viewer-text')).toHaveValue('Hello')
+  })
+
+  test('editor opens, saves in place and saves as', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'needs the File System Access API')
+    await replacePickers(page)
+    await page.goto('guides/files')
+    await writeFile(page, 'notes.txt', 'one\r\ntwo')
+    await control(page, 'open').click()
+    await expect(control(page, 'text')).toHaveValue('one\ntwo')
+    await expect(control(page, 'title')).toHaveText('notes.txt')
+
+    await control(page, 'text').fill('one\ntwo\nthree')
+    await expect(control(page, 'title')).toHaveText('• notes.txt')
+    await page.keyboard.press('Control+s')
+    await expect(control(page, 'status')).toHaveText('Saved notes.txt')
+    await expect(control(page, 'title')).toHaveText('notes.txt')
+    // The line ends of the file are kept
+    expect(await readFile(page, 'notes.txt')).toBe('one\r\ntwo\r\nthree')
+
+    await control(page, 'save-as').click()
+    await expect(control(page, 'title')).toHaveText('copy.txt')
+    expect(await readFile(page, 'copy.txt')).toBe('one\r\ntwo\r\nthree')
+  })
+
+  test('unsaved changes are only discarded after a question', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'needs the File System Access API')
+    await replacePickers(page)
+    await page.goto('guides/files')
+    await writeFile(page, 'notes.txt', 'from disk')
+    await control(page, 'text').fill('draft')
+    // The question can appear while click() is still waiting, so answer it in parallel
+    const openAnd = (answer) => Promise.all([
+      page.waitForEvent('dialog').then((dialog) => dialog[answer]()),
+      control(page, 'open').click(),
+    ])
+    await openAnd('dismiss')
+    await expect(control(page, 'text')).toHaveValue('draft')
+    await openAnd('accept')
+    await expect(control(page, 'text')).toHaveValue('from disk')
+  })
+
+  test('recent files survive a reload', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'needs the File System Access API')
+    await replacePickers(page)
+    await page.goto('guides/files')
+    await writeFile(page, 'notes.txt', 'remember me')
+    const recent = page.locator('.recent-files ul button')
+    await control(page, 'open').click()
+    await expect(recent).toHaveText(['notes.txt'])
+    // The second command is clicked while the first one is still running, and must not get lost
+    await page.locator('#text-editor').evaluate((form) => {
+      form.elements.open.click()
+      form.elements['save-as'].click()
+    })
+    // Newest first, and no file twice
+    await expect(recent).toHaveText(['copy.txt', 'notes.txt'])
+
+    await page.reload()
+    await recent.filter({ hasText: 'notes.txt' }).click()
+    await expect(control(page, 'text')).toHaveValue('remember me')
+    await page.locator('#recent-clear').click()
+    await expect(recent).toHaveCount(0)
+    await expect(page.locator('.recent-files__empty')).toBeVisible()
+  })
+
+  test('without the pickers, the editor uses a file input and a download', async ({ page }) => {
+    await page.addInitScript(() => {
+      delete window.showOpenFilePicker
+      delete window.showSaveFilePicker
+    })
+    await page.goto('guides/files')
+    await expect(control(page, 'save')).toHaveText('Download')
+    await expect(control(page, 'save-as')).toBeHidden()
+    const chooser = page.waitForEvent('filechooser')
+    await control(page, 'open').click()
+    await (await chooser).setFiles({ name: 'list.txt', mimeType: 'text/plain', buffer: Buffer.from('milk') })
+    await expect(control(page, 'text')).toHaveValue('milk')
+    await control(page, 'text').fill('milk and eggs')
+    const download = page.waitForEvent('download')
+    await control(page, 'save').click()
+    expect((await download).suggestedFilename()).toBe('list.txt')
+    await expect(control(page, 'title')).toHaveText('list.txt')
+  })
+})
+
 test.describe('Tab Focus', () => {
   // Presses the keys one after the other and checks the focused element after each one
   const walk = async (page, scope, steps) => {
@@ -1128,5 +1334,50 @@ test.describe('Tab Focus', () => {
       await page.keyboard.press('ArrowRight')
       await expect(bar.locator('[popovertarget="focus-menu-view"]').first()).toBeFocused()
     }
+  })
+})
+
+test.describe('Showcase', () => {
+  test('item wheel keeps its value', async ({ page }) => {
+    await page.goto('showcase/item-wheel')
+    const select = page.locator('select.item-wheel')
+    await select.selectOption('map')
+    await expect(select).toHaveValue('map')
+  })
+
+  // Browsers without the needed features show a normal select
+  const showsWheel = (page) => page.evaluate(() =>
+    CSS.supports('(appearance: base-select) and (rotate: calc(1deg * sibling-index()))'))
+
+  test('item wheel opens around its button', async ({ page }) => {
+    // Without the animation, the slices are in place at once
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    const firstOption = select.locator('option').first()
+    await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await select.boundingBox()
+    const center = { x: x + width / 2, y: y + height / 2 }
+
+    // The third of eight slices points to the right
+    await page.mouse.click(center.x, center.y)
+    await expect(firstOption).toBeVisible()
+    await page.mouse.click(center.x + 100, center.y)
+    await expect(select).toHaveValue('storm')
+    await expect(firstOption).toBeHidden()
+  })
+
+  test('item wheel is used with the keyboard', async ({ page }) => {
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    const firstOption = select.locator('option').first()
+    await select.press('Space')
+    await expect(firstOption).toBeVisible()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('Enter')
+    await expect(select).toHaveValue('ice')
+    await expect(firstOption).toBeHidden()
   })
 })

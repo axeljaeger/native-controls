@@ -133,7 +133,7 @@ Some rules need code, for example because only the server knows which names are 
 <<< @/styles/states.css#button-states[CSS (button)]
 :::
 
-One rule of thumb covers it: **a script may decide whether a value is wrong, but never what wrong looks like.** All rules and your own error messages are covered in [Forms & Validation](https://axeljaeger.github.io/native-controls/components/forms).
+One rule of thumb covers it: **a script may decide whether a value is wrong, but never what wrong looks like.** All rules and your own error messages are covered in [Forms & Validation](../components/forms).
 
 ## Read-only or disabled?
 
@@ -178,9 +178,9 @@ Do not rely on color alone. Some users cannot tell the colors apart, and in the 
 | Default button or default choice | `:default` | [`:default` on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/:default) |
 | Still empty, placeholder visible | `:placeholder-shown` | [above](#see-the-states) |
 | Filled in by the browser | `:autofill` | [above](#filled-in-by-the-browser) |
-| Mandatory or not | `:required`, `:optional` | [Forms & Validation](https://axeljaeger.github.io/native-controls/components/forms) |
+| Mandatory or not | `:required`, `:optional` | [Forms & Validation](../components/forms) |
 | Correct or wrong | `:user-valid`, `:user-invalid`, `:valid`, `:invalid` | [above](#errors) |
-| Number inside or outside of `min` and `max` | `:in-range`, `:out-of-range` | [Forms & Validation](https://axeljaeger.github.io/native-controls/components/forms) |
+| Number inside or outside of `min` and `max` | `:in-range`, `:out-of-range` | [Forms & Validation](../components/forms) |
 | Opened: dialog, details, drop-down list | `:open` | [Dropdown & Combo Box](../components/dropdown) |
 | Opened: popover | `:popover-open` | [Dialogs & Overlays](../components/overlays) |
 | States of your own controls | `:state()` | [Custom Form Controls](../components/web-components) |

@@ -1,0 +1,144 @@
+/* MARK: Form layout
+*/
+/* #region form-layout */
+.form {
+  /* Lets the fields below react to the width of the form */
+  container-type: inline-size;
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 30rem);
+  margin: 1rem 0;
+
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Labels in the first column, fields in the second */
+.form__fields {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: .6rem 1rem;
+  align-items: baseline;
+
+  /* A check box has its label on the right, so it only uses the second column */
+  .form__check {
+    grid-column: 2;
+  }
+
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .4rem .5rem;
+    border: 1px solid light-dark(#8b929c, #6b7280);
+    border-radius: .4rem;
+    background: light-dark(white, #111827);
+    color: inherit;
+    font: inherit;
+  }
+
+  select {
+    appearance: auto;
+  }
+
+  input[type="checkbox"] {
+    appearance: auto;
+    accent-color: #3b82f6;
+  }
+
+  :is(input, select, textarea):focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 1px;
+  }
+}
+
+/* Mark required fields with a star, which screen readers skip */
+.form__fields label:has(+ :required)::after {
+  content: " *" / "";
+  color: light-dark(#b91c1c, #fca5a5);
+}
+
+/* The group box */
+fieldset.form__fields {
+  min-width: 0;
+  margin: 0;
+  padding: .5rem 1rem 1rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
+
+  legend {
+    padding: 0 .4rem;
+    font-weight: 600;
+  }
+}
+
+.form__buttons {
+  display: flex;
+  /* The default button comes first in the source, but is shown last */
+  flex-direction: row-reverse;
+  gap: .5rem;
+}
+
+/* Not enough room for two columns: put the labels above the fields */
+@container (width < 22rem) {
+  .form__fields {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .25rem;
+
+    .form__check {
+      grid-column: 1;
+    }
+  }
+}
+/* #endregion form-layout */
+
+/* MARK: Invalid fields
+*/
+/* #region user-invalid */
+.form--highlight .form__fields :user-invalid {
+  border-color: light-dark(#dc2626, #f87171);
+  background: light-dark(#fef2f2, #3b1518);
+}
+
+/* The hint sits below its field */
+.form__hint {
+  grid-column: -2;
+  margin-top: -.4rem;
+  color: light-dark(#4b5563, #9ca3af);
+}
+
+.form--highlight :user-invalid + .form__hint {
+  color: light-dark(#b91c1c, #fca5a5);
+
+  /* Not everybody can tell the colors apart */
+  &::before {
+    content: "⚠ " / "";
+  }
+}
+/* #endregion user-invalid */
+
+/* MARK: Inline errors
+*/
+/* #region inline-errors */
+.form .form__fields [aria-invalid="true"] {
+  border-color: light-dark(#dc2626, #f87171);
+  background: light-dark(#fef2f2, #3b1518);
+}
+
+.form__error {
+  grid-column: -2;
+  margin-top: -.4rem;
+  color: light-dark(#b91c1c, #fca5a5);
+
+  &::before {
+    content: "⚠ " / "";
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+/* #endregion inline-errors */
