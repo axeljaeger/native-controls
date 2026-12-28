@@ -1,12 +1,3 @@
-/* MARK: Accent color
-*/
-/* #region checkbox-accent */
-/* One line recolors the native checkbox, radio, range and progress */
-input.accent {
-  accent-color: #8b5cf6;
-}
-/* #endregion checkbox-accent */
-
 /* MARK: Animated check mark
 */
 /* #region checkbox-css-animated */

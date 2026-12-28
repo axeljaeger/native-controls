@@ -22,7 +22,7 @@ Controls that show a value on a scale: a progress bar for a running task, and a 
 
 ### Styling the progress bar
 
-With `appearance: none` the bar can be styled freely. The filled part is a pseudo-element, and here the engines differ: Chromium and Safari use `::-webkit-progress-bar` and `::-webkit-progress-value`, Firefox uses `::-moz-progress-bar`. The `:indeterminate` pseudo-class styles the bar without a value; here a block slides back and forth.
+To change only the color, [`accent-color`](../guides/accent-color) is enough. With `appearance: none` the bar can be styled freely. The filled part is a pseudo-element, and here the engines differ: Chromium and Safari use `::-webkit-progress-bar` and `::-webkit-progress-value`, Firefox uses `::-moz-progress-bar`. The `:indeterminate` pseudo-class styles the bar without a value; here a block slides back and forth.
 
 <!--@include: @/components/progress/progress-styled.md-->
 ::: code-group

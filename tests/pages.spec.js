@@ -25,6 +25,7 @@ const pages = [
   'components/canvas',
   'guides/states',
   'guides/dark-light',
+  'guides/accent-color',
   'guides/focus',
   'guides/drag-drop',
   'guides/files',

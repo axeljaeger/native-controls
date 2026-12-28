@@ -23,7 +23,7 @@ A slider lets the user pick a value on a scale by dragging or with the keyboard.
 
 ## Styling the slider
 
-The quickest change is `accent-color`, which recolors the native slider. For a completely own look, `appearance: none` removes the native drawing, and the track and thumb are styled through pseudo-elements, again per engine: `::-webkit-slider-runnable-track` and `::-webkit-slider-thumb`, or `::-moz-range-track` and `::-moz-range-thumb`. Firefox also colors the part left of the thumb with `::-moz-range-progress`. Chromium and Safari have no such part, so a one-line `oninput` passes the position to CSS as `--fill`.
+The quickest change is [`accent-color`](../guides/accent-color), which recolors the native slider. For a completely own look, `appearance: none` removes the native drawing, and the track and thumb are styled through pseudo-elements, again per engine: `::-webkit-slider-runnable-track` and `::-webkit-slider-thumb`, or `::-moz-range-track` and `::-moz-range-thumb`. Firefox also colors the part left of the thumb with `::-moz-range-progress`. Chromium and Safari have no such part, so a one-line `oninput` passes the position to CSS as `--fill`.
 
 <!--@include: @/components/slider/range-styled.md-->
 ::: code-group

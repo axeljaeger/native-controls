@@ -10,7 +10,7 @@ onMounted(async () => {
 
 # Checkbox
 
-On the web, a checkbox is `<input type="checkbox">`, ideally wrapped in a `<label>` so the text is clickable too. Its look can be changed in several steps, from one CSS line to a designer's animation. In every step, the real checkbox stays in the page: it keeps keyboard handling, focus, the checked state and form submission. Only its drawing changes.
+On the web, a checkbox is `<input type="checkbox">`, ideally wrapped in a `<label>` so the text is clickable too. Its look can be changed in several steps, from one CSS line, the [accent color](../guides/accent-color), to a designer's animation. In every step, the real checkbox stays in the page: it keeps keyboard handling, focus, the checked state and form submission. Only its drawing changes.
 
 ## Check box with label
 
@@ -31,18 +31,6 @@ Several check boxes in a `<fieldset>` let the user choose any number of options,
 ::: code-group
 <<< @/components/checkbox/checkbox-group.md{html}[HTML]
 <<< @/styles/radio.css#radio-group[CSS (radio group)]
-:::
-
-## Accent color
-
-`accent-color` recolors the native checkbox without redrawing it. The browser still picks a check mark color with enough contrast.
-
-<Baseline id="accent-color" />
-
-<!--@include: @/components/checkbox/checkbox-accent.md-->
-::: code-group
-<<< @/components/checkbox/checkbox-accent.md{html}[HTML]
-<<< @/styles/checkbox.css#checkbox-accent[CSS]
 :::
 
 ## Animated check mark
@@ -87,6 +75,7 @@ The animation used here (`checkmark.lottie.json`, 0.5 s) is made for this page: 
 
 ## Related topics
 
+- [Accent Color](../guides/accent-color): recolor the native checkbox and all other controls with one line
 - [Switch](./switch): an on/off switch, which is a checkbox in disguise
 - [Toggle button](./buttons#toggle-button): a checkbox that looks like a tool button
 - [Radio Group](./radio): choose exactly one of several options
