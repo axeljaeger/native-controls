@@ -20,7 +20,7 @@ A drop-down list whose popup is not a list at all: it opens as a wheel around th
 - Every option fills the whole wheel. `clip-path: shape(…)` cuts it to a slice, and only the visible slice reacts to the mouse.
 - `sibling-index()` and `sibling-count()` turn each slice to its place. Add or remove an option, and the wheel divides itself again.
 - A box shadow would follow the square popup. `filter: drop-shadow(…)` follows the visible slices.
-- `@starting-style` lets the wheel spin open. For the way back, `transition-behavior: allow-discrete` keeps the closed popup visible until it has spun out. Users who prefer reduced motion see it without the animations.
+- `@starting-style` lets the wheel spin open. For the way back, `transition-behavior: allow-discrete` keeps the closed popup visible until it has spun out. Safari removes a closed popup at once [^exit-animation], so there a copy of the wheel without its items, drawn with `::after`, spins out instead. Users who prefer reduced motion see it without the animations.
 
 ## What stays native
 
@@ -34,6 +34,7 @@ Others have built round popups in their own ways, all worth a look: a "Rounded s
 
 ## References
 
+[^exit-animation]: WebKit Bugzilla: [Customizable select issues](https://bugs.webkit.org/show_bug.cgi?id=308811)
 [^selectlist]: Microsoft Edge: [`<selectlist>` demos](https://microsoftedge.github.io/Demos/selectlist)
 [^abusing-selects]: CSS-Tricks: [Abusing Customizable Selects](https://css-tricks.com/abusing-customizable-selects/)
 [^radial-menu]: CSS Script: [Pure CSS Radial Menu with Native Select Element](https://www.cssscript.com/radial-menu-native-select/)

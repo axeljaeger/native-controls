@@ -1399,19 +1399,27 @@ test.describe('Showcase', () => {
     expect(open.equals(closed)).toBe(true)
   })
 
-  test('item wheel stays visible while it closes', async ({ page }) => {
+  test('item wheel is animated while it closes', async ({ page }) => {
     await page.goto('showcase/item-wheel')
     test.skip(!await showsWheel(page), 'shows a normal select')
     // Slow enough to look at the wheel on its way out
-    await page.addStyleTag({ content: '.item-wheel::picker(select) { transition-duration: 2s !important }' })
+    await page.addStyleTag({ content: `
+      .item-wheel::picker(select), .item-wheel::after { transition-duration: 3s !important }
+    ` })
     const select = page.locator('select.item-wheel')
-    const firstOption = select.locator('option').first()
-    await select.press('Space')
-    await expect(firstOption).toBeVisible()
+    await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await select.boundingBox()
+    // Left of the button and its glow, on the wheel
+    const clip = { x: x - 90, y: y + height / 2 - 20, width: 40, height: 40 }
+    const look = () => page.screenshot({ clip })
+
+    const closed = await look()
+    await page.mouse.click(x + width / 2, y + height / 2)
+    await page.waitForTimeout(3200)
     await page.keyboard.press('Escape')
     await expect.poll(() => select.evaluate((el) => el.matches(':open'))).toBe(false)
-    expect(await firstOption.isVisible()).toBe(true)
-    await expect(firstOption).toBeHidden()
+    expect((await look()).equals(closed)).toBe(false)
+    await expect.poll(async () => (await look()).equals(closed)).toBe(true)
   })
 
   test('retro toolbar formats the page and New resets it', async ({ page }) => {

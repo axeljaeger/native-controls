@@ -181,8 +181,41 @@
     }
   }
 
+  /* Safari has no overlay property and removes a closed popup at once.
+     There, a copy of the wheel without its items sits behind the popup and
+     plays the way out. */
+  @supports not (overlay: auto) {
+    .item-wheel {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: calc(50% - 9rem);
+        z-index: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, #1e293b 40%, #475569);
+        /* The hole in the middle and the gaps between eight slices */
+        mask:
+          radial-gradient(closest-side, transparent 42%, black 42.5%),
+          repeating-conic-gradient(from -21.5deg, black 0 43deg, transparent 43deg 45deg);
+        mask-composite: intersect;
+        pointer-events: none;
+        transition: .3s ease-out;
+        transition-property: scale, rotate, opacity;
+      }
+
+      &:not(:open)::after {
+        scale: .4;
+        rotate: -120deg;
+        opacity: 0;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .game-scene,
+    .item-wheel::after,
     .item-wheel::picker(select),
     .item-wheel option {
       transition: none;

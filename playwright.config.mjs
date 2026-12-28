@@ -3,7 +3,6 @@ import { defineConfig, devices } from '@playwright/test'
 // Runs the examples of the built site in Chromium, Firefox and WebKit (Safari).
 export default defineConfig({
   testDir: 'tests',
-  testMatch: /zz-diagnose/, // Temporary, together with zz-diagnose.spec.js
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
