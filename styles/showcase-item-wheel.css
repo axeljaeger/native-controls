@@ -187,6 +187,8 @@
   @supports not (overlay: auto) {
     .item-wheel {
       position: relative;
+      /* Safari clips the content of a select to its box */
+      overflow: visible;
 
       &::after {
         content: "";
