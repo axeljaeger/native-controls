@@ -1,6 +1,8 @@
+import { h } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Baseline from './Baseline.vue'
+import HomeSlideshow from './HomeSlideshow.vue'
 import './custom.css'
 import '../../styles/buttons.css'
 import '../../styles/radio.css'
@@ -39,6 +41,9 @@ import '../../styles/showcase-inspector.css'
 
 export default {
   ...DefaultTheme,
+  Layout: () => h(DefaultTheme.Layout, null, {
+    'home-hero-image': () => h(HomeSlideshow)
+  }),
   enhanceApp({ app }) {
     // <Baseline id="web-features-id" /> shows browser support of a feature
     app.component('Baseline', Baseline)

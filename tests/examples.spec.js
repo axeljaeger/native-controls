@@ -127,11 +127,53 @@ test.describe('Icons', () => {
 })
 
 test.describe('Home', () => {
-  test('teasers are live examples', async ({ page }) => {
+  test('tiles lead to components, guides and showcases', async ({ page }) => {
     await page.goto('')
-    const wifi = page.locator('.teaser label.switch', { hasText: 'Bluetooth' })
-    await wifi.click()
-    await expect(wifi.locator('input')).toBeChecked()
+    const tiles = page.locator('.VPFeatures a')
+    await expect(tiles.locator('.title')).toHaveText(['Components', 'Guides', 'Showcases'])
+    await tiles.filter({ hasText: 'Showcases' }).click()
+    await expect(page).toHaveURL(/\/showcase\//)
+  })
+
+  test('slideshow moves on by itself until it is paused', async ({ page }) => {
+    await page.clock.install()
+    await page.goto('')
+    const slideshow = page.getByRole('region', { name: 'Examples' })
+    const link = slideshow.getByRole('link')
+    await expect(link).toHaveText(/Squishy Buttons/)
+    await expect(slideshow.getByRole('button', { name: 'Pause slideshow' })).toBeVisible()
+    await page.clock.runFor(5000)
+    await expect(link).toHaveText(/Tree View/)
+    await slideshow.getByRole('button', { name: 'Pause slideshow' }).click()
+    await page.clock.runFor(20000)
+    await expect(link).toHaveText(/Tree View/)
+  })
+
+  test('slides are live examples, and using one stops the slideshow', async ({ page }) => {
+    await page.goto('')
+    const slideshow = page.getByRole('region', { name: 'Examples' })
+    await slideshow.getByRole('button', { name: 'Tree View' }).click()
+    await expect(slideshow.getByText('Play!')).toBeHidden()
+    await expect(slideshow.getByText('main.css')).toBeHidden()
+    await slideshow.getByRole('button', { name: 'Play slideshow' }).click()
+    await slideshow.getByText('styles').click()
+    await expect(slideshow.getByText('main.css')).toBeVisible()
+    await expect(slideshow.getByRole('button', { name: 'Play slideshow' })).toBeVisible()
+  })
+
+  test('slideshow does not start with reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.clock.install()
+    await page.goto('')
+    await page.clock.runFor(20000)
+    await expect(page.getByRole('region', { name: 'Examples' }).getByRole('link')).toHaveText(/Squishy Buttons/)
+  })
+
+  test('GitHub link is not hidden in a menu', async ({ page }) => {
+    await page.setViewportSize({ width: 1000, height: 800 })
+    await page.goto('')
+    await expect(page.locator('.VPNavBar').getByRole('link', { name: 'github' })).toBeVisible()
+    await expect(page.locator('.VPNavBarExtra')).toBeHidden()
   })
 })
 
