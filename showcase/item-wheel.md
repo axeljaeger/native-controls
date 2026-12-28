@@ -19,7 +19,8 @@ A drop-down list whose popup is not a list at all: it opens as a wheel around th
 - `position-area: center` places the popup over the button instead of below it, so the button becomes the hub of the wheel.
 - Every option fills the whole wheel. `clip-path: shape(…)` cuts it to a slice, and only the visible slice reacts to the mouse.
 - `sibling-index()` and `sibling-count()` turn each slice to its place. Add or remove an option, and the wheel divides itself again.
-- `@starting-style` lets the wheel spin open. Users who prefer reduced motion see it without the animation.
+- A box shadow would follow the square popup. `filter: drop-shadow(…)` follows the visible slices.
+- `@starting-style` lets the wheel spin open. For the way back, `transition-behavior: allow-discrete` keeps the closed popup visible until it has spun out. Users who prefer reduced motion see it without the animations.
 
 ## What stays native
 

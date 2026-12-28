@@ -1399,6 +1399,21 @@ test.describe('Showcase', () => {
     expect(open.equals(closed)).toBe(true)
   })
 
+  test('item wheel stays visible while it closes', async ({ page }) => {
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    // Slow enough to look at the wheel on its way out
+    await page.addStyleTag({ content: '.item-wheel::picker(select) { transition-duration: 2s !important }' })
+    const select = page.locator('select.item-wheel')
+    const firstOption = select.locator('option').first()
+    await select.press('Space')
+    await expect(firstOption).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect.poll(() => select.evaluate((el) => el.matches(':open'))).toBe(false)
+    expect(await firstOption.isVisible()).toBe(true)
+    await expect(firstOption).toBeHidden()
+  })
+
   test('retro toolbar formats the page and New resets it', async ({ page }) => {
     await page.goto('showcase/retro-toolbar')
     const toolbar = page.locator('.retro-window')
