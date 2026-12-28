@@ -1381,6 +1381,24 @@ test.describe('Showcase', () => {
     await expect(firstOption).toBeHidden()
   })
 
+  test('item wheel has no square shadow', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await select.boundingBox()
+
+    // The popup is a square of 288 pixels. Its lower right corner is outside
+    // of the wheel, so it has to look the same with the wheel open.
+    const clip = { x: x + width / 2 + 134, y: y + height / 2 + 134, width: 20, height: 20 }
+    const closed = await page.screenshot({ clip })
+    await select.click()
+    await expect(select.locator('option').first()).toBeVisible()
+    const open = await page.screenshot({ clip })
+    expect(open.equals(closed)).toBe(true)
+  })
+
   test('retro toolbar formats the page and New resets it', async ({ page }) => {
     await page.goto('showcase/retro-toolbar')
     const toolbar = page.locator('.retro-window')
