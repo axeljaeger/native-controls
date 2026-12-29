@@ -85,6 +85,21 @@ The animation used here (`checkmark.lottie.json`, 0.5 s) is made for this page: 
 > [!NOTE]
 > Lottie needs a JavaScript library ([lottie-web](https://github.com/airbnb/lottie-web), about 150 KB for the SVG-only build), so it is a trade-off. For simple transitions, the CSS versions above are lighter. Use Lottie when the animation is designed elsewhere and should be played back exactly.
 
+## Soon: style the check mark directly
+
+The examples above hide the native checkbox or add an animation library, because CSS cannot reach the check mark itself. A [W3C draft](https://www.w3.org/TR/css-forms-1/#checkmark) wants to change that: `appearance: base` gives the checkbox a simple look that is the same in every browser, and the `::checkmark` pseudo-element is its check mark. No extra markup is needed:
+
+<!--@include: @/components/checkbox/checkbox-checkmark.md-->
+::: code-group
+<<< @/components/checkbox/checkbox-checkmark.md{html}[HTML]
+<<< @/styles/checkbox.css#checkbox-checkmark[CSS]
+:::
+
+The draft also gives radio buttons a `::checkmark`. For the options of a [customizable select](./dropdown#customizable-select), it already works today.
+
+> [!NOTE]
+> As of December 2026, no browser supports this for checkboxes by default, and details of the draft can still change. Chrome has a [preview](https://chromestatus.com/feature/5104958101913600) behind “Experimental Web Platform features” on the page `chrome://flags`. Without support, the example is a normal native checkbox.
+
 ## Related topics
 
 - [Switch](./switch): an on/off switch, which is a checkbox in disguise
