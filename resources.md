@@ -1,33 +1,21 @@
 # Resources
 
-Where to look things up, and articles that inspired examples on this site.
+A short list of sources that go beyond the usual documentation. Many guides also end with further reading on their own topic.
 
-## Reference
+## Best practices
 
-- [MDN Web Docs](https://developer.mozilla.org/): the reference for HTML elements, CSS properties and web APIs, including browser compatibility tables.
-- [HTML Living Standard](https://html.spec.whatwg.org/multipage/): the specification of HTML itself, for the exact behavior of an element.
-- [WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/): keyboard and screen reader behavior for widgets such as menus, tabs, sliders and dialogs.
-- [W3Schools How To](https://www.w3schools.com/howto/default.asp): short recipes for common UI elements, many of them built with plain HTML and CSS.
+- [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance): over 200 short guides by the Chrome team on solving UI tasks with current platform features, including fallbacks for older browsers. They are written as skills for AI coding agents, but the [guide catalog](https://developer.chrome.com/docs/modern-web-guidance/guides) is just as useful to read yourself.
+- [WAI-ARIA Authoring Practices Guide (APG)](https://www.w3.org/WAI/ARIA/apg/): the keyboard and screen reader behavior users expect from menus, tabs, sliders, dialogs and other widgets.
 
-## Browser support
+## Browser support and new features
 
-- [Baseline](https://web.dev/baseline): which web platform features work in all major browsers. The badges on this site use its data.
-- [webstatus.dev](https://webstatus.dev/): Baseline status and browser versions per feature, searchable.
-- [Can I use](https://caniuse.com/): support tables, including older browser versions and known issues.
+- [webstatus.dev](https://webstatus.dev/): Baseline status and browser versions per feature, searchable. The badges on this site link to it.
+- [Open UI](https://open-ui.org/): the W3C community group behind customizable select, popover, invoker commands and other native controls. Its explainers show what is coming next.
 
-## What is coming
+## Articles for individual controls
 
-- [Open UI](https://open-ui.org/): the W3C community group behind customizable select, popover, invoker commands and other native controls.
-- [Chrome for Developers blog](https://developer.chrome.com/blog), [WebKit blog](https://webkit.org/blog/) and [Mozilla Hacks](https://hacks.mozilla.org/): announcements of new platform features.
-
-## Articles and talks
-
-Background for individual chapters:
-
-- [Dropdowns and selects](https://www.youtube.com/watch?v=op4YGYoD36o) (video), see [Dropdown & Combo Box](./components/dropdown)
-- [HTML selects are actually styleable now](https://salehmubashar.com/blog/html-selects-are-actually-styleable-now), see [Dropdown & Combo Box](./components/dropdown)
-- [Animating details and accordions](https://youtu.be/44FTAS-qT8Q?t=290) (video), see [Collapsible & Accordion](./components/collapsible)
-- [CSS Popover API: the fast track to tooltips](https://javascript.plainenglish.io/css-popover-api-the-fast-track-to-beautiful-functional-tooltips-e66cda8b66de), see [Dialogs & Overlays](./components/overlays)
-- [Lit](https://lit.dev/): a small library for writing web components with less code, see [Custom Controls](./components/custom-controls#less-boilerplate-with-lit)
-- [Web components can now be native form elements](https://www.dannymoerkerke.com/blog/web-components-can-now-be-native-form-elements/), see [Custom Form Controls](./components/web-components)
-- [Free checkbox animations on LottieFiles](https://lottiefiles.com/free-animations/checkbox), see [Checkbox](./components/checkbox)
+- [Customizable select elements](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Customizable_select) (MDN) and [Rediscover the HTML select element](https://developer.apple.com/videos/play/wwdc2026/315/) (WWDC26 video), see [Dropdown & Combo Box](./components/dropdown)
+- [More options for styling `<details>`](https://developer.chrome.com/blog/styling-details) (Chrome for Developers), see [Collapsible & Accordion](./components/collapsible)
+- [Using interest invokers](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers) (MDN): tool tips and hover cards without JavaScript, see [Dialogs & Overlays](./components/overlays#tool-tip)
+- [Web components can now be native form elements](https://www.dannymoerkerke.com/blog/web-components-can-now-be-native-form-elements/) (Danny Moerkerke), see [Custom Form Controls](./components/web-components)
+- [Free checkbox animations on LottieFiles](https://lottiefiles.com/free-animations/checkbox), see [Checkbox](./components/checkbox#lottie-animation)
