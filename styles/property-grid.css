@@ -57,6 +57,11 @@
     font: inherit;
   }
 
+  :is(input, select):focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: -2px;
+  }
+
   input[type="checkbox"] {
     justify-self: start;
     margin: .3rem .5rem;
@@ -69,3 +74,28 @@
   }
 }
 /* #endregion property-grid */
+
+/* MARK: Calculating fields
+   Invalid formulas and the row below the groups */
+/* #region calc-input */
+.property-grid input:user-invalid {
+  background: light-dark(#fef2f2, #3b1518);
+  color: light-dark(#b91c1c, #fca5a5);
+  /* Not everybody can tell the colors apart */
+  text-decoration: underline wavy;
+}
+
+.property-grid__footer {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: .75rem;
+  align-items: center;
+  padding: .6rem;
+  border-top: 1px solid light-dark(#e5e7eb, #374151);
+
+  output {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+/* #endregion calc-input */

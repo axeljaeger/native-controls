@@ -248,6 +248,72 @@ test.describe('Lists, Tables & Trees', () => {
     const width = await grid.locator('#prop-width').boundingBox()
     expect(Math.abs(text.x - width.x)).toBeLessThan(1)
   })
+
+  test('calculating field swaps formula and result', async ({ page }) => {
+    await page.goto('components/property-grid')
+    const width = page.locator('#part-width')
+    await expect(width).toHaveValue('70.8 mm')
+    await expect(page.locator('#part-height')).toHaveValue('33.333 mm')
+    await width.click()
+    await expect(width).toHaveValue('2 * (10mm + 1in)')
+    await width.fill('1ft - 4,8')
+    await width.blur()
+    await expect(width).toHaveValue('300 mm')
+    await expect(width).toHaveAttribute('title', '1ft - 4,8')
+    // Enter shows the result without leaving the field
+    await width.fill('(1 + 2) * 1cm')
+    await width.press('Enter')
+    await expect(width).toHaveValue('30 mm')
+    await expect(width).toBeFocused()
+    // Tab selects the whole formula, so typing replaces it
+    await width.press('Tab')
+    await expect(page.locator('#part-height')).toHaveValue('100 / 3')
+    await page.keyboard.type('4 * 5')
+    await expect(page.locator('#part-height')).toHaveValue('4 * 5')
+  })
+
+  test('calculating field submits the result while editing and can be reset', async ({ page }) => {
+    await page.goto('components/property-grid')
+    const form = page.locator('#part-form')
+    await expect(page.locator('#part-width')).toHaveValue('70.8 mm')
+    await page.locator('#part-width').fill('2 * 5cm')
+    await form.evaluate((el) => el.requestSubmit())
+    await expect(page.locator('#part-width')).toHaveValue('2 * 5cm')
+    await expect(form.locator('output')).toHaveText('{"width":"100 mm","height":"33.333 mm","depth":"12 mm"}')
+    await form.evaluate((el) => el.reset())
+    await expect(page.locator('#part-width')).toHaveValue('70.8 mm')
+  })
+
+  test('calculating field rejects what is not a length', async ({ page }) => {
+    await page.goto('components/property-grid')
+    const width = page.locator('#part-width')
+    const output = page.locator('#part-form output')
+    await expect(width).toHaveValue('70.8 mm')
+    const message = async (formula) => {
+      await width.fill(formula)
+      return width.evaluate((el) => el.validationMessage)
+    }
+    expect(await message('2 * (10mm')).toBe('A closing parenthesis is missing.')
+    expect(await message('2 +')).toBe('The formula is not complete.')
+    expect(await message('1.234,5')).toContain('not expected')
+    expect(await message('5 constructor')).toContain('is not a unit')
+    expect(await message('10mm * 10mm')).toBe('The result is not a length.')
+    expect(await message('5 / 10mm')).toBe('The result is not a length.')
+    expect(await message('10mm * 10mm + 5')).toBe('Only lengths can be added to lengths.')
+    expect(await message('5 / (2 - 2)')).toBe('Cannot divide by zero.')
+    expect(await message('5 - 10')).toBe('The smallest value is 1 mm.')
+    expect(await message('')).not.toBe('')
+    expect(await message('-(2 - 3) * 20mm / 4mm')).toBe('')
+
+    // A broken formula stays in the field, is highlighted and blocks the form
+    await width.fill('')
+    await width.pressSequentially('2 * (10mm')
+    await width.blur()
+    await expect(width).toHaveValue('2 * (10mm')
+    expect(await width.evaluate((el) => el.matches(':user-invalid'))).toBe(true)
+    await page.getByRole('button', { name: 'Apply' }).click()
+    await expect(output).toHaveText('–')
+  })
 })
 
 test.describe('Checkbox', () => {
