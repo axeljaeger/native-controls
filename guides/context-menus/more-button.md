@@ -1,17 +1,17 @@
-<div id="file-list" class="file-list">
-  <div class="file-list__row">
+<ul id="file-list" class="action-list">
+  <li>
     <span>Report.pdf</span>
-    <button class="file-list__more" popovertarget="file-actions" aria-label="Actions for Report.pdf">⋮</button>
-  </div>
-  <div class="file-list__row">
+    <button class="action-list__more" popovertarget="file-actions" aria-label="Actions for Report.pdf">⋮</button>
+  </li>
+  <li>
     <span>Photo.jpg</span>
-    <button class="file-list__more" popovertarget="file-actions" aria-label="Actions for Photo.jpg">⋮</button>
-  </div>
-  <div class="file-list__row">
+    <button class="action-list__more" popovertarget="file-actions" aria-label="Actions for Photo.jpg">⋮</button>
+  </li>
+  <li>
     <span>Notes.txt</span>
-    <button class="file-list__more" popovertarget="file-actions" aria-label="Actions for Notes.txt">⋮</button>
-  </div>
-</div>
+    <button class="action-list__more" popovertarget="file-actions" aria-label="Actions for Notes.txt">⋮</button>
+  </li>
+</ul>
 
 <!-- One menu for all rows -->
 <div id="file-actions" class="menu-popup" popover focusgroup="menu" aria-label="File actions">

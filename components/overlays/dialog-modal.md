@@ -6,12 +6,12 @@
   <form method="dialog">
     <h3>Save changes?</h3>
     <p>Your changes will be lost if you don't save them.</p>
-    <div class="dialog__buttons">
+    <footer>
       <!-- First button in the source = default button (Enter). CSS reverses the visual order. -->
       <button value="save" class="fancy-button" autofocus>Save</button>
       <button value="cancel" class="fancy-button secondary">Cancel</button>
       <button value="discard" class="fancy-button danger">Don't save</button>
-    </div>
+    </footer>
   </form>
 </dialog>
 

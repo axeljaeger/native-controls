@@ -47,7 +47,7 @@ rating-input:state(empty)::part(star) {
   }
 }
 
-.rating-form__buttons {
+.rating-form footer {
   display: flex;
   gap: .5rem;
 }

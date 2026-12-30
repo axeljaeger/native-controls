@@ -15,12 +15,22 @@
   }
 }
 
-/* Labels in the first column, fields in the second */
+/* A group box with labels in the first column, fields in the second */
 .form__fields {
+  min-width: 0;
+  margin: 0;
+  padding: .5rem 1rem 1rem;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: .5rem;
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
   gap: .6rem 1rem;
   align-items: baseline;
+
+  legend {
+    padding: 0 .4rem;
+    font-weight: 600;
+  }
 
   /* A check box has its label on the right, so it only uses the second column */
   .form__check {
@@ -61,21 +71,7 @@
   color: light-dark(#b91c1c, #fca5a5);
 }
 
-/* The group box */
-fieldset.form__fields {
-  min-width: 0;
-  margin: 0;
-  padding: .5rem 1rem 1rem;
-  border: 1px solid light-dark(#d1d5db, #4b5563);
-  border-radius: .5rem;
-
-  legend {
-    padding: 0 .4rem;
-    font-weight: 600;
-  }
-}
-
-.form__buttons {
+.form footer {
   display: flex;
   /* The default button comes first in the source, but is shown last */
   flex-direction: row-reverse;

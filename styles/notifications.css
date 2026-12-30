@@ -112,6 +112,8 @@
 /* #region file-list */
 ul.file-list {
   max-width: 24rem;
+  border: 1px solid light-dark(#ccc, #4b5563);
+  border-radius: .5rem;
   min-height: 8rem;
   margin: 1rem 0;
   padding: 0;

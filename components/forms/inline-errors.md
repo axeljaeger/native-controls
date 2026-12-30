@@ -1,6 +1,7 @@
 <form id="account-form" class="form"
       onsubmit="event.preventDefault(); this.querySelector('output').value = 'Account added'">
-  <div class="form__fields">
+  <fieldset class="form__fields">
+    <legend>Mail account</legend>
     <label for="account-name">Account name</label>
     <input id="account-name" name="name" required autocomplete="off"
            data-value-missing="Give the account a name so you can find it again."
@@ -19,10 +20,10 @@
       <option>POP3</option>
     </select>
     <small id="account-type-error" class="form__error"></small>
-  </div>
-  <div class="form__buttons">
+  </fieldset>
+  <footer>
     <button class="fancy-button">Add account</button>
     <button type="reset" class="fancy-button secondary">Reset</button>
-  </div>
+  </footer>
   <p>Result: <output>–</output></p>
 </form>

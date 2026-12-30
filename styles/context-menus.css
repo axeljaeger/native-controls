@@ -69,15 +69,19 @@
 /* #endregion submenu */
 
 /* MARK: File list */
-/* #region file-list */
-.file-list {
+/* #region action-list */
+ul.action-list {
   max-width: 24rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
   border: 1px solid light-dark(#ccc, #4b5563);
   border-radius: .5rem;
 }
 
-.file-list__row {
+ul.action-list > li {
   display: flex;
+  margin: 0;
   align-items: center;
   justify-content: space-between;
   padding: .25rem .25rem .25rem .75rem;
@@ -87,7 +91,7 @@
   }
 }
 
-.file-list__more {
+.action-list__more {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: .3rem;
@@ -103,7 +107,7 @@
     outline-offset: -2px;
   }
 }
-/* #endregion file-list */
+/* #endregion action-list */
 
 /* MARK: Menu bar */
 /* #region menubar */

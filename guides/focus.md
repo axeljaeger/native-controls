@@ -123,7 +123,7 @@ Try it with the keyboard:
 - <kbd>Tab</kbd> goes Undo, Bold, Insert link, and then out of the toolbar. The nested group splits the outer one into a part before and a part after it, and each part is a tab stop.
 - Inside the group, <kbd>→</kbd> moves from Bold to Underline and stops there.
 
-The inner element has `role="group"`, because it is a part of the toolbar and not a second toolbar. An explicit role always wins over the one from `focusgroup`.
+The inner element is a `<fieldset>`, because it is a part of the toolbar and not a second toolbar. A fieldset has the role `group`, and the native role wins over the one from `focusgroup`.
 
 ### Make the group reachable with the arrow keys
 

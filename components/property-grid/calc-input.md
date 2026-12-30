@@ -13,8 +13,8 @@
     <input id="part-depth" name="depth" value="12 mm" data-unit="mm" data-min="1"
            required autocomplete="off" autocapitalize="off" spellcheck="false">
   </details>
-  <div class="property-grid__footer">
+  <footer>
     <button class="fancy-button">Apply</button>
     <output>–</output>
-  </div>
+  </footer>
 </form>

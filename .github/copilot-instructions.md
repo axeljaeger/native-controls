@@ -86,7 +86,9 @@ Bare elements:
 	•	The goal for the HTML of every example is bare native elements with as few `<div>` and `<span>` as possible, ideally one class on the element itself.
 	•	No element only for an icon: put its name in `data-icon` and draw it with `::before { content: attr(data-icon) / ""; font: 1.5rem/1 "Material Icons"; }`. Exception: inside an `<option>`, because `<selectedcontent>` copies only the content.
 	•	A toggle button is a bare `<input type="checkbox">` or `<input type="radio">` with `appearance: none`, not a label around a hidden input and an icon.
-	•	Use a semantic element for groups where one exists, e.g. `<fieldset>` for a group of controls.
+	•	Use a semantic element for groups where one exists, e.g. `<fieldset>` for a group of controls (also instead of `<div role="group">`), `<footer>` for the button row of a form or dialog, `<ul>` for rows.
+	•	No wrapper around the content of `<details>`: style `::details-content`.
+	•	A `<div>` is fine where no semantic element exists: toolbars, popovers and pure layout containers.
 
 Rules that keep the live render and the shown code identical:
 	•	Never write example HTML twice (inline HTML plus a fenced ```html block). Always include the snippet file and show the same file in the code-group.
@@ -193,7 +195,7 @@ Uses the Popover API (no position: absolute). The caret button opens a popover t
 HTML components/buttons/button-split-popover.md
 
 <!-- Example: Split button with popover menu (native Popover API) -->
-<div class="split-btn" role="group">
+<fieldset class="split-btn" aria-label="Run">
   <button class="btn">Run</button>
 
   <!-- The toggle is the anchor for positioning -->
@@ -212,7 +214,7 @@ HTML components/buttons/button-split-popover.md
     <li role="none"><button type="button" role="menuitem" class="menu__item">Run fast</button></li>
     <li role="none"><button type="button" role="menuitem" class="menu__item">Run safe</button></li>
   </ul>
-</div>
+</fieldset>
 
 <script>
   // Progressive enhancement: keep aria-expanded in sync & basic keyboard handling.
@@ -243,6 +245,9 @@ CSS region in styles/buttons.css
 /* #region button-split-popover */
 
 .split-btn {
+  margin: 0;
+  padding: 0;
+  border: none;
   display: inline-grid;
   grid-template-columns: 1fr auto;
   vertical-align: middle;
