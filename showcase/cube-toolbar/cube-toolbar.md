@@ -7,11 +7,11 @@
   <input type="checkbox" class="cube" data-icon="format_italic" name="cube-italic" aria-label="Italic" title="Italic">
   <input type="checkbox" class="cube" data-icon="format_underlined" name="cube-underline" aria-label="Underline" title="Underline">
   <hr>
-  <div class="cube-axle" role="radiogroup" aria-label="Alignment">
+  <fieldset class="cube-axle" aria-label="Alignment">
     <input type="radio" class="cube" data-icon="format_align_left" name="cube-align" aria-label="Align left" title="Align left" checked>
     <input type="radio" class="cube" data-icon="format_align_center" name="cube-align" aria-label="Center" title="Center">
     <input type="radio" class="cube" data-icon="format_align_right" name="cube-align" aria-label="Align right" title="Align right">
-  </div>
+  </fieldset>
 </div>
 <label class="cube-light">
   Light from below

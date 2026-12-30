@@ -45,7 +45,7 @@ The brightness is their dot product, sin *a* · sin *l* + cos *a* · cos *l*. Th
 
 ## What stays native
 
-<kbd>Space</kbd> turns the cubes like the mouse does, and the arrow keys switch between the three alignments. Screen readers find ordinary buttons, check boxes and radio buttons, since the icons are hidden from them with an empty alternative text. With reduced motion turned on in the operating system, the cubes show their new side at once, and a pressed button only gets darker.
+<kbd>Space</kbd> turns the cubes like the mouse does, and the arrow keys switch between the three alignments. Screen readers find ordinary buttons, check boxes and radio buttons, grouped by a `<fieldset>`, since the icons are hidden from them with an empty alternative text. With reduced motion turned on in the operating system, the cubes show their new side at once, and a pressed button only gets darker.
 
 Where `focusgroup` is supported, the arrow keys also move through the rest of the toolbar.
 

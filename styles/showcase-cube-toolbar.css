@@ -73,6 +73,9 @@
    of the group. preserve-3d passes it on to the sides. */
 .cube-axle {
   display: flex;
+  margin: 0;
+  padding: 0;
+  border: none;
   perspective: calc(3 * var(--size));
 
   > .cube {
