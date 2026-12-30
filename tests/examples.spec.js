@@ -979,9 +979,13 @@ test.describe('Layouts', () => {
 
   test('welcome page is centered in the window', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 600 })
+    // Also while the icon font is missing and the icon is a plain word
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort())
     await page.goto('guides/layouts/demo/welcome')
     const top = await page.locator('.welcome h1').boundingBox()
     const bottom = await page.locator('.welcome__actions').boundingBox()
+    // The word stays in one line, or the icon would be higher than the window
+    expect(top.height).toBeLessThan(150)
     expect(Math.abs((top.y + bottom.y + bottom.height) / 2 - 300)).toBeLessThan(2)
   })
 

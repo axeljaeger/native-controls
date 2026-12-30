@@ -246,6 +246,7 @@ body {
     /* Cuts off the plain icon name until the font has loaded */
     width: 1em;
     overflow: hidden;
+    white-space: nowrap;
     margin: 0 auto .75rem;
     font: 4rem/1 "Material Icons";
     color: #3b82f6;

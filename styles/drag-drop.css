@@ -214,6 +214,10 @@ ul.desk__files {
   &::before {
     content: attr(data-icon) / "";
     font: 2.5rem/1 "Material Icons";
+    /* Until the font has loaded, the icon is a word. Keep it in one line. */
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
     color: light-dark(#2563eb, #93c5fd);
   }
 }

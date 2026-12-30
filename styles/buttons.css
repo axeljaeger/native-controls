@@ -193,6 +193,7 @@ ul[role="menu"][popover] {
   /* Until the font has loaded, the icon is a word like "settings". Cut it off. */
   width: 1em;
   overflow: hidden;
+  white-space: nowrap;
 }
 /* #endregion tool-button */
 
@@ -218,6 +219,7 @@ ul[role="menu"][popover] {
     /* Until the font has loaded, the icon is a word. Cut it off. */
     width: 1em;
     overflow: hidden;
+    white-space: nowrap;
   }
 
   &:hover {
