@@ -1,14 +1,8 @@
 /* MARK: Cube
-   The geometry: four square faces that turn around a horizontal axis */
+   The geometry: square faces that turn around a horizontal axis */
 /* #region cube */
-/* Only registered properties can be animated */
-@property --cube-on {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --cube-spin {
+/* The angle of a cube. Only registered properties can be animated. */
+@property --turn {
   syntax: "<angle>";
   inherits: true;
   initial-value: 0deg;
@@ -17,8 +11,6 @@
 /* The place of the cube. It never moves, so it is what the mouse hits. */
 .cube {
   --size: 3.25rem;
-  --turn: calc(90deg * var(--cube-on) + var(--cube-spin));
-  --ring: 0;
   position: relative;
   box-sizing: border-box;
   width: var(--size);
@@ -31,8 +23,8 @@
   perspective: calc(3 * var(--size));
   cursor: pointer;
   /* A turning cube comes closer and covers the edges of its neighbors.
-     The sine is 0 at every quarter turn, so this is 0 at rest and 2 in between. */
-  z-index: calc(2 * min(1, 1000 * sin(2 * var(--turn)) * sin(2 * var(--turn))) + var(--ring));
+     The sine is 0 at every quarter turn, so this is 0 at rest and 1 in between. */
+  z-index: min(1, 1000 * pow(sin(2 * var(--turn)), 2));
 
   /* The check box or radio button lies invisibly over the cube */
   input {
@@ -49,7 +41,7 @@
     outline: 3px solid light-dark(#1d4ed8, #93c5fd);
     outline-offset: 2px;
     /* Above the neighbors at rest, or they would cover the focus ring */
-    --ring: 1;
+    z-index: 1;
   }
 
   input:focus-visible {
@@ -65,7 +57,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  user-select: none;
   transform-style: preserve-3d;
   /* The axis is in the middle of the cube, so that the face in front
      lies exactly in the plane of the toolbar */
@@ -73,54 +64,49 @@
     translateZ(calc(var(--size) / -2))
     rotateX(calc(-1 * var(--turn)));
 
-  /* A face. --side is where it sits on the cube: 0deg is the front, 90deg the top. */
+  /* A face. --side is where it sits on the cube: front, top or back.
+     Sides that never turn to the front are left out. */
   > span {
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
-    overflow: hidden;
-    backface-visibility: hidden;
     transform: rotateX(var(--side)) translateZ(calc(var(--size) / 2));
   }
 
   > :nth-child(1) { --side: 0deg; }
   > :nth-child(2) { --side: 90deg; }
   > :nth-child(3) { --side: 180deg; }
-  > :nth-child(4) { --side: 270deg; }
 }
 /* #endregion cube */
 
 /* MARK: Cube states */
 /* #region cube-states */
-/* Checked: a quarter turn brings the top to the front */
-.cube:has(:checked) {
-  --cube-on: 1;
+/* A quarter turn brings the top to the front */
+.cube:has([type="checkbox"]:checked) {
+  --turn: 90deg;
 }
 
-/* A radio button leaves in the same direction in which it came. While
-   --cube-on runs back from 1 to 0, the angle runs on from 90deg to 180deg.
-   The back looks like the front, so the next turn can start at 0deg again. */
-.cube:has([type="radio"]:not(:checked)) {
-  --turn: calc(180deg - 90deg * var(--cube-on) + var(--cube-spin));
-}
+/* The radio buttons sit on one axle and turn together. Each cube has its
+   "on" side at a different angle, so only one of them shows it. */
+.cube-axle:has(:nth-child(2) > :checked) { --turn: 90deg; }
+.cube-axle:has(:nth-child(3) > :checked) { --turn: 180deg; }
 
-/* A button makes half a turn when it is released. While it is pressed, it
-   jumps to -180deg. Nobody sees that, because all its sides are the same.
-   On release it runs from there back to 0deg, always forwards. */
-button.cube:enabled:active {
-  --cube-spin: -180deg;
+/* A button rests after its quarter turn. Pressing it sets it back to the
+   start, which nobody sees, because both sides are the same. On release it turns. */
+button.cube {
+  --turn: 90deg;
+
+  &:enabled:active {
+    --turn: 0deg;
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .cube {
     /* One quick movement that slows down softly at the end */
-    transition: --cube-on .22s, --cube-spin .32s;
-    transition-timing-function: cubic-bezier(.3, .2, .2, 1);
-  }
-
-  button.cube:enabled:active {
-    transition: none;
+    transition: --turn .22s cubic-bezier(.3, .2, .2, 1);
   }
 }
 
@@ -174,6 +160,10 @@ button.cube:enabled:active {
   }
 }
 
+.cube-axle {
+  display: flex;
+}
+
 .cube-body > span {
   background: light-dark(white, #64748b);
   color: light-dark(#1e293b, white);
@@ -182,13 +172,15 @@ button.cube:enabled:active {
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2);
 }
 
-/* The top and the bottom of a check box or radio button mean "on" */
-.cube input[type="checkbox"] + .cube-body > :nth-child(even) {
+/* The "on" sides */
+.cube [type="checkbox"] + .cube-body > :nth-child(2) {
   background: #ffb020;
   color: #3b2200;
 }
 
-.cube input[type="radio"] + .cube-body > :nth-child(even) {
+.cube-axle > :nth-child(1) .cube-body > :nth-child(1),
+.cube-axle > :nth-child(2) .cube-body > :nth-child(2),
+.cube-axle > :nth-child(3) .cube-body > :nth-child(3) {
   background: #2dd4bf;
   color: #053b35;
 }
@@ -209,7 +201,10 @@ button.cube:enabled:active {
 @media (forced-colors: active) {
   .cube-body > span { border: 1px solid; }
   .cube-body > span::after { display: none; }
-  .cube input + .cube-body > :nth-child(even) {
+  .cube [type="checkbox"] + .cube-body > :nth-child(2),
+  .cube-axle > :nth-child(1) .cube-body > :nth-child(1),
+  .cube-axle > :nth-child(2) .cube-body > :nth-child(2),
+  .cube-axle > :nth-child(3) .cube-body > :nth-child(3) {
     background: SelectedItem;
     color: SelectedItemText;
     forced-color-adjust: none;
