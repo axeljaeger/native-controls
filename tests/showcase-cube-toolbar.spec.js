@@ -5,7 +5,6 @@ test.describe('Showcase: cube toolbar', () => {
   const cube = (control) => control.locator('xpath=ancestor-or-self::*[contains(@class, "cube")][1]')
   const angle = (control) =>
     cube(control).locator('.cube-body').evaluate((el) => {
-      // getComputedStyle includes perspective(), which does not change m22 and m23
       const m = new DOMMatrix(getComputedStyle(el).transform)
       return (Math.round(Math.atan2(-m.m23, m.m22) * 180 / Math.PI) + 360) % 360
     })

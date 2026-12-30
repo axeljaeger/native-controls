@@ -25,6 +25,8 @@
   border: none;
   border-radius: 0;
   background: #0b0e14;
+  /* The distance of the viewer: every cube is seen straight from the front */
+  perspective: calc(3 * var(--size));
   cursor: pointer;
 
   /* The check box or radio button lies invisibly over the cube */
@@ -62,7 +64,6 @@
   /* The axis is in the middle of the cube, so that the face in front
      lies exactly in the plane of the toolbar */
   transform:
-    perspective(calc(3 * var(--size)))
     translateZ(calc(var(--size) / -2))
     rotateX(calc(-1 * var(--turn)));
 
