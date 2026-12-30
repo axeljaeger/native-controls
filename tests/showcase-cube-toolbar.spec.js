@@ -73,7 +73,7 @@ test.describe('Showcase: cube toolbar', () => {
     // Both faces share an edge
     expect(Math.abs(top.bottom - front.top)).toBeLessThan(1)
     expect(top.height).toBeGreaterThan(10)
-    // The cube is still in its hole
+    // The cube has not left its place
     expect(top.top).toBeGreaterThan(button.y - button.height / 4)
     expect(front.bottom).toBeLessThan(button.y + button.height * 1.25)
 
