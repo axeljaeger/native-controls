@@ -70,7 +70,8 @@
     }
   }
 
-  &:active {
+  /* A gamepad cannot trigger :active, its script sets the class instead */
+  &:is(:active, .pressed) {
     z-index: 1;
 
     span {
@@ -129,6 +130,16 @@
     transition-property: scale, rotate, translate;
   }
 
+  /* The selected button wobbles too, so it is easy to find from the sofa */
+  .squishy:enabled:focus-visible span {
+    scale: 1.07 1.12;
+    rotate: -3deg;
+  }
+
+  .squishy:enabled:nth-child(even):focus-visible span {
+    rotate: 3deg;
+  }
+
   /* Not on touch screens, where :hover sticks after a tap */
   @media (hover: hover) {
     .squishy:enabled:hover span {
@@ -143,8 +154,8 @@
 
   /* Pressed: flat as a pancake. Going down is quick, the spring above
      brings it back after the release. */
-  .squishy:enabled:active span,
-  .squishy:enabled:nth-child(even):active span {
+  .squishy:enabled:is(:active, .pressed) span,
+  .squishy:enabled:nth-child(even):is(:active, .pressed) span {
     scale: 1.28 .5;
     rotate: 0deg;
     transition: .08s ease-out;
@@ -152,7 +163,7 @@
   }
 
   /* The impact makes all the others jump */
-  .party-stage:has(.squishy:active) .squishy:not(:active, :disabled) span {
+  .party-stage:has(.squishy:is(:active, .pressed)) .squishy:not(:active, .pressed, :disabled) span {
     scale: .94 1.1;
     translate: 0 -.35em;
   }
@@ -178,7 +189,7 @@
     pointer-events: none;
   }
 
-  .squishy:enabled:active::before {
+  .squishy:enabled:is(:active, .pressed)::before {
     opacity: 1;
     scale: .6 .1;
     transition: none;

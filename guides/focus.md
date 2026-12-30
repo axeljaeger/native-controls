@@ -164,6 +164,10 @@ A text field needs the arrow keys for its own cursor. `focusgroup` respects that
 <<< @/styles/buttons.css#tool-button[CSS (tool button)]
 :::
 
+## Arrow keys in two directions
+
+`focusgroup` follows the order of the HTML. It does not know what is above or below on the screen, so it cannot move the focus like the menu of a game console. No browser offers this to pages yet. [Squishy Buttons](../showcase/squishy-buttons#up-down-left-right) shows a small script for it, which also works with a gamepad.
+
 ## Browsers without `focusgroup`
 
 If the items are real buttons, nothing breaks: every button is its own tab stop, as it always was. The roles from `focusgroup` are missing as well, which is correct, since a `toolbar` or `menu` role promises arrow keys. So do not add `role="toolbar"` by hand unless a script provides the keys.
