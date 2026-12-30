@@ -16,15 +16,35 @@ test.describe('Showcase: cube toolbar', () => {
     await page.goto('showcase/cube-toolbar')
   })
 
-  test('a button tips while it is pressed and snaps back', async ({ page }) => {
+  // Stops all running turns after some milliseconds
+  const holdTurn = (page, time) => page.evaluate((time) => {
+    for (const animation of document.getAnimations()) {
+      animation.pause()
+      animation.currentTime = time
+    }
+  }, time)
+  // Longer transitions, so that a slow test machine does not miss them
+  const slowDown = (page) => page.addStyleTag({ content: '.cube { transition-duration: 60s !important }' })
+
+  test('nothing moves on hover, a released button makes half a turn', async ({ page }) => {
     const undo = page.getByRole('button', { name: 'Undo' })
-    expect(await angle(undo)).toBe(0)
     await undo.hover()
+    expect(await angle(undo)).toBe(0)
     await page.mouse.down()
-    await expect.poll(() => angle(undo)).toBe(40)
+    // Half a turn back, which looks the same
+    await expect.poll(() => angle(undo)).toBe(180)
     await page.mouse.up()
-    await page.mouse.move(0, 0)
     await expect.poll(() => angle(undo)).toBe(0)
+  })
+
+  test('a check box waits for the click and then turns in one go', async ({ page }) => {
+    const italic = page.getByRole('checkbox', { name: 'Italic' })
+    await italic.hover()
+    await page.mouse.down()
+    expect(await angle(italic)).toBe(0)
+    await page.mouse.up()
+    await expect(italic).toBeChecked()
+    await expect.poll(() => angle(italic)).toBe(90)
   })
 
   test('a check box makes a quarter turn and turns back', async ({ page }) => {
@@ -60,45 +80,45 @@ test.describe('Showcase: cube toolbar', () => {
   })
 
   // Measured, not compared by pixels: WebKit's screenshots flatten 3D transforms
-  test('a tilted cube shows its lit top above its dark front', async ({ page }) => {
-    const undo = page.getByRole('button', { name: 'Undo' })
-    await undo.hover()
-    await page.mouse.down()
-    await expect.poll(() => angle(undo)).toBe(40)
+  test('a turning cube shows its lit top above its dark front', async ({ page }) => {
+    const italic = page.getByRole('checkbox', { name: 'Italic' })
+    // An even speed, so that the angle follows from the time
+    await cube(italic).evaluate((el) => { el.style.transition = '--cube-on 1s linear' })
+    await italic.focus()
+    await page.keyboard.press('Space')
+    await holdTurn(page, 444)
+    expect(await angle(italic)).toBe(40)
 
-    const face = (index) => undo.locator('.cube-body > span').nth(index)
+    const face = (index) => cube(italic).locator('.cube-body > span').nth(index)
       .evaluate((el) => el.getBoundingClientRect().toJSON())
     const [front, top] = [await face(0), await face(1)]
-    const button = await undo.boundingBox()
+    const place = await cube(italic).boundingBox()
     // Both faces share an edge
     expect(Math.abs(top.bottom - front.top)).toBeLessThan(1)
     expect(top.height).toBeGreaterThan(10)
     // The cube has not left its place
-    expect(top.top).toBeGreaterThan(button.y - button.height / 4)
-    expect(front.bottom).toBeLessThan(button.y + button.height * 1.25)
+    expect(top.top).toBeGreaterThan(place.y - place.height / 4)
+    expect(front.bottom).toBeLessThan(place.y + place.height * 1.25)
 
-    expect(await shade(undo, 1)).toBeLessThan(0.05)
-    expect(await shade(undo, 0)).toBeGreaterThan(0.5)
-    await page.mouse.up()
+    expect(await shade(italic, 1)).toBeLessThan(0.05)
+    expect(await shade(italic, 0)).toBeGreaterThan(0.5)
   })
 
-  test('turning cubes are stacked above resting ones', async ({ page }) => {
+  test('two radio buttons turn in sync and above the resting ones', async ({ page }) => {
     const left = page.getByRole('radio', { name: 'Align left' })
     const center = page.getByRole('radio', { name: 'Center' })
     const right = page.getByRole('radio', { name: 'Align right' })
     const zIndex = (control) => cube(control).evaluate((el) => Number(getComputedStyle(el).zIndex))
 
-    // Hold the turn in the middle, where no pointer is on the cubes
-    await center.evaluate((el) => {
-      el.click()
-      getComputedStyle(el.parentElement).zIndex
-      for (const animation of document.getAnimations()) {
-        animation.pause()
-        animation.currentTime = 200
-      }
-    })
-    expect(await zIndex(left)).toBeGreaterThan(100)
-    expect(await zIndex(center)).toBeGreaterThan(100)
+    await slowDown(page)
+    await center.click()
+    await holdTurn(page, 15000)
+    const turned = await angle(center)
+    expect(turned).toBeGreaterThan(20)
+    expect(turned).toBeLessThan(80)
+    expect(await angle(left)).toBe(turned + 90)
+    expect(await zIndex(left)).toBe(2)
+    expect(await zIndex(center)).toBe(2)
     expect(await zIndex(right)).toBe(0)
 
     await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()))
