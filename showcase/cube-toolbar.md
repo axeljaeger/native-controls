@@ -25,6 +25,7 @@ Try it: press the cubes, then move the light and press them again. The toolbar i
 - **Every cube has its own `perspective`.** If the property were set on the whole toolbar, you would look at the outer cubes from the side.
 - **One number is animated.** `--cube-on` goes from 0 to 1, and the angle is calculated from it. `@property` tells the browser that it is a number, otherwise it would jump instead of running smoothly.
 - **The radio button cheats.** It has two "off" and two "on" sides. After half a turn it looks the same as at the start, so nobody notices when the angle jumps back.
+- **A turning cube is always on top.** It comes closer to the viewer and covers the edges of its neighbors. `z-index` is calculated from the same angle, so this works for mouse, keyboard and the radio button that turns away.
 - **The click area does not turn.** The `<button>` or `<input>` stays in place, and only the faces inside it move. No click gets lost while a cube is tilted.
 
 ## The light

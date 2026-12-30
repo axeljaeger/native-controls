@@ -17,6 +17,8 @@
 /* The place of the cube. It never moves, so it is what the mouse hits. */
 .cube {
   --size: 3.25rem;
+  --turn: calc(90deg * var(--cube-on) + var(--cube-push));
+  --ring: 0;
   position: relative;
   box-sizing: border-box;
   width: var(--size);
@@ -28,6 +30,9 @@
   /* The distance of the viewer: every cube is seen straight from the front */
   perspective: calc(3 * var(--size));
   cursor: pointer;
+  /* The further a cube is turned, the closer its edge comes to the viewer
+     and the higher it is stacked: 0 at rest, 1000 at 45deg. */
+  z-index: calc(1000 * sin(2 * var(--turn)) * sin(2 * var(--turn)) + var(--ring));
 
   /* The check box or radio button lies invisibly over the cube */
   input {
@@ -43,17 +48,12 @@
   &:has(:focus-visible) {
     outline: 3px solid light-dark(#1d4ed8, #93c5fd);
     outline-offset: 2px;
-    z-index: 2;
+    /* Above the neighbors at rest, or they would cover the focus ring */
+    --ring: 1;
   }
 
   input:focus-visible {
     outline: none;
-  }
-
-  /* A tilted cube comes closer and covers the edges of its neighbors */
-  &:hover,
-  &:active {
-    z-index: 1;
   }
 
   &:disabled {
@@ -62,7 +62,6 @@
 }
 
 .cube-body {
-  --turn: calc(90deg * var(--cube-on) + var(--cube-push));
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -102,7 +101,7 @@
 /* A radio button leaves in the same direction in which it came. While
    --cube-on runs back from 1 to 0, the angle runs on from 90deg to 180deg.
    The back looks like the front, so the next turn can start at 0deg again. */
-.cube:has([type="radio"]:not(:checked)) .cube-body {
+.cube:has([type="radio"]:not(:checked)) {
   --turn: calc(180deg - 90deg * var(--cube-on) + var(--cube-push));
 }
 
@@ -153,6 +152,8 @@
 /* MARK: Cube toolbar */
 /* #region cube-toolbar */
 .cube-toolbar {
+  /* Keeps the z-index of the cubes inside the toolbar */
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   /* No gap: the cubes stand side by side. Only a second row on small

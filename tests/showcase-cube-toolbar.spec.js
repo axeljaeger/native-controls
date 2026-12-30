@@ -81,4 +81,28 @@ test.describe('Showcase: cube toolbar', () => {
     expect(await shade(undo, 0)).toBeGreaterThan(0.5)
     await page.mouse.up()
   })
+
+  test('turning cubes are stacked above resting ones', async ({ page }) => {
+    const left = page.getByRole('radio', { name: 'Align left' })
+    const center = page.getByRole('radio', { name: 'Center' })
+    const right = page.getByRole('radio', { name: 'Align right' })
+    const zIndex = (control) => cube(control).evaluate((el) => Number(getComputedStyle(el).zIndex))
+
+    // Hold the turn in the middle, where no pointer is on the cubes
+    await center.evaluate((el) => {
+      el.click()
+      getComputedStyle(el.parentElement).zIndex
+      for (const animation of document.getAnimations()) {
+        animation.pause()
+        animation.currentTime = 200
+      }
+    })
+    expect(await zIndex(left)).toBeGreaterThan(100)
+    expect(await zIndex(center)).toBeGreaterThan(100)
+    expect(await zIndex(right)).toBe(0)
+
+    await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()))
+    expect(await zIndex(left)).toBe(0)
+    expect(await zIndex(center)).toBe(0)
+  })
 })
