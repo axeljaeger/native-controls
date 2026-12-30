@@ -59,31 +59,26 @@ test.describe('Showcase: cube toolbar', () => {
     expect(await shade(undo, 0)).toBeCloseTo(0.35)
   })
 
-  // The other tests read computed styles. This one looks at the pixels.
-  test('the lit top of a tilted cube is brighter than its front', async ({ page }) => {
+  // Measured, not compared by pixels: WebKit's screenshots flatten 3D transforms
+  test('a tilted cube shows its lit top above its dark front', async ({ page }) => {
     const undo = page.getByRole('button', { name: 'Undo' })
-    await undo.scrollIntoViewIfNeeded()
-    const clip = await undo.boundingBox()
-    // Average brightness at the left edge, where no icon is, at a relative height
-    const brightness = async (height) => {
-      const png = (await page.screenshot({ clip })).toString('base64')
-      return page.evaluate(async ({ png, height }) => {
-        const image = new Image()
-        image.src = `data:image/png;base64,${png}`
-        await image.decode()
-        const canvas = new OffscreenCanvas(image.width, image.height)
-        const context = canvas.getContext('2d')
-        context.drawImage(image, 0, 0)
-        const [r, g, b] = context.getImageData(image.width * .15, image.height * height, 1, 1).data
-        return (r + g + b) / 3
-      }, { png, height })
-    }
-
     await undo.hover()
     await page.mouse.down()
     await expect.poll(() => angle(undo)).toBe(40)
-    expect(await brightness(.2)).toBeGreaterThan(240)
-    expect(await brightness(.8)).toBeLessThan(140)
+
+    const face = (index) => undo.locator('.cube-body > span').nth(index)
+      .evaluate((el) => el.getBoundingClientRect().toJSON())
+    const [front, top] = [await face(0), await face(1)]
+    const button = await undo.boundingBox()
+    // Both faces share an edge
+    expect(Math.abs(top.bottom - front.top)).toBeLessThan(1)
+    expect(top.height).toBeGreaterThan(10)
+    // The cube is still in its hole
+    expect(top.top).toBeGreaterThan(button.y - button.height / 4)
+    expect(front.bottom).toBeLessThan(button.y + button.height * 1.25)
+
+    expect(await shade(undo, 1)).toBeLessThan(0.05)
+    expect(await shade(undo, 0)).toBeGreaterThan(0.5)
     await page.mouse.up()
   })
 })
