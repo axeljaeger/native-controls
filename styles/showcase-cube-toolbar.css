@@ -12,12 +12,15 @@
   --size: 3.25rem;
 }
 
-/* The place of the cube. It never moves, so it is what the mouse hits. */
+/* The button, check box or radio button itself is the place of the cube.
+   It never moves, so it is what the mouse hits. */
 .cube {
+  appearance: none;
   position: relative;
   box-sizing: border-box;
   width: var(--size);
   height: var(--size);
+  margin: 0;
   padding: 0;
   border: none;
   border-radius: 0;
@@ -29,63 +32,45 @@
      The sine is 0 at every quarter turn, so this is 0 at rest and 1 in between. */
   z-index: min(1, 1000 * pow(sin(2 * var(--turn)), 2));
 
-  /* The check box or radio button lies invisibly over the cube */
-  input {
-    appearance: none;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    margin: 0;
-    cursor: inherit;
-  }
-
-  &:focus-visible,
-  &:has(:focus-visible) {
+  &:focus-visible {
     outline: 3px solid light-dark(#1d4ed8, #93c5fd);
     outline-offset: 2px;
     /* Above the neighbors at rest, or they would cover the focus ring */
     z-index: 1;
   }
 
-  input:focus-visible {
-    outline: none;
-  }
-
   &:disabled {
     cursor: not-allowed;
   }
-}
 
-.cube-body {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transform-style: preserve-3d;
-  /* The axis is in the middle of the cube, so that the face in front
-     lies exactly in the plane of the toolbar */
-  transform:
-    translateZ(calc(var(--size) / -2))
-    rotateX(calc(-1 * var(--turn)));
+  /* You never see more than two sides at once, so two pseudo-elements are
+     enough. --side is where they sit on the cube: 0deg is the front, 90deg
+     the top. When a side is out of sight, it moves on to the opposite one. */
+  &::before { --side: round(var(--turn), 180deg); }
+  &::after { --side: calc(round(var(--turn) - 90deg, 180deg) + 90deg); }
 
-  /* A face. --side is where it sits on the cube: front, top or back.
-     Sides that never turn to the front are left out. */
-  > span {
+  &::before,
+  &::after {
+    --tilt: calc(var(--side) - var(--turn));
+    content: attr(data-icon) / "";
     position: absolute;
     inset: 0;
     display: grid;
     place-items: center;
-    transform: rotateX(var(--side)) translateZ(calc(var(--size) / 2));
-    /* On an axle, the back of a cube would peek out beside its neighbor */
+    /* Until the icon font has loaded, data-icon is a long word */
+    overflow: hidden;
     backface-visibility: hidden;
+    /* Turn around the middle of the cube. A side that is not tilted
+       lies exactly in the plane of the toolbar. */
+    transform:
+      translateZ(calc(var(--size) / -2))
+      rotateX(var(--tilt))
+      translateZ(calc(var(--size) / 2));
   }
-
-  > :nth-child(1) { --side: 0deg; }
-  > :nth-child(2) { --side: 90deg; }
-  > :nth-child(3) { --side: 180deg; }
 }
 
 /* Cubes on one axle are seen together: one vanishing point in the middle
-   of the group. preserve-3d passes it on to the faces. */
+   of the group. preserve-3d passes it on to the sides. */
 .cube-axle {
   display: flex;
   perspective: calc(3 * var(--size));
@@ -100,14 +85,19 @@
 /* MARK: Cube states */
 /* #region cube-states */
 /* A quarter turn brings the top to the front */
-.cube:has([type="checkbox"]:checked) {
+.cube[type="checkbox"]:checked {
   --turn: 90deg;
 }
 
-/* The radio buttons sit on one axle and turn together. Each cube has its
-   "on" side at a different angle, so only one of them shows it. */
-.cube-axle:has(:nth-child(2) > :checked) { --turn: 90deg; }
-.cube-axle:has(:nth-child(3) > :checked) { --turn: 180deg; }
+/* The radio buttons sit on one axle and turn together */
+.cube-axle:has(:nth-child(2):checked) { --turn: 90deg; }
+.cube-axle:has(:nth-child(3):checked) { --turn: 180deg; }
+
+/* Where the "on" side of a cube is: on top, but on an axle each cube has it
+   at a different angle, so only one of them shows it */
+.cube { --on-side: 90deg; }
+.cube-axle > :nth-child(1) { --on-side: 0deg; }
+.cube-axle > :nth-child(3) { --on-side: 180deg; }
 
 /* While a button is pressed, it is a quarter turn ahead. Nobody sees that,
    because both sides are the same. On release it turns back, so it runs the
@@ -139,17 +129,18 @@ button.cube:enabled:active {
   --cube-light: 40deg;
 }
 
-/* A layer of shade over every face */
-.cube-body > span::after {
+.cube::before,
+.cube::after {
   /* Lambert's law: the brightness is the cosine of the angle between the
-     normal of the face and the light. Below 0, the light is behind it. */
-  --lit: max(0, cos(var(--side) - var(--turn) - var(--cube-light)));
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: black;
-  /* 0.3 is ambient light, which reaches every face */
-  opacity: calc((1 - .3) * (1 - var(--lit)));
+     normal of the side and the light. Below 0, the light is behind it.
+     30% is ambient light, which reaches every side. */
+  --brightness: calc(30% + 70% * max(0, cos(var(--tilt) - var(--cube-light))));
+  /* 100% for the "on" side, 0% for all the others */
+  --is-on: calc(100% * max(0, cos(var(--side) - var(--on-side))));
+  background: color-mix(in srgb,
+    color-mix(in srgb, var(--paint-on) var(--is-on), var(--paint)) var(--brightness), black);
+  color: color-mix(in srgb,
+    color-mix(in srgb, var(--ink-on) var(--is-on), var(--ink)) var(--brightness), black);
 }
 /* #endregion cube-light */
 
@@ -174,30 +165,36 @@ button.cube:enabled:active {
   }
 }
 
-.cube-body > span {
-  background: light-dark(white, #64748b);
-  color: light-dark(#1e293b, white);
-  font-size: 1.75rem;
+/* The colors in full light. They are variables, because the brightness is
+   calculated into them above. */
+.cube {
+  --paint: light-dark(white, #64748b);
+  --ink: light-dark(#1e293b, white);
+  --paint-on: var(--paint);
+  --ink-on: var(--ink);
+  /* An icon font: the text of data-icon becomes a picture */
+  font: 1.75rem/1 "Material Icons";
+
+  &[type="checkbox"] {
+    --paint-on: #ffb020;
+    --ink-on: #3b2200;
+  }
+
+  &[type="radio"] {
+    --paint-on: #2dd4bf;
+    --ink-on: #053b35;
+  }
+
+  &:disabled {
+    --paint: light-dark(#dbe2ea, #334155);
+    --ink: light-dark(#94a3b8, #64748b);
+  }
+
   /* The edges, or cubes of the same color would melt into a bar */
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2);
-}
-
-/* The "on" sides */
-.cube [type="checkbox"] + .cube-body > :nth-child(2) {
-  background: #ffb020;
-  color: #3b2200;
-}
-
-.cube-axle > :nth-child(1) .cube-body > :nth-child(1),
-.cube-axle > :nth-child(2) .cube-body > :nth-child(2),
-.cube-axle > :nth-child(3) .cube-body > :nth-child(3) {
-  background: #2dd4bf;
-  color: #053b35;
-}
-
-.cube:disabled .cube-body > span {
-  background: light-dark(#dbe2ea, #334155);
-  color: light-dark(#94a3b8, #64748b);
+  &::before,
+  &::after {
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2);
+  }
 }
 
 .cube-light {
@@ -209,12 +206,13 @@ button.cube:enabled:active {
 
 /* High contrast mode has its own colors, and no light */
 @media (forced-colors: active) {
-  .cube-body > span { border: 1px solid; }
-  .cube-body > span::after { display: none; }
-  .cube [type="checkbox"] + .cube-body > :nth-child(2),
-  .cube-axle > :nth-child(1) .cube-body > :nth-child(1),
-  .cube-axle > :nth-child(2) .cube-body > :nth-child(2),
-  .cube-axle > :nth-child(3) .cube-body > :nth-child(3) {
+  .cube::before,
+  .cube::after {
+    border: 1px solid;
+  }
+
+  .cube:checked::before,
+  .cube:checked::after {
     background: SelectedItem;
     color: SelectedItemText;
     forced-color-adjust: none;
