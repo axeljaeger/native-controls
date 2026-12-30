@@ -1,0 +1,206 @@
+/* MARK: Cube
+   The geometry: four square faces that turn around a horizontal axis */
+/* #region cube */
+/* Only registered properties can be animated */
+@property --cube-on {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --cube-push {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* The hole in the toolbar. It never moves, so it is what the mouse hits. */
+.cube {
+  --size: 3.25rem;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: #0b0e14;
+  cursor: pointer;
+
+  /* The check box or radio button lies invisibly over the cube */
+  input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    cursor: inherit;
+  }
+
+  &:focus-visible,
+  &:has(:focus-visible) {
+    outline: 3px solid light-dark(#1d4ed8, #93c5fd);
+    outline-offset: 4px;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.cube-body {
+  --turn: calc(90deg * var(--cube-on) + var(--cube-push));
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  transform-style: preserve-3d;
+  /* The axis is in the middle of the cube, so that the face in front
+     lies exactly in the plane of the toolbar */
+  transform:
+    perspective(calc(3 * var(--size)))
+    translateZ(calc(var(--size) / -2))
+    rotateX(calc(-1 * var(--turn)));
+
+  /* A face. --side is where it sits on the cube: 0deg is the front, 90deg the top. */
+  > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transform: rotateX(var(--side)) translateZ(calc(var(--size) / 2));
+  }
+
+  > :nth-child(1) { --side: 0deg; }
+  > :nth-child(2) { --side: 90deg; }
+  > :nth-child(3) { --side: 180deg; }
+  > :nth-child(4) { --side: 270deg; }
+}
+/* #endregion cube */
+
+/* MARK: Cube states */
+/* #region cube-states */
+/* Checked: a quarter turn brings the top to the front */
+.cube:has(:checked) {
+  --cube-on: 1;
+}
+
+/* A radio button leaves in the same direction in which it came. While
+   --cube-on runs back from 1 to 0, the angle runs on from 90deg to 180deg.
+   The back looks like the front, so the next turn can start at 0deg again. */
+.cube:has([type="radio"]:not(:checked)) .cube-body {
+  --turn: calc(180deg - 90deg * var(--cube-on) + var(--cube-push));
+}
+
+/* A look at the next face. Not on touch screens, where :hover sticks. */
+@media (hover: hover) {
+  .cube:hover:not(:disabled, :has(:checked)) { --cube-push: 9deg; }
+  .cube:hover:has([type="checkbox"]:checked) { --cube-push: -9deg; }
+}
+
+.cube:active:not(:disabled, :has(:checked)) { --cube-push: 40deg; }
+.cube:active:has([type="checkbox"]:checked) { --cube-push: -40deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cube {
+    /* Turns a little too far and snaps into place */
+    transition: .6s cubic-bezier(.45, .3, .3, 1.35);
+    transition-property: --cube-on, --cube-push;
+  }
+
+  .cube:active {
+    transition-duration: .1s;
+    transition-timing-function: ease-out;
+  }
+}
+/* #endregion cube-states */
+
+/* MARK: Cube light */
+/* #region cube-light */
+.cube-toolbar {
+  /* Where the light comes from: 0deg is the viewer, 90deg straight above */
+  --cube-light: 40deg;
+}
+
+/* A layer of shade over every face */
+.cube-body > span::after {
+  /* Lambert's law: the brightness is the cosine of the angle between the
+     normal of the face and the light. Below 0, the light is behind it. */
+  --lit: max(0, cos(var(--side) - var(--turn) - var(--cube-light)));
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: black;
+  /* 0.3 is ambient light, which reaches every face */
+  opacity: calc((1 - .3) * (1 - var(--lit)));
+}
+/* #endregion cube-light */
+
+/* MARK: Cube toolbar */
+/* #region cube-toolbar */
+.cube-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  /* A turning cube needs more room than a resting one */
+  gap: 1.25rem .5rem;
+  width: fit-content;
+  margin-block: 1rem;
+  padding: 1.25rem;
+  border-radius: .75rem;
+  background: light-dark(#cbd5e1, #1e293b);
+
+  hr {
+    width: 1px;
+    height: auto;
+    margin: 0 .5rem;
+    border: none;
+    background: light-dark(#94a3b8, #475569);
+  }
+}
+
+.cube-body > span {
+  background: light-dark(white, #64748b);
+  color: light-dark(#1e293b, white);
+  font-size: 1.75rem;
+}
+
+/* The top and the bottom of a check box or radio button mean "on" */
+.cube input[type="checkbox"] + .cube-body > :nth-child(even) {
+  background: #ffb020;
+  color: #3b2200;
+}
+
+.cube input[type="radio"] + .cube-body > :nth-child(even) {
+  background: #2dd4bf;
+  color: #053b35;
+}
+
+.cube:disabled .cube-body > span {
+  background: light-dark(#dbe2ea, #334155);
+  color: light-dark(#94a3b8, #64748b);
+}
+
+.cube-light {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+/* High contrast mode has its own colors, and no light */
+@media (forced-colors: active) {
+  .cube-body > span { border: 1px solid; }
+  .cube-body > span::after { display: none; }
+  .cube input + .cube-body > :nth-child(even) {
+    background: SelectedItem;
+    color: SelectedItemText;
+    forced-color-adjust: none;
+  }
+}
+/* #endregion cube-toolbar */
