@@ -1381,6 +1381,47 @@ test.describe('Showcase', () => {
     await expect(firstOption).toBeHidden()
   })
 
+  test('item wheel has no square shadow', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    const select = page.locator('select.item-wheel')
+    await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await select.boundingBox()
+
+    // The popup is a square of 288 pixels. Its lower right corner is outside
+    // of the wheel, so it has to look the same with the wheel open.
+    const clip = { x: x + width / 2 + 134, y: y + height / 2 + 134, width: 20, height: 20 }
+    const closed = await page.screenshot({ clip })
+    await select.click()
+    await expect(select.locator('option').first()).toBeVisible()
+    const open = await page.screenshot({ clip })
+    expect(open.equals(closed)).toBe(true)
+  })
+
+  test('item wheel is animated while it closes', async ({ page }) => {
+    await page.goto('showcase/item-wheel')
+    test.skip(!await showsWheel(page), 'shows a normal select')
+    // Slow enough to look at the wheel on its way out
+    await page.addStyleTag({ content: `
+      .item-wheel::picker(select), .item-wheel::after { transition-duration: 3s !important }
+    ` })
+    const select = page.locator('select.item-wheel')
+    await select.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    const { x, y, width, height } = await select.boundingBox()
+    // Left of the button and its glow, on the wheel
+    const clip = { x: x - 90, y: y + height / 2 - 20, width: 40, height: 40 }
+    const look = () => page.screenshot({ clip })
+
+    const closed = await look()
+    await page.mouse.click(x + width / 2, y + height / 2)
+    await page.waitForTimeout(3200)
+    await page.keyboard.press('Escape')
+    await expect.poll(() => select.evaluate((el) => el.matches(':open'))).toBe(false)
+    expect((await look()).equals(closed)).toBe(false)
+    await expect.poll(async () => (await look()).equals(closed)).toBe(true)
+  })
+
   test('retro toolbar formats the page and New resets it', async ({ page }) => {
     await page.goto('showcase/retro-toolbar')
     const toolbar = page.locator('.retro-window')

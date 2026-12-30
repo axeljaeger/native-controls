@@ -17,10 +17,13 @@
     #0b1020;
   color: #cbd5e1;
   font-size: .85rem;
+  /* The label comes back when the closing wheel is almost gone */
+  transition: color .2s .2s;
 
   /* The open wheel covers the label, do not let it show through the gaps */
   &:has(.item-wheel:open) {
     color: transparent;
+    transition-delay: 0s;
   }
 }
 
@@ -92,9 +95,22 @@
       border: none;
       overflow: visible;
       background: none;
+      /* A box shadow would be square, this one follows the slices */
+      box-shadow: none;
+      filter: drop-shadow(0 .25rem .5rem #000a);
       /* Clicks in the middle go through to the button */
       pointer-events: none;
-      transition: scale .3s ease-out, rotate .3s ease-out, opacity .3s ease-out;
+      /* display and overlay keep the wheel visible and on top until it has
+         finished closing */
+      transition: .3s ease-out allow-discrete;
+      transition-property: scale, rotate, opacity, display, overlay;
+    }
+
+    /* Closed: small, turned and transparent. The wheel leaves this way... */
+    &:not(:open)::picker(select) {
+      scale: .4;
+      rotate: -120deg;
+      opacity: 0;
     }
 
     /* Every option covers the whole square and is cut to one slice.
@@ -124,9 +140,13 @@
       );
       background: radial-gradient(circle, #1e293b 40%, #475569);
       color: #e2e8f0;
-      pointer-events: auto;
       cursor: pointer;
       transition: scale .15s ease-out;
+    }
+
+    /* A closing wheel no longer reacts to the mouse */
+    &:open option {
+      pointer-events: auto;
     }
 
     /* Turn the content back, so that it stays upright */
@@ -152,7 +172,7 @@
     }
   }
 
-  /* When the wheel opens, it grows and spins into place */
+  /* ...and comes in from the same place when it opens */
   @starting-style {
     .item-wheel:open::picker(select) {
       scale: .4;
@@ -161,7 +181,43 @@
     }
   }
 
+  /* Safari has no overlay property and removes a closed popup at once.
+     There, a copy of the wheel without its items sits behind the popup and
+     plays the way out. */
+  @supports not (overlay: auto) {
+    .item-wheel {
+      position: relative;
+      /* Safari clips the content of a select to its box */
+      overflow: visible;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: calc(50% - 9rem);
+        z-index: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, #1e293b 40%, #475569);
+        /* The hole in the middle and the gaps between eight slices */
+        mask:
+          radial-gradient(closest-side, transparent 42%, black 42.5%),
+          repeating-conic-gradient(from -21.5deg, black 0 43deg, transparent 43deg 45deg);
+        mask-composite: intersect;
+        pointer-events: none;
+        transition: .3s ease-out;
+        transition-property: scale, rotate, opacity;
+      }
+
+      &:not(:open)::after {
+        scale: .4;
+        rotate: -120deg;
+        opacity: 0;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .game-scene,
+    .item-wheel::after,
     .item-wheel::picker(select),
     .item-wheel option {
       transition: none;
