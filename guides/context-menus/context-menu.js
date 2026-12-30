@@ -4,7 +4,7 @@ export function fileActions(list, menu, status) {
 
   // Remember which row the shared menu belongs to
   const choose = (event) => {
-    const row = event.target.closest('.file-list__row')
+    const row = event.target.closest('li')
     if (row) file = row.querySelector('span').textContent
     return row
   }

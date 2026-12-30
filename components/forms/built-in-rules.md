@@ -1,6 +1,7 @@
 <form class="form"
       onsubmit="event.preventDefault(); this.querySelector('output').value = 'Project created'">
-  <div class="form__fields">
+  <fieldset class="form__fields">
+    <legend>Project</legend>
     <label for="project-name">Name</label>
     <input id="project-name" name="name" required>
     <label for="project-mail">Contact</label>
@@ -10,9 +11,9 @@
            title="Three numbers, such as 1.0.0">
     <label for="project-copies">Backups</label>
     <input id="project-copies" name="copies" type="number" min="1" max="10" value="3">
-  </div>
-  <div class="form__buttons">
+  </fieldset>
+  <footer>
     <button class="fancy-button">Create</button>
-  </div>
+  </footer>
   <p>Result: <output>–</output></p>
 </form>

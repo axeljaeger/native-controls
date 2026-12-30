@@ -17,7 +17,7 @@ Controls that show a value on a scale: a progress bar for a running task, and a 
 <!--@include: @/components/progress/progress-native.md-->
 ::: code-group
 <<< @/components/progress/progress-native.md{html}[HTML]
-<<< @/styles/progress.css#progress-demo[CSS]
+<<< @/styles/progress.css#value-row[CSS]
 :::
 
 ### Styling the progress bar
@@ -28,7 +28,7 @@ To change only the color, [`accent-color`](../guides/accent-color) is enough. Wi
 ::: code-group
 <<< @/components/progress/progress-styled.md{html}[HTML]
 <<< @/styles/progress.css#progress[CSS]
-<<< @/styles/progress.css#progress-demo[CSS (layout)]
+<<< @/styles/progress.css#value-row[CSS (layout)]
 :::
 
 ## Meter
@@ -41,5 +41,5 @@ To change only the color, [`accent-color`](../guides/accent-color) is enough. Wi
 ::: code-group
 <<< @/components/progress/meter.md{html}[HTML]
 <<< @/styles/progress.css#meter[CSS]
-<<< @/styles/progress.css#progress-demo[CSS (layout)]
+<<< @/styles/progress.css#value-row[CSS (layout)]
 :::

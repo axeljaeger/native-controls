@@ -1,19 +1,13 @@
 /* MARK: Common
    Layout of the examples */
-/* #region progress-demo */
-.progress-demo {
-  display: grid;
+/* #region value-row */
+.value-row {
+  display: flex;
+  align-items: center;
   gap: .75rem;
-  justify-items: start;
-  margin: 1rem 0;
-
-  label {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-  }
+  margin: .75rem 0;
 }
-/* #endregion progress-demo */
+/* #endregion value-row */
 
 /* MARK: Progress
    A thin bar with rounded ends. Each engine has its own pseudo-elements for the parts */

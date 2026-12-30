@@ -17,7 +17,9 @@ Add the `open` attribute to show the content initially. The browser keeps the at
 
 ## Styling
 
-The summary is a normal element. Hide the default marker with `list-style: none` and draw your own, for example a chevron that rotates when the section opens.
+<Baseline id="details-content" />
+
+The summary is a normal element. Hide the default marker with `list-style: none` and draw your own, for example a chevron that rotates when the section opens. The content needs no wrapper: the pseudo-element `::details-content` is the box around everything after the summary, so CSS can give it padding and a layout.
 
 <!--@include: @/components/collapsible/collapsible-styled.md-->
 ::: code-group
@@ -29,7 +31,7 @@ The summary is a normal element. Hide the default marker with `list-style: none`
 
 <Baseline id="details-name" />
 
-Give several `<details>` elements the same `name`, and only one of them can be open at a time: opening one closes the others, like radio buttons. No JavaScript is needed.
+Give several `<details>` elements the same `name`, and only one of them can be open at a time: opening one closes the others, like radio buttons. No JavaScript is needed. No element around the group is needed either: `.expander + .expander` joins neighbors into one box.
 
 <!--@include: @/components/collapsible/accordion-exclusive.md-->
 ::: code-group
@@ -40,10 +42,9 @@ Give several `<details>` elements the same `name`, and only one of them can be o
 
 ## Animation
 
-<Baseline id="details-content" />
 <Baseline id="interpolate-size" />
 
-The hidden part of a `<details>` element can be selected with the `::details-content` pseudo element. Animating its height from `0` to `auto` used to be impossible in CSS. `interpolate-size: allow-keywords` allows it. `content-visibility … allow-discrete` keeps the content visible until the closing transition has finished.
+The animation belongs to `::details-content`, the part that is hidden while the section is closed. Animating its height from `0` to `auto` used to be impossible in CSS. `interpolate-size: allow-keywords` allows it. `content-visibility … allow-discrete` keeps the content visible until the closing transition has finished.
 
 <!--@include: @/components/collapsible/accordion-animated.md-->
 ::: code-group

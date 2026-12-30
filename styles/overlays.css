@@ -48,7 +48,7 @@
   }
 }
 
-.dialog__buttons {
+.dialog footer {
   display: flex;
   /* The default button comes first in the source, but is shown last */
   flex-direction: row-reverse;

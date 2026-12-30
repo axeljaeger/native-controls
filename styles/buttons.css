@@ -85,6 +85,10 @@
 /* #region split-button */
 .split-button {
   display: inline-flex;
+  /* A fieldset has a frame by default */
+  margin: 0;
+  padding: 0;
+  border: none;
 
   button {
     border: none;

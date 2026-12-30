@@ -54,7 +54,7 @@ Every row has a <kbd>⋮</kbd> button. It can be seen, tapped and reached with <
 ::: code-group
 <<< @/guides/context-menus/more-button.md{html}[HTML]
 <<< @/styles/context-menus.css#menu-popup[CSS (menu)]
-<<< @/styles/context-menus.css#file-list[CSS (list)]
+<<< @/styles/context-menus.css#action-list[CSS (list)]
 <<< @/guides/context-menus/context-menu.js#file-actions{js}[JS]
 :::
 

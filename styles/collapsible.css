@@ -44,32 +44,36 @@
   &[open] > summary::before {
     rotate: 45deg;
   }
-}
 
-.expander__content {
-  display: grid;
-  gap: .25rem;
-  padding: .5rem .75rem .75rem 2rem;
+  /* ::details-content is everything after the summary */
+  &::details-content {
+    display: grid;
+    gap: .25rem;
+    padding-inline: 2rem .75rem;
+  }
+
+  /* Only while open, because the closed part would still show its padding */
+  &[open]::details-content {
+    padding-block: .5rem .75rem;
+  }
 }
 /* #endregion expander */
 
 /* MARK: Accordion
 */
 /* #region accordion */
-.accordion {
-  display: grid;
+/* Expanders that follow each other are joined into one box */
+.expander + .expander {
+  margin-top: 0;
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
 
-  /* Join the expanders into one box */
-  .expander:not(:first-child) {
-    border-top: none;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }
-
-  .expander:not(:last-child) {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
+.expander:has(+ .expander) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 /* #endregion accordion */
 
@@ -80,12 +84,11 @@
   /* Allow transitions from and to height: auto */
   interpolate-size: allow-keywords;
 
-  /* ::details-content is the part that is hidden when closed */
   &::details-content {
     block-size: 0;
     opacity: 0;
     overflow-y: clip;
-    transition: block-size .3s ease, opacity .3s ease,
+    transition: block-size .3s ease, padding-block .3s ease, opacity .3s ease,
                 content-visibility .3s allow-discrete;
   }
 

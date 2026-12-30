@@ -20,9 +20,9 @@
     <label for="log-comment">Comment</label>
     <textarea id="log-comment" name="comment" rows="2"></textarea>
   </fieldset>
-  <div class="form__buttons">
+  <footer>
     <button class="fancy-button">Apply</button>
     <button type="reset" class="fancy-button secondary">Reset</button>
-  </div>
+  </footer>
   <p>Form data: <output>–</output></p>
 </form>

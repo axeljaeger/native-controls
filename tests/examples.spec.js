@@ -201,8 +201,8 @@ test.describe('Progress, Slider & Meter', () => {
     const zoom = page.locator('input[name="zoom"]')
     await zoom.focus()
     await page.keyboard.press('ArrowRight')
-    await expect(page.locator('output[name="percent"]')).toHaveText('125')
-    expect(await page.locator('form.progress-demo progress').evaluate((el) => el.value)).toBe(125)
+    await expect(page.locator('output[name="percent"]')).toHaveText('125 %')
+    expect(await page.locator('form:has([name="zoom"]) progress').evaluate((el) => el.value)).toBe(125)
   })
 
   test('styled slider passes its position to CSS', async ({ page }) => {
@@ -1040,7 +1040,7 @@ test.describe('Context Menus', () => {
 
   test('right click opens the menu at the pointer and it stays open', async ({ page }) => {
     await page.goto('guides/context-menus')
-    const name = page.locator('.file-list__row span').nth(2)
+    const name = page.locator('.action-list span').nth(2)
     await name.scrollIntoViewIfNeeded()
     const { x, y } = await name.boundingBox()
     await page.mouse.move(x + 10, y + 5)
@@ -1066,7 +1066,7 @@ test.describe('Context Menus', () => {
     const replaced = (selector) => page.locator(selector).first().evaluate((element) =>
       !element.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })))
     expect(await replaced('.vp-doc p')).toBe(false)
-    expect(await replaced('.file-list__row span')).toBe(true)
+    expect(await replaced('.action-list span')).toBe(true)
   })
 
   test('submenus open and close with the arrow keys', async ({ page }) => {
@@ -1414,13 +1414,17 @@ test.describe('Tab Focus', () => {
 
   test('inert panel can only be focused when it is switched on', async ({ page }) => {
     await page.goto('guides/focus')
-    const demo = page.locator('.inert-demo')
-    const address = demo.locator('input[name="proxy"]')
+    const address = page.locator('#proxy-settings input[name="proxy"]')
     await address.evaluate((el) => el.focus())
     await expect(address).not.toBeFocused()
-    await demo.getByRole('checkbox').check()
+    await page.getByRole('checkbox', { name: 'Use a proxy server' }).check()
     await address.focus()
     await expect(address).toBeFocused()
+  })
+
+  test('nested toolbar group keeps the role of its fieldset', async ({ page }) => {
+    await page.goto('guides/focus')
+    await expect(page.getByRole('group', { name: 'Text style' })).toHaveCount(2)
   })
 
   test('tab follows the visual order', async ({ page }) => {

@@ -26,9 +26,9 @@
       Name
       <input name="name" required autofocus>
     </label>
-    <div class="dialog__buttons">
+    <footer>
       <button value="ok" class="fancy-button">Rename</button>
       <button value="cancel" class="fancy-button secondary" formnovalidate>Cancel</button>
-    </div>
+    </footer>
   </form>
 </dialog>

@@ -18,7 +18,7 @@ A slider lets the user pick a value on a scale by dragging or with the keyboard.
 <!--@include: @/components/slider/range-native.md-->
 ::: code-group
 <<< @/components/slider/range-native.md{html}[HTML]
-<<< @/styles/progress.css#progress-demo[CSS]
+<<< @/styles/progress.css#value-row[CSS]
 :::
 
 ## Styling the slider
@@ -30,7 +30,7 @@ The quickest change is [`accent-color`](../guides/accent-color), which recolors 
 <<< @/components/slider/range-styled.md{html}[HTML]
 <<< @/styles/slider.css#slider[CSS]
 <<< @/styles/slider.css#accent-range[CSS (accent)]
-<<< @/styles/progress.css#progress-demo[CSS (layout)]
+<<< @/styles/progress.css#value-row[CSS (layout)]
 :::
 
 ## Vertical slider

@@ -7,9 +7,9 @@
     Comment
     <input name="comment">
   </label>
-  <div class="rating-form__buttons">
+  <footer>
     <button class="fancy-button">Send</button>
     <button type="reset" class="fancy-button secondary">Reset</button>
-  </div>
+  </footer>
   <p>Form data: <output>–</output></p>
 </form>
