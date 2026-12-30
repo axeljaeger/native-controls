@@ -110,6 +110,7 @@ export default defineConfig({
         items: [
           { text: 'Control States', link: '/guides/states' },
           { text: 'Dark / Light', link: '/guides/dark-light' },
+          { text: 'Accent Color', link: '/guides/accent-color' },
           { text: 'Tab Focus', link: '/guides/focus' },
           { text: 'Drag & Drop', link: '/guides/drag-drop' },
           { text: 'Open & Save Files', link: '/guides/files' },

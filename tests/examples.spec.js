@@ -270,6 +270,33 @@ test.describe('Checkbox', () => {
   })
 })
 
+test.describe('Accent Color', () => {
+  test('the picked color recolors every control of the form', async ({ page }) => {
+    await page.goto('guides/accent-color')
+    const form = page.locator('.accent-demo')
+    // Stop the busy indicator, so only the color can change the picture
+    await page.addStyleTag({ content: '.accent-demo * { animation: none !important }' })
+    const controls = ['Checkbox', 'Radio button', 'Slider', 'Progress bar']
+    const shots = () => Promise.all(controls.map((name) => form.getByLabel(name).screenshot()))
+    const before = await shots()
+    await form.getByLabel('Accent color').fill('#15803d')
+    await expect(form).toHaveCSS('accent-color', 'rgb(21, 128, 61)')
+    const after = await shots()
+    controls.forEach((name, i) => expect(after[i].equals(before[i]), name).toBe(false))
+  })
+
+  test('own controls follow the accent color', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'AccentColor does not follow accent-color everywhere yet')
+    await page.goto('guides/accent-color')
+    const form = page.locator('.accent-own')
+    await expect(form.locator('.accent-button')).toHaveCSS('background-color', 'rgb(139, 92, 246)')
+    await form.getByLabel('Accent color').fill('#fde047')
+    await expect(form.locator('.accent-button')).toHaveCSS('background-color', 'rgb(253, 224, 71)')
+    await expect(form.locator('.accent-button')).toHaveCSS('color', 'rgb(0, 0, 0)')
+    await expect(form.locator('.accent-chip')).toHaveCSS('background-color', 'rgb(253, 224, 71)')
+  })
+})
+
 test.describe('Custom Controls', () => {
   test('zoom control steps its value, fires change and stops at the limits', async ({ page }) => {
     await page.goto('components/custom-controls')

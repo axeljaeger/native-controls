@@ -6,7 +6,7 @@ Choose one option among several. On the web this is a group of `<input type="rad
 
 <Baseline id="input-radio" />
 
-Wrap the group in a `<fieldset>`, so its `<legend>` names the group for screen readers, like the title of a group box. `accent-color` colors the radio buttons without replacing them.
+Wrap the group in a `<fieldset>`, so its `<legend>` names the group for screen readers, like the title of a group box. [`accent-color`](../guides/accent-color) colors the radio buttons without replacing them.
 
 <!--@include: @/components/radio/radio-group.md-->
 ::: code-group
