@@ -268,6 +268,15 @@ test.describe('Checkbox', () => {
     await box.click()
     await expect(box.locator('input')).toBeChecked()
   })
+
+  test('checkbox with ::checkmark stays visible and toggles, with or without support', async ({ page }) => {
+    await page.goto('components/checkbox')
+    const box = page.locator('.base-checkbox')
+    await expect(box).toBeVisible()
+    await expect(box).toBeChecked()
+    await box.click()
+    await expect(box).not.toBeChecked()
+  })
 })
 
 test.describe('Accent Color', () => {

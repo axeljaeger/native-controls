@@ -154,3 +154,26 @@
   }
 }
 /* #endregion checkbox-lottie */
+
+/* MARK: Checkmark pseudo-element */
+/* #region checkbox-checkmark */
+.base-checkbox {
+  appearance: base;
+  border: 1px solid light-dark(#6b7280, #9ca3af);
+  border-radius: 4px;
+}
+
+.base-checkbox:checked {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.base-checkbox::checkmark {
+  color: white;
+  transition: scale 0.2s;
+}
+
+.base-checkbox:not(:checked)::checkmark {
+  scale: 0;
+}
+/* #endregion checkbox-checkmark */
