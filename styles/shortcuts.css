@@ -12,6 +12,13 @@
   color: light-dark(#1f2937, #f3f4f6);
   cursor: pointer;
 
+  /* An icon font: the name in data-icon becomes a picture. The empty text
+     after the slash hides that name from screen readers. */
+  &[data-icon]::before {
+    content: attr(data-icon) / "";
+    font: 1.5rem/1 "Material Icons";
+  }
+
   &:hover:enabled {
     background: light-dark(#f3f4f6, #4b5563);
   }

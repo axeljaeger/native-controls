@@ -1,14 +1,8 @@
 <div class="app-shell">
   <header class="toolbar" role="toolbar" focusgroup="toolbar" aria-label="Files">
-    <button class="toolbar-button" aria-label="New folder" title="New folder">
-      <span class="material-icons" aria-hidden="true">create_new_folder</span>
-    </button>
-    <button class="toolbar-button" aria-label="Upload" title="Upload">
-      <span class="material-icons" aria-hidden="true">upload</span>
-    </button>
-    <button class="toolbar-button toolbar__push" aria-label="Settings" title="Settings">
-      <span class="material-icons" aria-hidden="true">settings</span>
-    </button>
+    <button class="toolbar-button" data-icon="create_new_folder" aria-label="New folder" title="New folder"></button>
+    <button class="toolbar-button" data-icon="upload" aria-label="Upload" title="Upload"></button>
+    <button class="toolbar-button toolbar__push" data-icon="settings" aria-label="Settings" title="Settings"></button>
   </header>
 
   <nav class="app-shell__sidebar" aria-label="Folders">

@@ -1,4 +1,1 @@
-<label class="toolbar-toggle">
-  <input type="checkbox" aria-label="Bold">
-  <span class="material-icons" aria-hidden="true">format_bold</span>
-</label>
+<input type="checkbox" class="toolbar-toggle" data-icon="format_bold" aria-label="Bold" title="Bold">

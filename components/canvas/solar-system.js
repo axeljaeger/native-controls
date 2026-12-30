@@ -71,8 +71,8 @@ export function solarSystem(canvas) {
   }).observe(canvas)
 
   const showState = () => {
-    pause.lastChild.textContent = running ? ' Pause' : ' Play'
-    pause.querySelector('.material-icons').textContent = running ? 'pause' : 'play_arrow'
+    pause.textContent = running ? 'Pause' : 'Play'
+    pause.dataset.icon = running ? 'pause' : 'play_arrow'
   }
   pause.addEventListener('click', () => {
     running = !running

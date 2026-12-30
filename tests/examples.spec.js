@@ -38,12 +38,11 @@ test.describe('Buttons, radio groups, tabs and lists', () => {
 
   test('toolbar toggle switches on and off', async ({ page }) => {
     await page.goto('components/buttons')
-    const toggle = page.locator('.toolbar-toggle').first()
-    const input = toggle.locator('input')
+    const toggle = page.getByRole('checkbox', { name: 'Bold', exact: true })
     await toggle.click()
-    await expect(input).toBeChecked()
+    await expect(toggle).toBeChecked()
     await toggle.click()
-    await expect(input).not.toBeChecked()
+    await expect(toggle).not.toBeChecked()
   })
 
   test('segmented control selects one option at a time', async ({ page }) => {
@@ -110,11 +109,30 @@ test.describe('Switch and dropdown', () => {
 test.describe('Icons', () => {
   test('all icon techniques render at text size', async ({ page }) => {
     await page.goto('guides/icons')
-    for (const selector of ['.icon-demo .material-icons', '.icon-demo svg.icon', '.mask-icon', '.img-icon']) {
+    for (const selector of ['.icon-demo .font-icon', '.icon-demo svg.icon', '.mask-icon', '.img-icon']) {
       const box = await page.locator(selector).first().boundingBox()
       expect(box.width, selector).toBeGreaterThan(16)
       expect(box.height, selector).toBeGreaterThan(16)
     }
+  })
+
+  test('data-icon steps lead from the attribute to the icon', async ({ page }) => {
+    await page.goto('guides/icons')
+    const content = (step) => page.locator(`.icon-step-${step}`).evaluate((el) => getComputedStyle(el, '::before').content)
+    expect(await content(1)).toBe('none')
+    expect(await content(2)).toContain('star')
+    expect(await content(3)).toContain('star')
+    await expect(page.getByRole('button', { name: 'Rate', exact: true })).toHaveCount(3)
+  })
+
+  test('names of font icons are not read aloud', async ({ page }) => {
+    await page.goto('components/buttons')
+    await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeVisible()
+    await page.goto('components/tree-view')
+    await expect(page.locator('.tree-view')).toMatchAriaSnapshot(`
+      - list:
+        - listitem: package.json
+    `)
   })
 
   test('svg sprite takes no space and its icons are drawn', async ({ page }) => {
@@ -320,11 +338,13 @@ test.describe('Checkbox', () => {
   test('icon toggle swaps its icon when clicked', async ({ page }) => {
     await page.goto('components/checkbox')
     const toggle = page.locator('.icon-toggle').nth(1)
-    const input = toggle.locator('input')
-    await expect(toggle.locator('.icon-toggle__off')).toBeVisible()
+    const opacity = (pseudo) => toggle.evaluate((el, name) => getComputedStyle(el, name).opacity, pseudo)
+    expect(await opacity('::before')).toBe('0')
+    expect(await opacity('::after')).toBe('1')
     await toggle.click()
-    await expect(input).toBeChecked()
-    await expect(toggle.locator('.icon-toggle__on')).toBeVisible()
+    await expect(toggle).toBeChecked()
+    await expect.poll(() => opacity('::before')).toBe('1')
+    await expect.poll(() => opacity('::after')).toBe('0')
   })
 
   test('lottie checkbox renders its animation and toggles', async ({ page }) => {
@@ -968,9 +988,13 @@ test.describe('Layouts', () => {
 
   test('welcome page is centered in the window', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 600 })
+    // Also while the icon font is missing and the icon is a plain word
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort())
     await page.goto('guides/layouts/demo/welcome')
-    const top = await page.locator('.welcome__icon').boundingBox()
+    const top = await page.locator('.welcome h1').boundingBox()
     const bottom = await page.locator('.welcome__actions').boundingBox()
+    // The word stays in one line, or the icon would be higher than the window
+    expect(top.height).toBeLessThan(150)
     expect(Math.abs((top.y + bottom.y + bottom.height) / 2 - 300)).toBeLessThan(2)
   })
 

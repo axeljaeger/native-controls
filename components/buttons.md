@@ -44,7 +44,7 @@ A button can be styled completely with CSS. Keep the states visible: `:hover` fo
 
 ## Button with icon
 
-A button can contain any inline content, such as an icon next to the text. Flexbox with `gap` keeps icon and text aligned and spaced. The icon comes from an icon font and is marked `aria-hidden="true"`, because the text already names the button. See [Icons](../guides/icons) for other ways to add icons.
+The icon needs no element of its own: its name is in the `data-icon` attribute, and `::before` draws it with an icon font. Flexbox with `gap` keeps icon and text aligned and spaced. The empty text after the slash in `content` hides the icon from screen readers, because the text already names the button. See [Icons](../guides/icons) for other ways to add icons.
 
 <!--@include: @/components/buttons/button-styled-icon.md-->
 ::: code-group
@@ -96,7 +96,7 @@ A tool button shows only an icon. Without visible text it needs an accessible na
 
 ## Toggle button
 
-A toggle button stays pressed until it is clicked again, like *Bold* in a word processor. A checkbox wrapped in a label can look like a checkable tool button. The checkbox itself is hidden, but still handles clicks, keyboard and the checked state.
+A toggle button stays pressed until it is clicked again, like *Bold* in a word processor. A bare checkbox can look like that: `appearance: none` removes the box with the check mark, and `::before` draws the icon. Clicks, keyboard and the checked state stay native.
 
 <!--@include: @/components/buttons/toolbar-toggle.md-->
 ::: code-group

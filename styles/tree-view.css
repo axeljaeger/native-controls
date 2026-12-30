@@ -48,15 +48,27 @@
     display: none;
   }
 
-  /* Own expand arrow, turned when the folder is open */
-  summary::before {
-    content: "chevron_right";
-    font-family: "Material Icons";
-    font-size: 1.1rem;
+  /* An icon font: the name in data-icon becomes a picture. The empty text
+     after the slash hides that name from screen readers. */
+  [data-icon]::before {
+    content: attr(data-icon) / "";
+    font: 1.1rem/1 "Material Icons";
+    color: light-dark(#6b7280, #9ca3af);
+  }
+
+  summary[data-icon]::before {
+    color: #eab308;
+  }
+
+  /* Own expand arrow in front of the icon, turned when the folder is open */
+  summary::after {
+    content: "chevron_right" / "";
+    order: -1;
+    font: 1.1rem/1 "Material Icons";
     transition: rotate .15s ease;
   }
 
-  details[open] > summary::before {
+  details[open] > summary::after {
     rotate: 90deg;
   }
 
@@ -68,15 +80,6 @@
   summary:hover,
   li:not(:has(> details)):hover {
     background: light-dark(#f3f4f6, #374151);
-  }
-
-  .material-icons {
-    font-size: 1.1rem;
-    color: light-dark(#6b7280, #9ca3af);
-  }
-
-  summary .material-icons {
-    color: #eab308;
   }
 }
 /* #endregion tree-view */

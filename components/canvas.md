@@ -56,7 +56,6 @@ The classic approach works in every browser: the canvas does the drawing, and no
 <<< @/components/canvas/sketch-overlay.js#sketch-overlay{js}[JS]
 <<< @/styles/canvas.css#sketch-overlay[CSS]
 <<< @/styles/buttons.css#tool-button[CSS (tool button)]
-<<< @/styles/buttons.css#toolbar-toggle[CSS (toggle)]
 :::
 
 The limit of this approach: the HTML can only sit *above* the drawing, axis-aligned, in its own layer. It cannot be rotated with a scene, drawn behind other shapes, or follow an object that the canvas animates. That is what HTML-in-Canvas is for.
@@ -84,7 +83,7 @@ All examples use this helper to keep the canvas sharp on high-resolution screens
 
 <Baseline id="canvas-html" />
 
-Text in a canvas used to mean `fillText()`: one line, one font, no wrapping, no icons, invisible to screen readers. Here the chart title and the row labels are HTML with bold text, a line break and an icon font. The canvas draws only the bars. The values come from `data-value` attributes, so the HTML is the single source of the data.
+Text in a canvas used to mean `fillText()`: one line, one font, no wrapping, no icons, invisible to screen readers. Here the chart title and the row labels are HTML with bold text, two lines and an icon font. The canvas draws only the bars. The values come from `data-value` attributes, so the HTML is the single source of the data.
 
 <!--@include: @/components/canvas/chart-labels.md-->
 ::: code-group

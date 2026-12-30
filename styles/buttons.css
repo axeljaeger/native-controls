@@ -50,6 +50,13 @@
   align-items: center;
   gap: 0.5em;
 }
+
+/* An icon font: the name in data-icon becomes a picture. The empty text
+   after the slash hides that name from screen readers. */
+.with-icon::before {
+  content: attr(data-icon) / "";
+  font: 1.5rem/1 "Material Icons";
+}
 /* #endregion styled-button-icon */
 
 /* MARK: Roles
@@ -101,6 +108,12 @@
       padding-left: 0.5em;
       display: grid;
       place-items: center;
+    }
+
+    /* The arrow, from an icon font */
+    &[data-icon]::before {
+      content: attr(data-icon) / "";
+      font: 1.5rem/1 "Material Icons";
     }
   }
 }
@@ -172,40 +185,55 @@ ul[role="menu"][popover] {
   outline-offset: 2px;
 }
 
-.material-icons {
-  font-size: 1.4em;
+/* An icon font: the name in data-icon becomes a picture. The empty text
+   after the slash hides that name from screen readers. */
+.toolbar-button[data-icon]::before {
+  content: attr(data-icon) / "";
+  font: 1.5rem/1 "Material Icons";
+  /* Until the font has loaded, the icon is a word like "settings". Cut it off. */
+  width: 1em;
+  overflow: hidden;
+  white-space: nowrap;
 }
 /* #endregion tool-button */
 
 /* MARK: Tool-Toggle
 */
 /* #region toolbar-toggle */
+/* The check box itself is the button */
 .toolbar-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.4em;
-  background: transparent;
-  padding: 0.4em;
+  /* Removes the box with the check mark */
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  margin: 0;
+  padding: 0.25rem;
+  border: none;
+  border-radius: 0.4rem;
   cursor: pointer;
   transition: background-color 0.2s ease;
-}
 
-.toolbar-toggle:hover {
-  background-color: light-dark(#e5e7eb, #374151);
-}
+  &::before {
+    content: attr(data-icon) / "";
+    font: 1.5rem/1 "Material Icons";
+    /* Until the font has loaded, the icon is a word. Cut it off. */
+    width: 1em;
+    overflow: hidden;
+    white-space: nowrap;
+  }
 
-.toolbar-toggle input {
-  appearance: none;
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
+  &:hover {
+    background-color: light-dark(#e5e7eb, #374151);
+  }
 
-.toolbar-toggle input:checked+.material-icons {
-  background-color: #3b82f6;
-  color: white;
-  border-radius: 0.3em;
-}
+  &:checked {
+    background-color: #3b82f6;
+    color: white;
+  }
 
+  &:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
 /* #endregion toolbar-toggle */

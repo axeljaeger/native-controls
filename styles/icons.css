@@ -1,3 +1,42 @@
+/* MARK: Icon font
+   The name of the icon is in the data-icon attribute of the element itself */
+/* #region icon-font */
+.font-icon {
+  /* Buttons have their own font size, take the one around them instead */
+  font-size: inherit;
+  cursor: pointer;
+
+  &::before {
+    /* The empty text after the slash hides the name from screen readers */
+    content: attr(data-icon) / "";
+    font: 1em/1 "Material Icons";
+  }
+}
+/* #endregion icon-font */
+
+/* MARK: Icon steps
+   From the attribute to the picture, one step per button */
+/* #region icon-steps */
+/* Step 1: only the attribute. It changes nothing, this is just a gap. */
+[class*="icon-step-"] {
+  margin-inline-end: .5rem;
+}
+
+/* Step 2: show the value of the attribute in front of the text */
+.icon-step-2::before {
+  content: attr(data-icon) / "";
+  margin-inline-end: .4em;
+}
+
+/* Step 3: the same with the icon font */
+.icon-step-3::before {
+  content: attr(data-icon) / "";
+  margin-inline-end: .4em;
+  font: 1.25em/1 "Material Icons";
+  vertical-align: middle;
+}
+/* #endregion icon-steps */
+
 /* MARK: Common
    Layout of the icon examples and shared sizes and colors */
 /* #region icon-common */

@@ -27,7 +27,7 @@ These shortcuts are easy to miss. For a short list of options, a [checkbox group
 
 <Baseline id="has" />
 
-A list where exactly one row is selected is a radio group. Each row is a `<label>` with a hidden radio button, an icon and two lines of text. `label:has(:checked)` highlights the selected row. Because the rows are real radio buttons, the arrow keys move the selection, <kbd>Tab</kbd> enters and leaves the list as one stop, and the value goes with a form. With check boxes instead of radio buttons, the same markup becomes a multi-selection list.
+A list where exactly one row is selected is a radio group. Each row is a `<label>` with a hidden radio button and two lines of text. The icon comes from its `data-icon` attribute. `label:has(:checked)` highlights the selected row. Because the rows are real radio buttons, the arrow keys move the selection, <kbd>Tab</kbd> enters and leaves the list as one stop, and the value goes with a form. With check boxes instead of radio buttons, the same markup becomes a multi-selection list.
 
 <!--@include: @/components/lists/list-view.md-->
 ::: code-group

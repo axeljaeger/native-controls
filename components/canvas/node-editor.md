@@ -1,15 +1,11 @@
 <canvas id="nodes-canvas" class="nodes" content="drawable">
   <div drawable class="node" data-x="24" data-y="32">
     <span class="node__title">Camera</span>
-    <button class="toolbar-button" popovertarget="node-menu-1" aria-haspopup="menu" interestfor="node-hint" aria-label="Node actions">
-      <span class="material-icons" aria-hidden="true">more_vert</span>
-    </button>
+    <button class="toolbar-button" data-icon="more_vert" popovertarget="node-menu-1" aria-haspopup="menu" interestfor="node-hint" aria-label="Node actions"></button>
   </div>
   <div drawable class="node" data-x="260" data-y="150">
     <span class="node__title">Blur</span>
-    <button class="toolbar-button" popovertarget="node-menu-2" aria-haspopup="menu" interestfor="node-hint" aria-label="Node actions">
-      <span class="material-icons" aria-hidden="true">more_vert</span>
-    </button>
+    <button class="toolbar-button" data-icon="more_vert" popovertarget="node-menu-2" aria-haspopup="menu" interestfor="node-hint" aria-label="Node actions"></button>
   </div>
 </canvas>
 

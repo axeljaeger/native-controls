@@ -85,7 +85,10 @@
   outline-offset: -4px;
 }
 
-.segmented .material-icons {
-  font-size: 1.2em;
+/* An icon font: the name in data-icon becomes a picture. The empty text
+   after the slash hides that name from screen readers. */
+.segmented label::before {
+  content: attr(data-icon) / "";
+  font: 1.2em/1 "Material Icons";
 }
 /* #endregion segmented */

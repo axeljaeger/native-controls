@@ -82,6 +82,12 @@ Browser support badges:
 	•	Right under an example's heading, add one `<Baseline id="…" />` per non-trivial platform feature it relies on. The id is a feature id from web-features (https://webstatus.dev, e.g. `popover`, `invoker-commands`, `customizable-select`).
 	•	Do not write browser versions by hand; the badge shows them. The build fails on an unknown id.
 
+Bare elements:
+	•	The goal for the HTML of every example is bare native elements with as few `<div>` and `<span>` as possible, ideally one class on the element itself.
+	•	No element only for an icon: put its name in `data-icon` and draw it with `::before { content: attr(data-icon) / ""; font: 1.5rem/1 "Material Icons"; }`. Exception: inside an `<option>`, because `<selectedcontent>` copies only the content.
+	•	A toggle button is a bare `<input type="checkbox">` or `<input type="radio">` with `appearance: none`, not a label around a hidden input and an icon.
+	•	Use a semantic element for groups where one exists, e.g. `<fieldset>` for a group of controls.
+
 Rules that keep the live render and the shown code identical:
 	•	Never write example HTML twice (inline HTML plus a fenced ```html block). Always include the snippet file and show the same file in the code-group.
 	•	If an example relies on CSS from another region or chapter (e.g. `fancy-button`), add that region as an extra CSS tab, e.g. `<<< @/styles/buttons.css#tool-button[CSS (tool button)]`.
@@ -130,10 +136,7 @@ Rules that keep the live render and the shown code identical:
 File: components/buttons/button-styled.md
 
 <!-- Example: Styled button with leading icon -->
-<button class="btn">
-  <span class="btn__icon" aria-hidden="true">★</span>
-  <span class="btn__label">Favorite</span>
-</button>
+<button class="btn" data-icon="star">Favorite</button>
 
 CSS region in styles/buttons.css
 
@@ -161,7 +164,12 @@ CSS region in styles/buttons.css
   outline-offset: 2px;
 }
 
-.btn__icon { display: inline-block; font-size: 1.1em; line-height: 0; }
+/* An icon font: the name in data-icon becomes a picture. The empty text
+   after the slash hides that name from screen readers. */
+.btn[data-icon]::before {
+  content: attr(data-icon) / "";
+  font: 1.5rem/1 "Material Icons";
+}
 
 .btn[disabled] { opacity: .6; cursor: not-allowed; }
 

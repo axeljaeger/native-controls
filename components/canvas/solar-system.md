@@ -6,9 +6,7 @@
   <button drawable class="planet-label" data-orbit="7.5" data-days="4333" data-size="0.8" data-color="#f59e0b" popovertarget="planet-jupiter">Jupiter</button>
 </canvas>
 
-<button class="fancy-button secondary with-icon" id="solar-pause">
-  <span class="material-icons" aria-hidden="true">pause</span> Pause
-</button>
+<button class="fancy-button secondary with-icon" data-icon="pause" id="solar-pause">Pause</button>
 
 <div id="planet-mercury" class="planet-card" popover>
   <strong>Mercury</strong>

@@ -82,45 +82,51 @@
   }
 }
 
+/* The check box itself is the button */
 .icon-toggle {
+  /* Removes the box with the check mark */
+  appearance: none;
   /* Both icons sit on top of each other in one grid cell */
   display: inline-grid;
   place-items: center;
   overflow: hidden;
   width: 2rem;
   height: 2rem;
+  margin: 0;
+  border: none;
   border-radius: .4rem;
   cursor: pointer;
 
-  > * {
+  &::before,
+  &::after {
     grid-area: 1 / 1;
-  }
-
-  input {
-    opacity: 0;
-    margin: 0;
-  }
-
-  .material-icons {
+    font: 1.5rem/1 "Material Icons";
     transition: translate .25s ease, opacity .25s ease;
   }
 
-  /* Checked: the open eye slides in from below, the closed one leaves upwards */
-  input:checked ~ .icon-toggle__off,
-  input:not(:checked) ~ .icon-toggle__on {
-    translate: 0 -100%;
-    opacity: 0;
+  /* The names of the icons in the font. The empty text after the slash
+     hides them from screen readers. */
+  &::before {
+    content: "visibility" / "";
   }
 
-  input:not(:checked) ~ .icon-toggle__off {
+  &::after {
+    content: "visibility_off" / "";
     color: light-dark(#9ca3af, #6b7280);
+  }
+
+  /* Checked: the open eye slides in from below, the closed one leaves upwards */
+  &:checked::after,
+  &:not(:checked)::before {
+    translate: 0 -100%;
+    opacity: 0;
   }
 
   &:hover {
     background: light-dark(#f3f4f6, #374151);
   }
 
-  &:has(input:focus-visible) {
+  &:focus-visible {
     outline: 2px solid #60a5fa;
     outline-offset: 2px;
   }
