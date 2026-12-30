@@ -8,9 +8,12 @@
   initial-value: 0deg;
 }
 
+.cube-toolbar {
+  --size: 3.25rem;
+}
+
 /* The place of the cube. It never moves, so it is what the mouse hits. */
 .cube {
-  --size: 3.25rem;
   position: relative;
   box-sizing: border-box;
   width: var(--size);
@@ -72,11 +75,25 @@
     display: grid;
     place-items: center;
     transform: rotateX(var(--side)) translateZ(calc(var(--size) / 2));
+    /* On an axle, the back of a cube would peek out beside its neighbor */
+    backface-visibility: hidden;
   }
 
   > :nth-child(1) { --side: 0deg; }
   > :nth-child(2) { --side: 90deg; }
   > :nth-child(3) { --side: 180deg; }
+}
+
+/* Cubes on one axle are seen together: one vanishing point in the middle
+   of the group. preserve-3d passes it on to the faces. */
+.cube-axle {
+  display: flex;
+  perspective: calc(3 * var(--size));
+
+  > .cube {
+    perspective: none;
+    transform-style: preserve-3d;
+  }
 }
 /* #endregion cube */
 
@@ -92,15 +109,12 @@
 .cube-axle:has(:nth-child(2) > :checked) { --turn: 90deg; }
 .cube-axle:has(:nth-child(3) > :checked) { --turn: 180deg; }
 
-/* A button rests after its quarter turn. Pressing it sets it back to the
-   start, which nobody sees, because both sides are the same. On release it turns. */
-button.cube {
+/* While a button is pressed, it is a quarter turn ahead. Nobody sees that,
+   because both sides are the same. On release it turns back, so it runs the
+   other way than a check box that is switched on. */
+button.cube:enabled:active {
   --turn: 90deg;
-
-  &:enabled:active {
-    --turn: 0deg;
-    transition: none;
-  }
+  transition: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -158,10 +172,6 @@ button.cube {
     margin: 0;
     border: none;
   }
-}
-
-.cube-axle {
-  display: flex;
 }
 
 .cube-body > span {
