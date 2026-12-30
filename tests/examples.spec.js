@@ -116,6 +116,15 @@ test.describe('Icons', () => {
     }
   })
 
+  test('data-icon steps lead from the attribute to the icon', async ({ page }) => {
+    await page.goto('guides/icons')
+    const content = (step) => page.locator(`.icon-step-${step}`).evaluate((el) => getComputedStyle(el, '::before').content)
+    expect(await content(1)).toBe('none')
+    expect(await content(2)).toContain('star')
+    expect(await content(3)).toContain('star')
+    await expect(page.getByRole('button', { name: 'Rate', exact: true })).toHaveCount(3)
+  })
+
   test('names of font icons are not read aloud', async ({ page }) => {
     await page.goto('components/buttons')
     await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeVisible()
