@@ -1,6 +1,6 @@
-<div id="contact" class="contact" draggable="true">
-  <span class="material-icons" aria-hidden="true">account_circle</span>
-  <span><strong>Ada Lovelace</strong><br>ada@example.com</span>
+<div id="contact" class="contact" data-icon="account_circle" draggable="true">
+  <strong>Ada Lovelace</strong>
+  <small>ada@example.com</small>
 </div>
 
 <div id="inspector" class="inspector" tabindex="0" role="region" aria-label="Data inspector">

@@ -43,15 +43,22 @@
 /* #region image-drop */
 .image-drop {
   position: relative;
-  display: grid;
-  justify-items: center;
-  gap: .5rem;
+  display: block;
   padding: 2rem 1rem;
   border: 2px dashed light-dark(#9ca3af, #6b7280);
   border-radius: .5rem;
   background: light-dark(#f9fafb, #1f2937);
   text-align: center;
   cursor: pointer;
+
+  /* An icon font: the name in data-icon becomes a picture. The empty text
+     after the slash hides that name from screen readers. */
+  &::before {
+    content: attr(data-icon) / "";
+    display: block;
+    margin-bottom: .5rem;
+    font: 1.5rem/1 "Material Icons";
+  }
 
   /* Invisible, but still reachable with the keyboard */
   input {
@@ -124,7 +131,10 @@ ol.sortable {
   cursor: grab;
 }
 
-.sortable__grip {
+/* The grip, from an icon font */
+.sortable__item::before {
+  content: "drag_indicator" / "";
+  font: 1.5rem/1 "Material Icons";
   color: light-dark(#6b7280, #9ca3af);
 }
 
@@ -138,7 +148,7 @@ ol.sortable {
 }
 
 /* Insertion mark in the gap between two items */
-.sortable__item--drop-before::before,
+.sortable__item--drop-before::after,
 .sortable--drop-end > :last-child::after {
   content: "";
   position: absolute;
@@ -148,7 +158,7 @@ ol.sortable {
   background: #3b82f6;
 }
 
-.sortable__item--drop-before::before {
+.sortable__item--drop-before::after {
   top: calc(-.25rem - 2.5px);
 }
 
@@ -199,8 +209,11 @@ ul.desk__files {
     background: light-dark(#e5e7eb, #374151);
   }
 
-  .material-icons {
-    font-size: 2.5rem;
+  /* An icon font: the name in data-icon becomes a picture. The empty text
+     after the slash hides that name from screen readers. */
+  &::before {
+    content: attr(data-icon) / "";
+    font: 2.5rem/1 "Material Icons";
     color: light-dark(#2563eb, #93c5fd);
   }
 }
@@ -214,16 +227,16 @@ ul.desk__files {
 }
 
 .trash {
-  display: grid;
-  justify-items: center;
   padding: .75rem 1rem;
   border: 2px dashed transparent;
   border-radius: .5rem;
   font-size: .875rem;
   cursor: pointer;
 
-  .material-icons {
-    font-size: 3rem;
+  &::before {
+    content: attr(data-icon) / "";
+    display: block;
+    font: 3rem/1 "Material Icons";
     transition: scale .15s;
   }
 }
@@ -243,7 +256,7 @@ ul.desk__files {
 .trash--over {
   background: light-dark(#fee2e2, #7f1d1d);
 
-  .material-icons {
+  &::before {
     scale: 1.2;
   }
 }
@@ -322,9 +335,11 @@ ul.desk__files {
 */
 /* #region data-formats */
 .contact {
-  display: flex;
+  /* The icon on the left, the two lines of text next to it */
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
-  gap: .75rem;
+  column-gap: .75rem;
   width: fit-content;
   margin-bottom: 1rem;
   padding: .75rem 1rem;
@@ -332,6 +347,18 @@ ul.desk__files {
   border-radius: .5rem;
   background: light-dark(white, #1f2937);
   cursor: grab;
+
+  /* An icon font: the name in data-icon becomes a picture. The empty text
+     after the slash hides that name from screen readers. */
+  &::before {
+    content: attr(data-icon) / "";
+    grid-row: 1 / 3;
+    font: 1.5rem/1 "Material Icons";
+  }
+
+  small {
+    font-size: 1em;
+  }
 }
 
 .inspector {

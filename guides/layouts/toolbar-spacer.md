@@ -1,19 +1,9 @@
 <div class="toolbar" role="toolbar" focusgroup="toolbar" aria-label="Player">
-  <button class="toolbar-button" aria-label="Playlist" title="Playlist">
-    <span class="material-icons" aria-hidden="true">queue_music</span>
-  </button>
+  <button class="toolbar-button" data-icon="queue_music" aria-label="Playlist" title="Playlist"></button>
   <span class="toolbar__spacer"></span>
-  <button class="toolbar-button" aria-label="Previous" title="Previous">
-    <span class="material-icons" aria-hidden="true">skip_previous</span>
-  </button>
-  <button class="toolbar-button" aria-label="Play" title="Play">
-    <span class="material-icons" aria-hidden="true">play_arrow</span>
-  </button>
-  <button class="toolbar-button" aria-label="Next" title="Next">
-    <span class="material-icons" aria-hidden="true">skip_next</span>
-  </button>
+  <button class="toolbar-button" data-icon="skip_previous" aria-label="Previous" title="Previous"></button>
+  <button class="toolbar-button" data-icon="play_arrow" aria-label="Play" title="Play"></button>
+  <button class="toolbar-button" data-icon="skip_next" aria-label="Next" title="Next"></button>
   <span class="toolbar__spacer"></span>
-  <button class="toolbar-button" aria-label="Volume" title="Volume">
-    <span class="material-icons" aria-hidden="true">volume_up</span>
-  </button>
+  <button class="toolbar-button" data-icon="volume_up" aria-label="Volume" title="Volume"></button>
 </div>

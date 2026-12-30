@@ -1,3 +1,19 @@
+/* MARK: Icon font
+   The name of the icon is in the data-icon attribute of the element itself */
+/* #region icon-font */
+.font-icon {
+  /* Buttons have their own font size, take the one around them instead */
+  font-size: inherit;
+  cursor: pointer;
+
+  &::before {
+    /* The empty text after the slash hides the name from screen readers */
+    content: attr(data-icon) / "";
+    font: 1em/1 "Material Icons";
+  }
+}
+/* #endregion icon-font */
+
 /* MARK: Common
    Layout of the icon examples and shared sizes and colors */
 /* #region icon-common */

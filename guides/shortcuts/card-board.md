@@ -16,18 +16,12 @@
         <span>Delete</span> <kbd></kbd>
       </button>
     </div>
-    <button class="command-button" commandfor="board" command="--undo"
-      aria-label="Undo" title="Undo" aria-keyshortcuts="Control+Z">
-      <span class="material-icons" aria-hidden="true">undo</span>
-    </button>
-    <button class="command-button" commandfor="board" command="--redo"
-      aria-label="Redo" title="Redo" aria-keyshortcuts="Control+Shift+Z Control+Y">
-      <span class="material-icons" aria-hidden="true">redo</span>
-    </button>
-    <button class="command-button" commandfor="board" command="--delete"
-      aria-label="Delete" title="Delete" aria-keyshortcuts="Delete Backspace">
-      <span class="material-icons" aria-hidden="true">delete</span>
-    </button>
+    <button class="command-button" data-icon="undo" commandfor="board" command="--undo"
+      aria-label="Undo" title="Undo" aria-keyshortcuts="Control+Z"></button>
+    <button class="command-button" data-icon="redo" commandfor="board" command="--redo"
+      aria-label="Redo" title="Redo" aria-keyshortcuts="Control+Shift+Z Control+Y"></button>
+    <button class="command-button" data-icon="delete" commandfor="board" command="--delete"
+      aria-label="Delete" title="Delete" aria-keyshortcuts="Delete Backspace"></button>
   </div>
 
   <fieldset id="board-cards" class="board__cards">

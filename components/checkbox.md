@@ -47,7 +47,7 @@ To draw the box yourself, hide the native checkbox visually (it stays focusable 
 
 ## Icon toggle
 
-An icon-only checkbox, like the eye that shows and hides a layer in an image editor. Both icons sit in the same grid cell, and the checked state decides which one is visible. A short slide makes the change noticeable. `aria-label` names the checkbox, because there is no visible text.
+An icon-only checkbox, like the eye that shows and hides a layer in an image editor. `appearance: none` removes the box with the check mark, and `::before` and `::after` draw the two icons. Both sit in the same grid cell, and the checked state decides which one is visible. A short slide makes the change noticeable. `aria-label` names the checkbox, because there is no visible text.
 
 <Baseline id="has" />
 

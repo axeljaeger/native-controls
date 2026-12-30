@@ -21,18 +21,6 @@
     border: none;
     background: light-dark(#ccc, #4b5563);
   }
-
-  /* Until the icon font has loaded, an icon is a plain word like "settings".
-     Cut it off, so that it does not widen the toolbar */
-  .material-icons {
-    width: 1em;
-    overflow: hidden;
-  }
-
-  /* The check box inside a toggle is invisible, so show its focus on the label */
-  .toolbar-toggle:has(:focus-visible) {
-    outline: 2px solid #60a5fa;
-  }
 }
 /* #endregion toolbar */
 
@@ -105,6 +93,13 @@
   border-radius: .4rem;
   cursor: pointer;
 
+  /* An icon font: the name in data-icon becomes a picture. The empty text
+     after the slash hides that name from screen readers. */
+  &::before {
+    content: attr(data-icon) / "";
+    font: 1.5rem/1 "Material Icons";
+  }
+
   &:hover {
     background: light-dark(#e5e7eb, #374151);
   }
@@ -115,14 +110,11 @@
 }
 
 @container (width < 28rem) {
-  /* Hidden for the eye only: the label still names the button for screen readers */
-  .toolbar-action__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  /* Hides the text, but not the icon, which has its size in rem. The text
+     still names the button for screen readers. */
+  .toolbar-action {
+    gap: 0;
+    font-size: 0;
   }
 }
 /* #endregion toolbar-adaptive */
@@ -188,6 +180,11 @@
   display: grid;
   place-content: center;
   justify-items: center;
+
+  &::before {
+    content: attr(data-icon) / "";
+    font: 1.5rem/1 "Material Icons";
+  }
 }
 
 /* One item in the space that the others leave free */
@@ -242,12 +239,16 @@ body {
     font-weight: 600;
   }
 
-  .welcome__icon {
-    font-size: 4rem;
-    color: #3b82f6;
-    /* Cuts off the plain icon name until the icon font has loaded */
+  /* The icon above the heading, from an icon font */
+  h1::before {
+    content: attr(data-icon) / "";
+    display: block;
+    /* Cuts off the plain icon name until the font has loaded */
     width: 1em;
     overflow: hidden;
+    margin: 0 auto .75rem;
+    font: 4rem/1 "Material Icons";
+    color: #3b82f6;
   }
 }
 

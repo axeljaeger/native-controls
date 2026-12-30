@@ -1,4 +1,1 @@
-<button class="fancy-button with-icon">
-  <span class="material-icons" aria-hidden="true">send</span>
-  Send
-</button>
+<button class="fancy-button with-icon" data-icon="send">Send</button>

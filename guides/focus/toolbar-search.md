@@ -1,15 +1,7 @@
 <div class="focus-toolbar" focusgroup="toolbar" aria-label="Mail">
-  <button class="toolbar-button" aria-label="Reply" title="Reply">
-    <span class="material-icons" aria-hidden="true">reply</span>
-  </button>
-  <button class="toolbar-button" aria-label="Archive" title="Archive">
-    <span class="material-icons" aria-hidden="true">archive</span>
-  </button>
+  <button class="toolbar-button" data-icon="reply" aria-label="Reply" title="Reply"></button>
+  <button class="toolbar-button" data-icon="archive" aria-label="Archive" title="Archive"></button>
   <input type="search" focusgroup="none" aria-label="Search mail" placeholder="Search">
-  <button class="toolbar-button" aria-label="Refresh" title="Refresh">
-    <span class="material-icons" aria-hidden="true">refresh</span>
-  </button>
-  <button class="toolbar-button" aria-label="Settings" title="Settings">
-    <span class="material-icons" aria-hidden="true">settings</span>
-  </button>
+  <button class="toolbar-button" data-icon="refresh" aria-label="Refresh" title="Refresh"></button>
+  <button class="toolbar-button" data-icon="settings" aria-label="Settings" title="Settings"></button>
 </div>

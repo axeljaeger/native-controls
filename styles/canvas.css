@@ -32,20 +32,38 @@
   background: light-dark(rgba(255, 255, 255, 0.9), rgba(31, 41, 55, 0.9));
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 
-  .swatch {
+}
+
+/* The radio button itself is the button. Its color is the color to draw with. */
+.color-swatch {
+  /* Removes the round radio mark */
+  appearance: none;
+  margin: 0;
+  padding: .4rem;
+  border: none;
+  border-radius: .4rem;
+  cursor: pointer;
+
+  &::before {
+    content: "";
     display: block;
     width: 1.2rem;
     height: 1.2rem;
     border-radius: 50%;
+    background: currentColor;
+  }
+
+  &:hover {
+    background: light-dark(#e5e7eb, #374151);
   }
 
   /* The selected color gets a ring */
-  input:checked + .swatch {
+  &:checked::before {
     outline: 2px solid light-dark(#1f2937, #f3f4f6);
     outline-offset: 2px;
   }
 
-  label:has(:focus-visible) {
+  &:focus-visible {
     outline: 2px solid #60a5fa;
   }
 }
@@ -75,14 +93,25 @@
 }
 
 .chart__labels li {
-  display: flex;
+  /* The icon on the left, the two lines of text next to it */
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: .5rem;
+  align-content: center;
+  column-gap: .5rem;
   width: max-content;
   max-width: 45%; /* of the canvas: long labels wrap on small screens */
   min-height: 3rem;
   margin: 0;
   line-height: 1.3;
+
+  /* An icon font: the name in data-icon becomes a picture. The empty text
+     after the slash hides that name from screen readers. */
+  &::before {
+    content: attr(data-icon) / "";
+    grid-row: 1 / 3;
+    font: 1.5rem/1 "Material Icons";
+  }
 
   small {
     color: light-dark(#6b7280, #9ca3af);

@@ -1,5 +1,5 @@
 <div class="icon-demo">
-  <span class="material-icons" aria-hidden="true">star</span>
-  <span class="material-icons icon-large" aria-hidden="true">folder_open</span>
-  <span class="material-icons icon-accent" aria-hidden="true">delete</span>
+  <button class="font-icon" data-icon="star" aria-label="Favorite"></button>
+  <button class="font-icon icon-large" data-icon="folder_open" aria-label="Open"></button>
+  <button class="font-icon icon-accent" data-icon="delete" aria-label="Delete"></button>
 </div>

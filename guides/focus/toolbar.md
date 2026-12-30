@@ -1,14 +1,6 @@
 <div class="focus-toolbar" focusgroup="toolbar" aria-label="File">
-  <button class="toolbar-button" aria-label="New" title="New">
-    <span class="material-icons" aria-hidden="true">note_add</span>
-  </button>
-  <button class="toolbar-button" aria-label="Open" title="Open">
-    <span class="material-icons" aria-hidden="true">folder_open</span>
-  </button>
-  <button class="toolbar-button" aria-label="Save" title="Save">
-    <span class="material-icons" aria-hidden="true">save</span>
-  </button>
-  <button class="toolbar-button" aria-label="Print" title="Print">
-    <span class="material-icons" aria-hidden="true">print</span>
-  </button>
+  <button class="toolbar-button" data-icon="note_add" aria-label="New" title="New"></button>
+  <button class="toolbar-button" data-icon="folder_open" aria-label="Open" title="Open"></button>
+  <button class="toolbar-button" data-icon="save" aria-label="Save" title="Save"></button>
+  <button class="toolbar-button" data-icon="print" aria-label="Print" title="Print"></button>
 </div>

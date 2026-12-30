@@ -4,30 +4,18 @@
     <ul>
       <li class="folder__file" draggable="true">
         <span class="folder__name">Budget.xlsx</span>
-        <button class="toolbar-button" data-effect="copy" aria-label="Copy Budget.xlsx to the other folder">
-          <span class="material-icons" aria-hidden="true">content_copy</span>
-        </button>
-        <button class="toolbar-button" data-effect="move" aria-label="Move Budget.xlsx to the other folder">
-          <span class="material-icons" aria-hidden="true">swap_horiz</span>
-        </button>
+        <button class="toolbar-button" data-icon="content_copy" data-effect="copy" aria-label="Copy Budget.xlsx to the other folder"></button>
+        <button class="toolbar-button" data-icon="swap_horiz" data-effect="move" aria-label="Move Budget.xlsx to the other folder"></button>
       </li>
       <li class="folder__file" draggable="true">
         <span class="folder__name">Letter.docx</span>
-        <button class="toolbar-button" data-effect="copy" aria-label="Copy Letter.docx to the other folder">
-          <span class="material-icons" aria-hidden="true">content_copy</span>
-        </button>
-        <button class="toolbar-button" data-effect="move" aria-label="Move Letter.docx to the other folder">
-          <span class="material-icons" aria-hidden="true">swap_horiz</span>
-        </button>
+        <button class="toolbar-button" data-icon="content_copy" data-effect="copy" aria-label="Copy Letter.docx to the other folder"></button>
+        <button class="toolbar-button" data-icon="swap_horiz" data-effect="move" aria-label="Move Letter.docx to the other folder"></button>
       </li>
       <li class="folder__file" draggable="true">
         <span class="folder__name">Plan.pdf</span>
-        <button class="toolbar-button" data-effect="copy" aria-label="Copy Plan.pdf to the other folder">
-          <span class="material-icons" aria-hidden="true">content_copy</span>
-        </button>
-        <button class="toolbar-button" data-effect="move" aria-label="Move Plan.pdf to the other folder">
-          <span class="material-icons" aria-hidden="true">swap_horiz</span>
-        </button>
+        <button class="toolbar-button" data-icon="content_copy" data-effect="copy" aria-label="Copy Plan.pdf to the other folder"></button>
+        <button class="toolbar-button" data-icon="swap_horiz" data-effect="move" aria-label="Move Plan.pdf to the other folder"></button>
       </li>
     </ul>
   </section>
@@ -36,12 +24,8 @@
     <ul>
       <li class="folder__file" draggable="true">
         <span class="folder__name">Archive.zip</span>
-        <button class="toolbar-button" data-effect="copy" aria-label="Copy Archive.zip to the other folder">
-          <span class="material-icons" aria-hidden="true">content_copy</span>
-        </button>
-        <button class="toolbar-button" data-effect="move" aria-label="Move Archive.zip to the other folder">
-          <span class="material-icons" aria-hidden="true">swap_horiz</span>
-        </button>
+        <button class="toolbar-button" data-icon="content_copy" data-effect="copy" aria-label="Copy Archive.zip to the other folder"></button>
+        <button class="toolbar-button" data-icon="swap_horiz" data-effect="move" aria-label="Move Archive.zip to the other folder"></button>
       </li>
     </ul>
   </section>
