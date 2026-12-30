@@ -29,12 +29,12 @@ test.describe('Showcase: cube toolbar', () => {
   test('nothing moves on hover, a released button makes a quarter turn', async ({ page }) => {
     const undo = page.getByRole('button', { name: 'Undo' })
     await undo.hover()
-    expect(await angle(undo)).toBe(90)
+    expect(await angle(undo)).toBe(0)
     await page.mouse.down()
-    // Back to the start, which looks the same
-    await expect.poll(() => angle(undo)).toBe(0)
-    await page.mouse.up()
+    // A quarter turn ahead, which looks the same
     await expect.poll(() => angle(undo)).toBe(90)
+    await page.mouse.up()
+    await expect.poll(() => angle(undo)).toBe(0)
   })
 
   test('a check box waits for the click and then turns in one go', async ({ page }) => {
@@ -83,10 +83,10 @@ test.describe('Showcase: cube toolbar', () => {
     const undo = page.getByRole('button', { name: 'Undo' })
     const light = page.getByRole('slider', { name: 'Light angle' })
     await light.fill('0')
-    expect(await shade(undo, 1)).toBeCloseTo(0)
-    expect(await shade(undo, 0)).toBeCloseTo(0.7)
+    expect(await shade(undo, 0)).toBeCloseTo(0)
+    expect(await shade(undo, 1)).toBeCloseTo(0.7)
     await light.fill('60')
-    expect(await shade(undo, 1)).toBeCloseTo(0.35)
+    expect(await shade(undo, 0)).toBeCloseTo(0.35)
   })
 
   // Measured, not compared by pixels: WebKit's screenshots flatten 3D transforms
