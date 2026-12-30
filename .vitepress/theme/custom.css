@@ -1,22 +1,54 @@
 /* Site chrome, not part of the examples */
 
-/* Live teasers on the home page */
-.teaser-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+/* Home page: VitePress reserves a small square for an image next to the
+   text. Give the slideshow (HomeSlideshow.vue) all the space instead. */
+.VPHome .VPHero .image {
+  order: 2;
+  min-width: 0;
+  margin: 3rem 0 0;
 }
 
-.teaser {
-  padding: 0 1.25rem 1rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
+.VPHome .VPHero .image-container {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: none;
 }
 
-.teaser h3 {
-  margin-top: 1rem;
+.VPHome .VPHero .image-bg {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .VPHome .VPHero .container {
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .VPHome .VPHero .main,
+  .VPHome .VPHero .image {
+    flex: 1 1 0;
+    margin: 0;
+  }
+
+  .VPHome .VPHero .name,
+  .VPHome .VPHero .text {
+    font-size: clamp(2.5rem, 4vw, 3.25rem);
+    line-height: 1.15;
+  }
+}
+
+/* VitePress hides the GitHub link behind a "…" menu on medium screens.
+   It is the only entry, so show the link itself. */
+.VPNavBar .VPNavBarExtra {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .VPNavBar .VPNavBarSocialLinks {
+    display: flex;
+    align-items: center;
+  }
 }
 
 /* Shows a whole-page example in its own small window (guides/layouts).
