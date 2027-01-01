@@ -24,7 +24,7 @@
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "lottie-web": "^5.13.0",
-    "markdown-it-footnote": "^4.1.0",
+    "markdown-it-footnote": "^4.2.0",
     "three": "^0.188.0",
     "vitepress": "^1.6.4",
     "web-features": "^3.51.0"
